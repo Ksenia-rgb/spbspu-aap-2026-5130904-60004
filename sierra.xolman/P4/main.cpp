@@ -76,7 +76,12 @@ int main()
     std::cerr << "Error: not enough memory\n";
     return 1;
   }
-
+  if (size == 0)
+  {
+    delete[] input;
+    std::cerr << "Error: empty input\n";
+    return 1;
+  }
   char* result = nullptr;
   try
   {
