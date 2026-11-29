@@ -58,4 +58,4 @@ void Triangle::scale(double coefficient) {
   c_.x = centerX + (c_.x - centerX) * coefficient;
   c_.y = centerY + (c_.y - centerY) * coefficient;
 }
-} // namespace dorofeev
+}
