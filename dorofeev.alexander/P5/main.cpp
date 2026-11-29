@@ -10,104 +10,105 @@
 using namespace dorofeev;
 
 namespace {
-  constexpr std::size_t shape_count = 3;
-  constexpr double half = 2.0;
+constexpr std::size_t shape_count = 3;
+constexpr double half = 2.0;
 
-  constexpr double rectangle_width = 6.0;
-  constexpr double rectangle_height = 4.0;
-  constexpr double rectangle_center_x = 2.0;
-  constexpr double rectangle_center_y = 3.0;
+constexpr double rectangle_width = 6.0;
+constexpr double rectangle_height = 4.0;
+constexpr double rectangle_center_x = 2.0;
+constexpr double rectangle_center_y = 3.0;
 
-  constexpr double triangle_leg = 6.0;
-  constexpr double quadrilateral_side = 4.0;
+constexpr double triangle_leg = 6.0;
+constexpr double quadrilateral_side = 4.0;
 
-  rectangle_t get_overall_frame(Shape *const *shapes, std::size_t count)
-  {
-    const rectangle_t first = shapes[0]->getFrameRect();
+rectangle_t get_overall_frame(Shape *const *shapes, std::size_t count) {
+  const rectangle_t first = shapes[0]->getFrameRect();
 
-    double min_x = first.pos.x - first.width / half;
-    double max_x = first.pos.x + first.width / half;
-    double min_y = first.pos.y - first.height / half;
-    double max_y = first.pos.y + first.height / half;
+  double min_x = first.pos.x - first.width / half;
+  double max_x = first.pos.x + first.width / half;
+  double min_y = first.pos.y - first.height / half;
+  double max_y = first.pos.y + first.height / half;
 
-    for (std::size_t i = 1; i < count; ++i) {
-      const rectangle_t frame = shapes[i]->getFrameRect();
+  for (std::size_t i = 1; i < count; ++i) {
+    const rectangle_t frame = shapes[i]->getFrameRect();
 
-      const double left = frame.pos.x - frame.width / half;
-      const double right = frame.pos.x + frame.width / half;
-      const double bottom = frame.pos.y - frame.height / half;
-      const double top = frame.pos.y + frame.height / half;
+    const double left = frame.pos.x - frame.width / half;
+    const double right = frame.pos.x + frame.width / half;
+    const double bottom = frame.pos.y - frame.height / half;
+    const double top = frame.pos.y + frame.height / half;
 
-      if (left < min_x) {
-        min_x = left;
-      }
-      if (right > max_x) {
-        max_x = right;
-      }
-      if (bottom < min_y) {
-        min_y = bottom;
-      }
-      if (top > max_y) {
-        max_y = top;
-      }
+    if (left < min_x) {
+      min_x = left;
     }
-
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / half, (min_y + max_y) / half}};
-  }
-
-  void print_frame(const rectangle_t &frame)
-  {
-    std::cout << "Width: " << frame.width << "\n";
-    std::cout << "Height: " << frame.height << "\n";
-    std::cout << "Center: (" << frame.pos.x << "," << frame.pos.y << ")\n";
-  }
-
-  void print_report(Shape *const *shapes, std::size_t count)
-  {
-    double total_area = 0.0;
-
-    for (std::size_t i = 0; i < count; ++i) {
-      const double area = shapes[i]->getArea();
-      total_area += area;
-
-      std::cout << "Area: " << area << "\n";
-      print_frame(shapes[i]->getFrameRect());
+    if (right > max_x) {
+      max_x = right;
     }
-
-    std::cout << "Total area: " << total_area << "\n";
-    std::cout << "Overall frame:\n";
-    print_frame(get_overall_frame(shapes, count));
-  }
-
-  void scale_all(Shape **shapes, std::size_t count, const point_t &scale_point, double coefficient)
-  {
-    for (std::size_t i = 0; i < count; ++i) {
-      const rectangle_t before = shapes[i]->getFrameRect();
-
-      shapes[i]->move(scale_point);
-
-      const rectangle_t after = shapes[i]->getFrameRect();
-
-      const double dx = after.pos.x - before.pos.x;
-      const double dy = after.pos.y - before.pos.y;
-
-      shapes[i]->scale(coefficient);
-      shapes[i]->move(-coefficient * dx, -coefficient * dy);
+    if (bottom < min_y) {
+      min_y = bottom;
+    }
+    if (top > max_y) {
+      max_y = top;
     }
   }
+
+  return {max_x - min_x,
+          max_y - min_y,
+          {(min_x + max_x) / half, (min_y + max_y) / half}};
 }
 
-int main()
-{
+void print_frame(const rectangle_t &frame) {
+  std::cout << "Width: " << frame.width << "\n";
+  std::cout << "Height: " << frame.height << "\n";
+  std::cout << "Center: (" << frame.pos.x << "," << frame.pos.y << ")\n";
+}
+
+void print_report(Shape *const *shapes, std::size_t count) {
+  double total_area = 0.0;
+
+  for (std::size_t i = 0; i < count; ++i) {
+    const double area = shapes[i]->getArea();
+    total_area += area;
+
+    std::cout << "Area: " << area << "\n";
+    print_frame(shapes[i]->getFrameRect());
+  }
+
+  std::cout << "Total area: " << total_area << "\n";
+  std::cout << "Overall frame:\n";
+  print_frame(get_overall_frame(shapes, count));
+}
+
+void scale_all(Shape **shapes, std::size_t count, const point_t &scale_point,
+               double coefficient) {
+  for (std::size_t i = 0; i < count; ++i) {
+    const rectangle_t before = shapes[i]->getFrameRect();
+
+    shapes[i]->move(scale_point);
+
+    const rectangle_t after = shapes[i]->getFrameRect();
+
+    const double dx = after.pos.x - before.pos.x;
+    const double dy = after.pos.y - before.pos.y;
+
+    shapes[i]->scale(coefficient);
+    shapes[i]->move(-coefficient * dx, -coefficient * dy);
+  }
+}
+} // namespace
+
+int main() {
   Shape *shapes[shape_count] = {nullptr, nullptr, nullptr};
   int result = 0;
 
   try {
-    shapes[0] = new Rectangle(rectangle_width, rectangle_height, point_t{rectangle_center_x, rectangle_center_y});
+    shapes[0] = new Rectangle(rectangle_width, rectangle_height,
+                              point_t{rectangle_center_x, rectangle_center_y});
 
-    shapes[1] = new Triangle(point_t{0.0, 0.0}, point_t{triangle_leg, 0.0}, point_t{0.0, triangle_leg});
+    shapes[1] = new Triangle(point_t{0.0, 0.0}, point_t{triangle_leg, 0.0},
+                             point_t{0.0, triangle_leg});
 
-    shapes[2] = new Complexquad(point_t{0.0, 0.0}, point_t{quadrilateral_side, quadrilateral_side},
+    shapes[2] = new Complexquad(
+        point_t{0.0, 0.0}, point_t{quadrilateral_side, quadrilateral_side},
         point_t{quadrilateral_side, 0.0}, point_t{0.0, quadrilateral_side});
 
     std::cout << "Before scaling:\n";
