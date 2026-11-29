@@ -142,4 +142,3 @@ int main()
 
   return result;
 }
-

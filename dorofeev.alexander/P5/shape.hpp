@@ -3,18 +3,18 @@
 #include "base-types.hpp"
 
 namespace dorofeev {
-class Shape {
-public:
-  virtual double getArea() const = 0;
-  virtual rectangle_t getFrameRect() const = 0;
+  class Shape {
+  public:
+    virtual double getArea() const = 0;
+    virtual rectangle_t getFrameRect() const = 0;
 
-  virtual void move(const point_t &point) = 0;
-  virtual void move(double dx, double dy) = 0;
+    virtual void move(const point_t &point) = 0;
+    virtual void move(double dx, double dy) = 0;
 
-  virtual void scale(double coeffient) = 0;
+    virtual void scale(double coeffient) = 0;
 
-  virtual ~Shape() = default;
-};
-} // namespace dorofeev
+    virtual ~Shape() = default;
+  };
+}
 
 #endif
