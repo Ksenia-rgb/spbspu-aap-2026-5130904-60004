@@ -32,4 +32,4 @@ void Rectangle::scale(double coefficient) {
   height_ *= coefficient;
 }
 
-}
+} // namespace dorofeev

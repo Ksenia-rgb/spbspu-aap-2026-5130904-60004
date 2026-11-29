@@ -62,7 +62,7 @@ void scalePoint(point_t &p, const point_t &center, double coefficient) {
   p.x = center.x + (p.x - center.x) * coefficient;
   p.y = center.y + (p.y - center.y) * coefficient;
 }
-}
+} // namespace
 
 Complexquad::Complexquad(const point_t &a, const point_t &b, const point_t &c,
                          const point_t &d)
@@ -106,4 +106,4 @@ void Complexquad::scale(double coefficient) {
   scalePoint(c_, center, coefficient);
   scalePoint(d_, center, coefficient);
 }
-}
+} // namespace dorofeev

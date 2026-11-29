@@ -20,5 +20,5 @@ public:
 
   void scale(double coefficient) override;
 };
-}
+} // namespace dorofeev
 #endif

@@ -70,7 +70,7 @@ void scaleAll(Shape **shapes, size_t count, const point_t &p,
     shapes[i]->move(-coefficient * dx, -coefficient * dy);
   }
 }
-}
+} // namespace
 
 int main() {
   Shape *shapes[shapeCount] = {nullptr, nullptr, nullptr};
