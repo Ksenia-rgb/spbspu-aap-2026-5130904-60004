@@ -63,7 +63,7 @@ int main()
 {
   try {
     semenets::CountSignChanges c;
-    semenets::CountSignChanges& counter = c;
+    semenets::ISeqProperty& counter = c;
 
     while (true) {
       int value = 0;
