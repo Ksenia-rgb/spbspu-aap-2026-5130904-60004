@@ -21,7 +21,8 @@ double chervov::Ellipse::getArea() const
 
 chervov::rectangle_t chervov::Ellipse::getFrameRect() const
 {
-  return {2.0 * radius_x_, 2.0 * radius_y_, pos_};
+  const double diameterFactor = 2.0;
+  return {diameterFactor * radius_x_, diameterFactor * radius_y_, pos_};
 }
 
 void chervov::Ellipse::move(const point_t &pos)

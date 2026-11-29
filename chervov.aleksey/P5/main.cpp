@@ -41,8 +41,8 @@ int main()
 
     std::cout << "Before scalling:" << "\n";
     printShapes(shapes, array_size);
-    chervov::point_t point;
-    double factor;
+    chervov::point_t point{0.0, 0.0};
+    double factor = 0.0;
     std::cout << "Enter x, y and factor scale" << "\n";
     if (!(std::cin >> point.x >> point.y >> factor))
     {
@@ -113,7 +113,7 @@ void chervov::scaleShapes(chervov::Shape **shapes, size_t count, const point_t &
   {
     const chervov::rectangle_t frame_before = shapes[i]->getFrameRect();
     shapes[i]->move(point);
-    chervov::rectangle_t frame_after = shapes[i]->getFrameRect();
+    const chervov::rectangle_t frame_after = shapes[i]->getFrameRect();
 
     const double center_x = frame_before.pos.x - (frame_after.pos.x - point.x);
     const double center_y = frame_before.pos.y - (frame_after.pos.y - point.y);

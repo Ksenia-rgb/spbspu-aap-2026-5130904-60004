@@ -32,7 +32,8 @@ double chervov::Rubber::getArea() const
 
 chervov::rectangle_t chervov::Rubber::getFrameRect() const
 {
-  return {2.0 * outer_radius_, 2.0 * outer_radius_, {pos_.x + offset_.x, pos_.y + offset_.y}};
+  const double diameterFactor = 2.0;
+  return {diameterFactor * outer_radius_, diameterFactor * outer_radius_, {pos_.x + offset_.x, pos_.y + offset_.y}};
 }
 
 void chervov::Rubber::move(const point_t &pos)
