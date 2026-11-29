@@ -2,24 +2,26 @@
 #define TRIANGLE_HPP
 #include "shape.hpp"
 
-namespace dorofeev {
-class Triangle : public Shape {
-private:
-  point_t a_;
-  point_t b_;
-  point_t c_;
+namespace dorofeev
+{
+  class Triangle: public Shape
+  {
+  private:
+    point_t a_;
+    point_t b_;
+    point_t c_;
 
-public:
-  Triangle(const point_t &a, const point_t &b, const point_t &c);
+  public:
+    Triangle(const point_t &a, const point_t &b, const point_t &c);
 
-  double getArea() const override;
-  rectangle_t getFrameRect() const override;
+    double getArea() const override;
+    rectangle_t getFrameRect() const override;
 
-  void move(const point_t &point) override;
-  void move(double dx, double dy) override;
+    void move(const point_t &point) override;
+    void move(double dx, double dy) override;
 
-  void scale(double coefficient) override;
-};
+    void scale(double coefficient) override;
+  };
 }
 
 #endif
