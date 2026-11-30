@@ -15,8 +15,8 @@ namespace fomin
     void scale(double factor) override;
   private:
     point_t pos_bigger_;
-    point_t pos_lower_;
     double bigger_radius_;
+    point_t pos_lower_;
     double lower_radius_;
   };
 }
