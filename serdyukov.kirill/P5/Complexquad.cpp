@@ -19,14 +19,14 @@ namespace serdyukov {
   Complexquad::Complexquad(
       const point_t& center, double dist_a, double dist_b, double dist_c, double dist_d, double angle1, double angle2):
     center_(center),
-    distA_(dist_a),
-    distB_(dist_b),
-    distC_(dist_c),
-    distD_(dist_d),
+    dist_a_(dist_a),
+    dist_b_(dist_b),
+    dist_c_(dist_c),
+    dist_d_(dist_d),
     angle1_(angle1),
     angle2_(angle2)
   {
-    if (distA_ <= 0.0 || distB_ <= 0.0 || distC_ <= 0.0 || distD_ <= 0.0) {
+    if (dist_a_ <= 0.0 || dist_b_ <= 0.0 || dist_c_ <= 0.0 || dist_d_ <= 0.0) {
       throw std::invalid_argument("Invalid parameters for ComplexQuad");
     }
     const double angle_dif = angle2_ - angle1_;
@@ -38,17 +38,17 @@ namespace serdyukov {
   double Complexquad::getArea() const
   {
     const double sin = std::abs(std::sin(angle2_ - angle1_));
-    const double area1 = distA_ * distD_ * sin * half;
-    const double area2 = distC_ * distB_ * sin * half;
+    const double area1 = dist_a_ * dist_d_ * sin * half;
+    const double area2 = dist_c_ * dist_b_ * sin * half;
     return area1 + area2;
   }
 
   rectangle_t Complexquad::getFrameRect() const
   {
-    const point_t a = complexquadhelp::calculatePoint(center_, distA_, angle1_, true);
-    const point_t b = complexquadhelp::calculatePoint(center_, distB_, angle1_, false);
-    const point_t c = complexquadhelp::calculatePoint(center_, distC_, angle2_, true);
-    const point_t d = complexquadhelp::calculatePoint(center_, distD_, angle2_, false);
+    const point_t a = complexquadhelp::calculatePoint(center_, dist_a_, angle1_, true);
+    const point_t b = complexquadhelp::calculatePoint(center_, dist_b_, angle1_, false);
+    const point_t c = complexquadhelp::calculatePoint(center_, dist_c_, angle2_, true);
+    const point_t d = complexquadhelp::calculatePoint(center_, dist_d_, angle2_, false);
 
     double min_x = std::min(center_.x, a.x);
     min_x = std::min(min_x, b.x);
@@ -89,13 +89,13 @@ namespace serdyukov {
     if (coefficient <= 0.0) {
       throw std::invalid_argument("Invalid scale coefficient");
     }
-    const int mx = std::max({distA_, distB_, distC_, distD_});
+    const int mx = std::max({dist_a_, dist_b_, dist_c_, dist_d_});
     if (std::numeric_limits< double >::max() / coefficient < mx) {
       throw std::invalid_argument("Invalid scale coefficient: overflow");
     }
-    distA_ = distA_ * coefficient;
-    distB_ = distB_ * coefficient;
-    distC_ = distC_ * coefficient;
-    distD_ = distD_ * coefficient;
+    dist_a_ = dist_a_ * coefficient;
+    dist_b_ = dist_b_ * coefficient;
+    dist_c_ = dist_c_ * coefficient;
+    dist_d_ = dist_d_ * coefficient;
   }
 }

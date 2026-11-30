@@ -1,5 +1,5 @@
-#ifndef COMPLEXQUAD
-#define COMPLEXQUAD
+#ifndef COMPLEXQUAD_HPP
+#define COMPLEXQUAD_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
@@ -9,10 +9,10 @@ namespace serdyukov {
   private:
     point_t center_;
 
-    double distA_;
-    double distB_;
-    double distC_;
-    double distD_;
+    double dist_a_;
+    double dist_b_;
+    double dist_c_;
+    double dist_d_;
 
     double angle1_;
     double angle2_;
