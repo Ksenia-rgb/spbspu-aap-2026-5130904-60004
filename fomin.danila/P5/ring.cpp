@@ -1,7 +1,8 @@
 #include "ring.hpp"
 #include <stdexcept>
 static const double PI = 3.1415926;
-fomin::Ring::Ring(const point_t& pos, double bigger_range, double lower_range) : pos_(pos), bigger_range_(bigger_range), lower_range_(lower_range)
+fomin::Ring::Ring(const point_t& pos, double bigger_range, double lower_range) : 
+	pos_(pos), bigger_range_(bigger_range), lower_range_(lower_range)
 {
 	if (bigger_range <= 0.0 || lower_range <= 0.0)
 	{

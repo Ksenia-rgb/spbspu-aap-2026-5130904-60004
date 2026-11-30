@@ -86,11 +86,13 @@ namespace fomin
 			double area = shapes[i]->getArea();
 			rectangle_t frame = shapes[i]->getFrameRectangle();
 			totalArea += area;
-			std::cout << "Shape #" << (i + 1) << "," << "Area = " << area << ", " << "FrameRectangle = {width: " << frame.width << ", " << "height: " << frame.height
+			std::cout << "Shape #" << (i + 1) << "," << "Area = " << area << ", " << "FrameRectangle = {width: " 
+				<< frame.width << ", " << "height: " << frame.height
 				<< " center:{" << frame.pos.x << "," << frame.pos.y << "}}" << "\n";
 		}
 		rectangle_t commonFrame = getCommonFrame(shapes, count);
-		std::cout << "Total area: " << totalArea << "\n" << "Common frameRectangle: {width: " << commonFrame.width << " height: " << commonFrame.height << " center:{" << commonFrame.pos.x
+		std::cout << "Total area: " << totalArea << "\n" << "Common frameRectangle: {width: " 
+			<< commonFrame.width << " height: " << commonFrame.height << " center:{" << commonFrame.pos.x
 			<< "," << commonFrame.pos.y << "}}" << "\n";
 	}
 	void scalingShapesToScalePoint(Shape* const* shapes, std::size_t count, const point_t& scale_pos, double factor)
