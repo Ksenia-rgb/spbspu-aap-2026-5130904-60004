@@ -1,7 +1,7 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-fomin::Rectangle::Rectangle(const point_t &pos, double width, double height):
+fomin::Rectangle::Rectangle(const point_t& pos, double width, double height):
   pos_(pos),
   width_(width),
   height_(height)
@@ -22,7 +22,7 @@ fomin::rectangle_t fomin::Rectangle::getFrameRectangle() const
   return {width_, height_, pos_};
 }
 
-void fomin::Rectangle::move(const point_t &pos)
+void fomin::Rectangle::move(const point_t& pos)
 {
   pos_ = pos;
 }

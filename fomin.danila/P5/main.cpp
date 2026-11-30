@@ -27,10 +27,10 @@ int main()
     std::cout << "Before scaling:" << "\n";
     fomin::printShapeInfo(shapes, shapes_count);
     std::cout << "Enter scale center and scale factor:" << "\n";
-    fomin::point_t scaleCenter{0.0, 0.0};
+    fomin::point_t scale_center{0.0, 0.0};
     double factor = 0.0;
 
-    if (!(std::cin >> scaleCenter.x >> scaleCenter.y >> factor))
+    if (!(std::cin >> scale_center.x >> scale_center.y >> factor))
     {
       std::cerr << "Invalid input format \n";
       return 1;
@@ -40,7 +40,7 @@ int main()
       std::cerr << "Scale factor must be more than zero \n";
       return 1;
     }
-    fomin::scalingShapesToScalePoint(shapes, shapes_count, scaleCenter, factor);
+    fomin::scalingShapesToScalePoint(shapes, shapes_count, scale_center, factor);
     std::cout << "after scaling \n";
     fomin::printShapeInfo(shapes, shapes_count);
   }
@@ -61,21 +61,21 @@ namespace fomin
       return {0.0, 0.0, {0.0, 0.0}};
     }
     rectangle_t first_frame = shapes[0]->getFrameRectangle();
-    double minX = first_frame.pos.x - first_frame.width / 2.0;
-    double maxX = first_frame.pos.x + first_frame.width / 2.0;
-    double minY = first_frame.pos.y - first_frame.height / 2.0;
-    double maxY = first_frame.pos.y + first_frame.height / 2.0;
+    double min_x = first_frame.pos.x - first_frame.width / 2.0;
+    double max_x = first_frame.pos.x + first_frame.width / 2.0;
+    double min_y = first_frame.pos.y - first_frame.height / 2.0;
+    double max_y = first_frame.pos.y + first_frame.height / 2.0;
     for (std::size_t i = 1; i < count; ++i)
     {
       rectangle_t frame = shapes[i]->getFrameRectangle();
-      minX = std::min(minX, frame.pos.x - frame.width / 2.0);
-      maxX = std::max(maxX, frame.pos.x + frame.width / 2.0);
-      minY = std::min(minY, frame.pos.y - frame.height / 2.0);
-      maxY = std::max(maxY, frame.pos.y + frame.height / 2.0);
+      min_x = std::min(min_x, frame.pos.x - frame.width / 2.0);
+      max_x = std::max(max_x, frame.pos.x + frame.width / 2.0);
+      min_y = std::min(min_y, frame.pos.y - frame.height / 2.0);
+      max_y = std::max(max_y, frame.pos.y + frame.height / 2.0);
     }
-    double frameHeight = maxY - minY;
-    double frameWidth = maxX - minX;
-    point_t frameCenter = {minX + frameWidth / 2.0, minY + frameHeight / 2.0};
+    double frameHeight = max_y - min_y;
+    double frameWidth = max_x - min_x;
+    point_t frameCenter = {min_x + frameWidth / 2.0, min_y + frameHeight / 2.0};
     return {frameWidth, frameHeight, frameCenter};
   }
   void printShapeInfo(const Shape* const* shapes, std::size_t count)

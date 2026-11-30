@@ -2,7 +2,7 @@
 #include <stdexcept>
 
 static const double PI = 3.1415926;
-fomin::Rubber::Rubber(const point_t &pos_bigger, double bigger_radius, const point_t &pos_lower, double lower_radius):
+fomin::Rubber::Rubber(const point_t& pos_bigger, double bigger_radius, const point_t& pos_lower, double lower_radius):
   pos_bigger_(pos_bigger),
   bigger_radius_(bigger_radius),
   pos_lower_(pos_lower),
@@ -21,13 +21,13 @@ double fomin::Rubber::getArea() const
 
 fomin::rectangle_t fomin::Rubber::getFrameRectangle() const
 {
-  return {bigger_radius_ * 2.0, bigger_radius_ * 2.0, pos_bigger_};
+  return {bigger_radius_ + bigger_radius_, bigger_radius_ + bigger_radius_, pos_bigger_};
 }
 
-void fomin::Rubber::move(const point_t &pos)
+void fomin::Rubber::move(const point_t& pos)
 {
-  double dx = pos.x - pos_lower_.x;
-  double dy = pos.y - pos_lower_.y;
+  const double dx = pos.x - pos_lower_.x;
+  const double dy = pos.y - pos_lower_.y;
   move(dx, dy);
 }
 

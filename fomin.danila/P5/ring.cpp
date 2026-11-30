@@ -19,7 +19,7 @@ double fomin::Ring::getArea() const
 
 fomin::rectangle_t fomin::Ring::getFrameRectangle() const
 {
-  return {bigger_range_ * 2.0, bigger_range_ * 2.0, pos_};
+  return {bigger_range_ + bigger_range_, bigger_range_ + bigger_range_, pos_};
 }
 
 void fomin::Ring::move(const point_t& pos)
