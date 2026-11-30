@@ -18,8 +18,8 @@ namespace serdyukov {
     double angle2_;
 
   public:
-    Complexquad(
-        const point_t& center, double distA, double distB, double distC, double distD, double angle1, double angle2);
+    Complexquad(const point_t& center, double dist_a, double dist_b, double dist_c, double dist_d, double angle1,
+        double angle2);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& point) override;

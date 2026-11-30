@@ -6,6 +6,7 @@
 #include <algorithm>
 
 namespace serdyukov {
+  constexpr double half = 0.5;
 
   namespace concavehelper {
 
@@ -38,8 +39,8 @@ namespace serdyukov {
 
   double Concave::getArea() const
   {
-    const double area1 = r1_ * r2_ * std::sin(angle2_ - angle1_) / 2.0;
-    const double area2 = r2_ * r3_ * std::sin(angle3_ - angle2_) / 2.0;
+    const double area1 = r1_ * r2_ * std::sin(angle2_ - angle1_) * half;
+    const double area2 = r2_ * r3_ * std::sin(angle3_ - angle2_) * half;
     return area1 + area2;
   }
 
@@ -49,24 +50,24 @@ namespace serdyukov {
     const point_t b = concavehelper::calculatePoint(center_, r2_, angle2_);
     const point_t c = concavehelper::calculatePoint(center_, r3_, angle3_);
 
-    double minX = std::min(center_.x, a.x);
-    minX = std::min(minX, b.x);
-    minX = std::min(minX, c.x);
+    double min_x = std::min(center_.x, a.x);
+    min_x = std::min(min_x, b.x);
+    min_x = std::min(min_x, c.x);
 
-    double maxX = std::max(center_.x, a.x);
-    maxX = std::max(maxX, b.x);
-    maxX = std::max(maxX, c.x);
+    double max_x = std::max(center_.x, a.x);
+    max_x = std::max(max_x, b.x);
+    max_x = std::max(max_x, c.x);
 
-    double minY = std::min(center_.y, a.y);
-    minY = std::min(minY, b.y);
-    minY = std::min(minY, c.y);
+    double min_y = std::min(center_.y, a.y);
+    min_y = std::min(min_y, b.y);
+    min_y = std::min(min_y, c.y);
 
-    double maxY = std::max(center_.y, a.y);
-    maxY = std::max(maxY, b.y);
-    maxY = std::max(maxY, c.y);
+    double max_y = std::max(center_.y, a.y);
+    max_y = std::max(max_y, b.y);
+    max_y = std::max(max_y, c.y);
 
-    const point_t frameCenter{(minX + maxX) / 2.0, (minY + maxY) / 2.0};
-    return rectangle_t(maxX - minX, maxY - minY, frameCenter);
+    const point_t frameCenter{(min_x + max_x) * half, (min_y + max_y) * half};
+    return rectangle_t(max_x - min_x, max_y - min_y, frameCenter);
   }
   void Concave::move(const point_t& point)
   {

@@ -11,6 +11,21 @@
 #include <stdexcept>
 
 namespace serdyukov {
+  constexpr double rectangle_width = 4.0;
+  constexpr double rectangle_height = 2.0;
+
+  constexpr double rectangle_center_x = 2.0;
+  constexpr double rectangle_center_y = 1.0;
+
+  constexpr double concave_center_x = -2.0;
+  constexpr double complexquad_center_x = 3.0;
+
+  constexpr double unit_distance = 1.0;
+  constexpr double third_turn = 2.0 / 3.0;
+  constexpr double two_thirds_turn = 4.0 / 3.0;
+  constexpr double quarter_turn = 1.0 / 2.0;
+
+  constexpr double half = 0.5;
   void scaleShapes(Shape *shapes[], point_t centers[], std::size_t size, const point_t &point, double coefficient);
   void printFrameRect(const rectangle_t &rectangle);
   rectangle_t getTotalFrameRect(Shape *shapes[], std::size_t size);
@@ -20,17 +35,22 @@ namespace serdyukov {
 int main()
 {
   const double pi = std::acos(-1.0);
-  serdyukov::Rectangle rectangle(4.0, 2.0, {2.0, 1.0});
 
-  serdyukov::Concave concave({-2.0, 0.0}, 1.0, 1.0, 1.0, 0.0, 2.0 * pi / 3.0, 4.0 * pi / 3.0);
+  serdyukov::Rectangle rectangle(serdyukov::rectangle_width, serdyukov::rectangle_height,
+      {serdyukov::rectangle_center_x, serdyukov::rectangle_center_y});
 
-  serdyukov::Complexquad complexquad({3.0, 0.0}, 1.0, 1.0, 1.0, 1.0, 0.0, pi / 2.0);
+  serdyukov::Concave concave({serdyukov::concave_center_x, 0.0}, serdyukov::unit_distance, serdyukov::unit_distance,
+      serdyukov::unit_distance, 0.0, pi * serdyukov::third_turn, pi * serdyukov::two_thirds_turn);
+
+  serdyukov::Complexquad complexquad({serdyukov::complexquad_center_x, 0.0}, serdyukov::unit_distance,
+      serdyukov::unit_distance, serdyukov::unit_distance, serdyukov::unit_distance, 0.0, pi * serdyukov::quarter_turn);
 
   serdyukov::Shape *shapes[] = {&rectangle, &concave, &complexquad};
 
   const char *names[] = {"Rectangle", "Concave", "Complexquad"};
 
-  serdyukov::point_t centers[] = {{2.0, 1.0}, {-2.0, 0.0}, {3.0, 0.0}};
+  serdyukov::point_t centers[] = {{serdyukov::rectangle_center_x, serdyukov::rectangle_center_y},
+      {serdyukov::concave_center_x, 0.0}, {serdyukov::complexquad_center_x, 0.0}};
 
   std::cout << std::fixed << std::setprecision(3);
   std::cout << "Before scaling" << '\n';
@@ -88,35 +108,35 @@ serdyukov::rectangle_t serdyukov::getTotalFrameRect(Shape *shapes[], std::size_t
 {
   const rectangle_t first = shapes[0]->getFrameRect();
 
-  double minX = first.pos.x - first.width / 2.0;
-  double maxX = first.pos.x + first.width / 2.0;
-  double minY = first.pos.y - first.height / 2.0;
-  double maxY = first.pos.y + first.height / 2.0;
+  double min_x = first.pos.x - first.width * half;
+  double max_x = first.pos.x + first.width * half;
+  double min_y = first.pos.y - first.height * half;
+  double max_y = first.pos.y + first.height * half;
 
   for (std::size_t i = 1; i < size; ++i) {
     const rectangle_t frame = shapes[i]->getFrameRect();
 
-    minX = std::min(minX, frame.pos.x - frame.width / 2.0);
-    maxX = std::max(maxX, frame.pos.x + frame.width / 2.0);
+    min_x = std::min(min_x, frame.pos.x - frame.width * half);
+    max_x = std::max(max_x, frame.pos.x + frame.width * half);
 
-    minY = std::min(minY, frame.pos.y - frame.height / 2.0);
-    maxY = std::max(maxY, frame.pos.y + frame.height / 2.0);
+    min_y = std::min(min_y, frame.pos.y - frame.height * half);
+    max_y = std::max(max_y, frame.pos.y + frame.height * half);
   }
 
-  const point_t center{(minX + maxX) / 2.0, (minY + maxY) / 2.0};
+  const point_t center{(min_x + max_x) * half, (min_y + max_y) * half};
 
-  return rectangle_t(maxX - minX, maxY - minY, center);
+  return rectangle_t(max_x - min_x, max_y - min_y, center);
 }
 
 void serdyukov::printShapes(Shape *shapes[], const char *names[], std::size_t size)
 {
-  double totalArea = 0.0;
+  double total_area = 0.0;
 
   for (std::size_t i = 0; i < size; ++i) {
     std::cout << '\n' << names[i] << '\n';
 
     const double area = shapes[i]->getArea();
-    totalArea += area;
+    total_area += area;
 
     std::cout << "Area: " << area << '\n';
 
@@ -124,7 +144,7 @@ void serdyukov::printShapes(Shape *shapes[], const char *names[], std::size_t si
     printFrameRect(shapes[i]->getFrameRect());
   }
 
-  std::cout << "\nTotal area: " << totalArea << '\n';
+  std::cout << "\nTotal area: " << total_area << '\n';
 
   std::cout << "\nOverall frame rectangle:\n";
   printFrameRect(getTotalFrameRect(shapes, size));

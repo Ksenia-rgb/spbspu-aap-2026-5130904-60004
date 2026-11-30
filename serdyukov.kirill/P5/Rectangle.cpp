@@ -4,6 +4,7 @@
 #include <limits>
 
 namespace serdyukov {
+
   Rectangle::Rectangle(double width, double height, const point_t& point):
     rectangle_(width, height, point)
   {
