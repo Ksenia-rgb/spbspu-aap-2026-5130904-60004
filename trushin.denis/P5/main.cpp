@@ -226,7 +226,7 @@ namespace trushin {
               << p.pos.x << ", " << p.pos.y << "}"
               << ")" << '\n';
   }
-}
+} // namespace trushin
 
 int main()
 {

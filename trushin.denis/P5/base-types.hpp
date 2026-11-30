@@ -12,5 +12,5 @@ namespace trushin {
     double height;
     point_t pos;
   };
-}
+} // namespace trushin
 #endif
