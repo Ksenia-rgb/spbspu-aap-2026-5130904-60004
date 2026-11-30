@@ -5,8 +5,10 @@
 #include <iostream>
 #include <stdexcept>
 
-namespace trushin {
-  class Rectangle : public Shape {
+namespace trushin
+{
+  class Rectangle: public Shape
+  {
   private:
     double width_;
     double height_;
@@ -21,21 +23,30 @@ namespace trushin {
     void scale(double k) override;
   };
 
-  Rectangle::Rectangle(double w, double h, point_t center)
-      : width_(w), height_(h), center_(center)
+  Rectangle::Rectangle(double w, double h, point_t center):
+    width_(w),
+    height_(h),
+    center_(center)
   {
-    if (w <= 0.0 || h <= 0.0) {
+    if (w <= 0.0 || h <= 0.0)
+    {
       throw std::invalid_argument("bad parametri");
     }
   }
-  double Rectangle::getArea() const { return width_ * height_; }
+  double Rectangle::getArea() const
+  {
+    return width_ * height_;
+  }
 
   rectangle_t Rectangle::getFrameRect() const
   {
     return rectangle_t{width_, height_, center_};
   }
 
-  void Rectangle::move(point_t p) { center_ = p; }
+  void Rectangle::move(point_t p)
+  {
+    center_ = p;
+  }
 
   void Rectangle::move(double dx, double dy)
   {
@@ -45,14 +56,16 @@ namespace trushin {
 
   void Rectangle::scale(double k)
   {
-    if (k <= 0) {
+    if (k <= 0)
+    {
       throw std::invalid_argument("bad parametr");
     }
     width_ *= k;
     height_ *= k;
   }
 
-  class Circle : public Shape {
+  class Circle: public Shape
+  {
   private:
     double radius_;
     point_t center_;
@@ -66,21 +79,30 @@ namespace trushin {
     void scale(double k) override;
   };
 
-  Circle::Circle(double r, point_t center) : radius_(r), center_(center)
+  Circle::Circle(double r, point_t center):
+    radius_(r),
+    center_(center)
   {
-    if (r <= 0.0) {
+    if (r <= 0.0)
+    {
       throw std::invalid_argument("bad parametr");
     }
   }
 
-  double Circle::getArea() const { return std::acos(-1.0) * radius_ * radius_; }
+  double Circle::getArea() const
+  {
+    return std::acos(-1.0) * radius_ * radius_;
+  }
 
   rectangle_t Circle::getFrameRect() const
   {
     return rectangle_t{radius_ * 2, radius_ * 2, center_};
   }
 
-  void Circle::move(point_t p) { center_ = p; }
+  void Circle::move(point_t p)
+  {
+    center_ = p;
+  }
 
   void Circle::move(double dx, double dy)
   {
@@ -90,13 +112,15 @@ namespace trushin {
 
   void Circle::scale(double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("bad parametr");
     }
     radius_ *= k;
   }
 
-  class Bubble : public Shape {
+  class Bubble: public Shape
+  {
   private:
     double radius_;
     point_t necenter_;
@@ -111,21 +135,26 @@ namespace trushin {
     void scale(double k) override;
   };
 
-  Bubble::Bubble(double r, point_t necentr, point_t center)
-      : radius_(r), necenter_(necentr), center_(center)
+  Bubble::Bubble(double r, point_t necentr, point_t center):
+    radius_(r),
+    necenter_(necentr),
+    center_(center)
   {
     const point_t nc = necenter_;
     const point_t c = center;
     const double eps = 1e-9;
     const double dx = std::fabs(nc.x - c.x);
     const double dy = std::fabs(nc.y - c.y);
-    if (r <= 0.0 || (dx <= eps && dy <= eps) ||
-        (std::sqrt(dx * dx + dy * dy) > r)) {
+    if (r <= 0.0 || (dx <= eps && dy <= eps) || (std::sqrt(dx * dx + dy * dy) > r))
+    {
       throw std::invalid_argument("bad parametri");
     }
   }
 
-  double Bubble::getArea() const { return std::acos(-1.0) * radius_ * radius_; }
+  double Bubble::getArea() const
+  {
+    return std::acos(-1.0) * radius_ * radius_;
+  }
 
   rectangle_t Bubble::getFrameRect() const
   {
@@ -151,7 +180,8 @@ namespace trushin {
 
   void Bubble::scale(double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("bad parametr");
     }
     radius_ *= k;
@@ -172,7 +202,8 @@ namespace trushin {
 
   rectangle_t generalRect(Shape **s, size_t n)
   {
-    if (n == 0) {
+    if (n == 0)
+    {
       throw std::invalid_argument("bad argument");
     }
     double max_right = 0;
@@ -180,25 +211,33 @@ namespace trushin {
     double max_top = 0;
     double max_bottom = 0;
     bool first = true;
-    for (size_t i = 0; i < n; ++i) {
+    for (size_t i = 0; i < n; ++i)
+    {
       const rectangle_t r = s[i]->getFrameRect();
-      if (first) {
+      if (first)
+      {
         max_right = r.pos.x + r.width / 2;
         max_left = r.pos.x - r.width / 2;
         max_top = r.pos.y + r.height / 2;
         max_bottom = r.pos.y - r.height / 2;
         first = false;
-      } else {
-        if (r.pos.x + r.width / 2 > max_right) {
+      }
+      else
+      {
+        if (r.pos.x + r.width / 2 > max_right)
+        {
           max_right = r.pos.x + r.width / 2;
         }
-        if (r.pos.x - r.width / 2 < max_left) {
+        if (r.pos.x - r.width / 2 < max_left)
+        {
           max_left = r.pos.x - r.width / 2;
         }
-        if (r.pos.y + r.height / 2 > max_top) {
+        if (r.pos.y + r.height / 2 > max_top)
+        {
           max_top = r.pos.y + r.height / 2;
         }
-        if (r.pos.y - r.height / 2 < max_bottom) {
+        if (r.pos.y - r.height / 2 < max_bottom)
+        {
           max_bottom = r.pos.y - r.height / 2;
         }
       }
@@ -212,18 +251,18 @@ namespace trushin {
   void output(Shape **a, size_t n)
   {
     double sum = 0;
-    for (size_t i = 0; i < n; ++i) {
+    for (size_t i = 0; i < n; ++i)
+    {
       const double area = a[i]->getArea();
       sum += area;
       const rectangle_t rec = a[i]->getFrameRect();
-      std::cout << "area = " << area << " Frame = " << "(" << rec.width << ", "
-                << rec.height << ", {" << rec.pos.x << ", " << rec.pos.y << "}"
+      std::cout << "area = " << area << " Frame = " << "(" << rec.width << ", " << rec.height << ", {" << rec.pos.x
+                << ", " << rec.pos.y << "}"
                 << ")" << '\n';
     }
     const rectangle_t p = generalRect(a, n);
     std::cout << "summ = " << sum << '\n';
-    std::cout << "general frame" << "(" << p.width << ", " << p.height << ", {"
-              << p.pos.x << ", " << p.pos.y << "}"
+    std::cout << "general frame" << "(" << p.width << ", " << p.height << ", {" << p.pos.x << ", " << p.pos.y << "}"
               << ")" << '\n';
   }
 }
@@ -237,7 +276,8 @@ int main()
   const double circleY = 5.0;
   const double bubbleRadius = 2.0;
   trushin::Shape *shapes[3] = {};
-  try {
+  try
+  {
     shapes[0] = new trushin::Rectangle(rectWidth, rectHeight, {1.0, 1.0});
     shapes[1] = new trushin::Circle(circleRadius, {circleX, circleY});
     shapes[2] = new trushin::Bubble(bubbleRadius, {1.0, 0.0}, {0.0, 0.0});
@@ -247,24 +287,31 @@ int main()
     double y = 0;
     double k = 0;
     std::cin >> x >> y >> k;
-    if (std::cin.fail() || k <= 0) {
+    if (std::cin.fail() || k <= 0)
+    {
       std::cerr << "bad input" << '\n';
-      for (size_t i = 0; i < 3; ++i) {
+      for (size_t i = 0; i < 3; ++i)
+      {
         delete shapes[i];
       }
       return 1;
     }
     const trushin::point_t j{x, y};
-    for (size_t i = 0; i < 3; ++i) {
+    for (size_t i = 0; i < 3; ++i)
+    {
       trushin::scaleFigure(*shapes[i], k, j);
     }
     std::cout << "after" << '\n';
     trushin::output(shapes, 3);
-    for (size_t i = 0; i < 3; ++i) {
+    for (size_t i = 0; i < 3; ++i)
+    {
       delete shapes[i];
     }
-  } catch (...) {
-    for (size_t i = 0; i < 3; ++i) {
+  }
+  catch (...)
+  {
+    for (size_t i = 0; i < 3; ++i)
+    {
       delete shapes[i];
     }
     std::cerr << "error" << '\n';

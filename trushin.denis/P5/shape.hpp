@@ -2,8 +2,10 @@
 #define SHAPE_HPP
 #include "base-types.hpp"
 
-namespace trushin {
-  class Shape {
+namespace trushin
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;
