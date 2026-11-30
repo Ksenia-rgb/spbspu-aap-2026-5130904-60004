@@ -11,7 +11,7 @@ namespace serdyukov {
     point_t calculatePoint(const point_t& center, double distance, double angle, bool pos_dir)
     {
       const double direction = pos_dir ? 1.0 : -1.0;
-      point_t point = {center.x + direction * distance * std::cos(angle), center.y * distance * std::sin(angle)};
+      point_t point = {center.x + direction * distance * std::cos(angle), center.y + distance * std::sin(angle)};
       return point;
     }
   }
@@ -30,7 +30,7 @@ namespace serdyukov {
       throw std::invalid_argument("Invalid parameters for ComplexQuad");
     }
     const double angle_dif = angle2_ - angle1_;
-    if (angle_dif <= std::numeric_limits< double >::min()) {
+    if (std::abs(std::sin(angle_dif)) <= std::numeric_limits< double >::epsilon()) {
       throw std::invalid_argument("Lines can't be parallel");
     }
   }
@@ -89,7 +89,7 @@ namespace serdyukov {
     if (coefficient <= 0.0) {
       throw std::invalid_argument("Invalid scale coefficient");
     }
-    const int mx = std::max({dist_a_, dist_b_, dist_c_, dist_d_});
+    const double mx = std::max({dist_a_, dist_b_, dist_c_, dist_d_});
     if (std::numeric_limits< double >::max() / coefficient < mx) {
       throw std::invalid_argument("Invalid scale coefficient: overflow");
     }
