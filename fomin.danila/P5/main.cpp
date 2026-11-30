@@ -60,50 +60,50 @@ namespace fomin
     {
       return {0.0, 0.0, {0.0, 0.0}};
     }
-    rectangle_t first_frame = shapes[0]->getFrameRectangle();
+    const rectangle_t first_frame = shapes[0]->getFrameRectangle();
     double min_x = first_frame.pos.x - first_frame.width / 2.0;
     double max_x = first_frame.pos.x + first_frame.width / 2.0;
     double min_y = first_frame.pos.y - first_frame.height / 2.0;
     double max_y = first_frame.pos.y + first_frame.height / 2.0;
     for (std::size_t i = 1; i < count; ++i)
     {
-      rectangle_t frame = shapes[i]->getFrameRectangle();
+      const rectangle_t frame = shapes[i]->getFrameRectangle();
       min_x = std::min(min_x, frame.pos.x - frame.width / 2.0);
       max_x = std::max(max_x, frame.pos.x + frame.width / 2.0);
       min_y = std::min(min_y, frame.pos.y - frame.height / 2.0);
       max_y = std::max(max_y, frame.pos.y + frame.height / 2.0);
     }
-    double frameHeight = max_y - min_y;
-    double frameWidth = max_x - min_x;
-    point_t frameCenter = {min_x + frameWidth / 2.0, min_y + frameHeight / 2.0};
+    const double frameHeight = max_y - min_y;
+    const double frameWidth = max_x - min_x;
+    const point_t frameCenter = {min_x + frameWidth / 2.0, min_y + frameHeight / 2.0};
     return {frameWidth, frameHeight, frameCenter};
   }
   void printShapeInfo(const Shape* const* shapes, std::size_t count)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (std::size_t i = 0; i < count; i++)
     {
-      double area = shapes[i]->getArea();
-      rectangle_t frame = shapes[i]->getFrameRectangle();
-      totalArea += area;
+      const double area = shapes[i]->getArea();
+      const rectangle_t frame = shapes[i]->getFrameRectangle();
+      total_area += area;
       std::cout << "Shape #" << (i + 1) << "," << "Area = " << area << ", "
                 << "FrameRectangle = {width: " << frame.width << ", " << "height: " << frame.height << " center:{"
                 << frame.pos.x << "," << frame.pos.y << "}}" << "\n";
     }
-    rectangle_t commonFrame = getCommonFrame(shapes, count);
-    std::cout << "Total area: " << totalArea << "\n"
-              << "Common frameRectangle: {width: " << commonFrame.width << " height: " << commonFrame.height
-              << " center:{" << commonFrame.pos.x << "," << commonFrame.pos.y << "}}" << "\n";
+    const rectangle_t common_frame = getCommonFrame(shapes, count);
+    std::cout << "Total area: " << total_area << "\n"
+              << "Common frameRectangle: {width: " << common_frame.width << " height: " << common_frame.height
+              << " center:{" << common_frame.pos.x << "," << common_frame.pos.y << "}}" << "\n";
   }
   void scalingShapesToScalePoint(Shape* const* shapes, std::size_t count, const point_t& scale_pos, double factor)
   {
     for (std::size_t i = 0; i < count; ++i)
     {
-      rectangle_t oldFrame = shapes[i]->getFrameRectangle();
+      rectangle_t old_frame = shapes[i]->getFrameRectangle();
       shapes[i]->move(scale_pos);
-      rectangle_t newFrame = shapes[i]->getFrameRectangle();
-      double dx = (oldFrame.pos.x - newFrame.pos.x) * factor;
-      double dy = (oldFrame.pos.y - newFrame.pos.y) * factor;
+      rectangle_t new_frame = shapes[i]->getFrameRectangle();
+      double dx = (old_frame.pos.x - new_frame.pos.x) * factor;
+      double dy = (old_frame.pos.y - new_frame.pos.y) * factor;
       shapes[i]->scale(factor);
       shapes[i]->move(dx, dy);
     }
