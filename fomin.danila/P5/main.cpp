@@ -18,14 +18,20 @@ namespace fomin
 
 const double rect_width_num = 4.0;
 const double rect_height_num = 6.0;
-const fomin::point_t& pos_ring = {5.0, 5.0};
+const double pos_ring_x = 5.0;
+const double pos_ring_y = 5.0;
 const double bigger_rad_ring = 4.0;
 const double lower_rad_ring = 2.0;
-const fomin::point_t& pos_rubber_bigger = {-3.0, -3.0};
+const double pos_rubber_bigger_x = -3.0;
+const double pos_rubber_bigger_y = -3.0;
+const double pos_rubber_lower_x = -1.0;
+const double pos_rubber_lower_y = -3.0;
 const double bigger_rad_rubber = 5.0;
-const fomin::point_t& pos_rubber_lower = {-1.0, -3.0};
 const double lower_rad_rubber = 1.5;
 const double divide_factor = 2.0;
+const fomin::point_t& pos_rubber_lower = {pos_rubber_lower_x, pos_rubber_lower_y};
+const fomin::point_t& pos_rubber_bigger = {pos_rubber_bigger_x, pos_rubber_bigger_y};
+const fomin::point_t& pos_ring = {pos_ring_x, pos_ring_y};
 
 int main()
 {
@@ -111,7 +117,7 @@ namespace fomin
   {
     for (std::size_t i = 0; i < count; ++i)
     {
-      rectangle_t old_frame = shapes[i]->getFrameRectangle();
+      const rectangle_t old_frame = shapes[i]->getFrameRectangle();
       shapes[i]->move(scale_pos);
       const rectangle_t new_frame = shapes[i]->getFrameRectangle();
       const double dx = (old_frame.pos.x - new_frame.pos.x) * factor;
