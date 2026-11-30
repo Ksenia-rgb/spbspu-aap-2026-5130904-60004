@@ -15,13 +15,25 @@ namespace fomin
   void printShapeInfo(const Shape* const* shapes, std::size_t count);
   void scalingShapesToScalePoint(Shape* const* shapes, std::size_t count, const point_t& scale_pos, double factor);
 }
+
+const double rect_width_num = 4.0;
+const double rect_height_num = 6.0;
+const fomin::point_t& pos_ring = {5.0, 5.0};
+const double bigger_rad_ring = 4.0;
+const double lower_rad_ring = 2.0;
+const fomin::point_t& pos_rubber_bigger = {-3.0, -3.0};
+const double bigger_rad_rubber = 5.0;
+const fomin::point_t& pos_rubber_lower = {-1.0, -3.0};
+const double lower_rad_rubber = 1.5;
+const double divide_factor = 2.0;
+
 int main()
 {
   try
   {
-    fomin::Rectangle rect({0.0, 0.0}, 4.0, 6.0);
-    fomin::Ring ring({5.0, 5.0}, 4.0, 2.0);
-    fomin::Rubber rubber({-3.0, -3.0}, 5.0, {-1.0, -3.0}, 1.5);
+    fomin::Rectangle rect({0.0, 0.0}, rect_width_num, rect_height_num);
+    fomin::Ring ring(pos_ring, bigger_rad_ring, lower_rad_ring);
+    fomin::Rubber rubber(pos_rubber_bigger, bigger_rad_rubber, pos_rubber_lower, lower_rad_rubber);
     const std::size_t shapes_count = 3;
     fomin::Shape* shapes[shapes_count] = {&rect, &ring, &rubber};
     std::cout << "Before scaling:" << "\n";
@@ -61,21 +73,21 @@ namespace fomin
       return {0.0, 0.0, {0.0, 0.0}};
     }
     const rectangle_t first_frame = shapes[0]->getFrameRectangle();
-    double min_x = first_frame.pos.x - first_frame.width / 2.0;
-    double max_x = first_frame.pos.x + first_frame.width / 2.0;
-    double min_y = first_frame.pos.y - first_frame.height / 2.0;
-    double max_y = first_frame.pos.y + first_frame.height / 2.0;
+    double min_x = first_frame.pos.x - first_frame.width / divide_factor;
+    double max_x = first_frame.pos.x + first_frame.width / divide_factor;
+    double min_y = first_frame.pos.y - first_frame.height / divide_factor;
+    double max_y = first_frame.pos.y + first_frame.height / divide_factor;
     for (std::size_t i = 1; i < count; ++i)
     {
       const rectangle_t frame = shapes[i]->getFrameRectangle();
-      min_x = std::min(min_x, frame.pos.x - frame.width / 2.0);
-      max_x = std::max(max_x, frame.pos.x + frame.width / 2.0);
-      min_y = std::min(min_y, frame.pos.y - frame.height / 2.0);
-      max_y = std::max(max_y, frame.pos.y + frame.height / 2.0);
+      min_x = std::min(min_x, frame.pos.x - frame.width / divide_factor);
+      max_x = std::max(max_x, frame.pos.x + frame.width / divide_factor);
+      min_y = std::min(min_y, frame.pos.y - frame.height / divide_factor);
+      max_y = std::max(max_y, frame.pos.y + frame.height / divide_factor);
     }
     const double frameHeight = max_y - min_y;
     const double frameWidth = max_x - min_x;
-    const point_t frameCenter = {min_x + frameWidth / 2.0, min_y + frameHeight / 2.0};
+    const point_t frameCenter = {min_x + frameWidth / divide_factor, min_y + frameHeight / divide_factor};
     return {frameWidth, frameHeight, frameCenter};
   }
   void printShapeInfo(const Shape* const* shapes, std::size_t count)
@@ -101,9 +113,9 @@ namespace fomin
     {
       rectangle_t old_frame = shapes[i]->getFrameRectangle();
       shapes[i]->move(scale_pos);
-      rectangle_t new_frame = shapes[i]->getFrameRectangle();
-      double dx = (old_frame.pos.x - new_frame.pos.x) * factor;
-      double dy = (old_frame.pos.y - new_frame.pos.y) * factor;
+      const rectangle_t new_frame = shapes[i]->getFrameRectangle();
+      const double dx = (old_frame.pos.x - new_frame.pos.x) * factor;
+      const double dy = (old_frame.pos.y - new_frame.pos.y) * factor;
       shapes[i]->scale(factor);
       shapes[i]->move(dx, dy);
     }
