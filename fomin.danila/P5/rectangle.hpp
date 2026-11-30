@@ -1,8 +1,10 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 #include "shape.hpp"
-namespace fomin {
-  class Rectangle: public Shape {
+namespace fomin
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(const point_t &pos, double width, double height);
 
@@ -17,5 +19,5 @@ namespace fomin {
     double width_;
     double height_;
   };
-} // namespace fomin
+}
 #endif

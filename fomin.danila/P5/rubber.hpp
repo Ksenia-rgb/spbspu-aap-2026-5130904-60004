@@ -1,8 +1,10 @@
 #ifndef RUBBER_HPP
 #define RUBBER_HPP
 #include "shape.hpp"
-namespace fomin {
-  class Rubber: public Shape {
+namespace fomin
+{
+  class Rubber: public Shape
+  {
   public:
     Rubber(const point_t &pos_bigger, double bigger_raduis, const point_t &pos_lower, double lower_radius);
 
@@ -18,6 +20,5 @@ namespace fomin {
     point_t pos_lower_;
     double lower_radius_;
   };
-} // namespace fomin
-
+}
 #endif

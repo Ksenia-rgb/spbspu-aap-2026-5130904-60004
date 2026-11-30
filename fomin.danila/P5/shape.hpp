@@ -1,8 +1,10 @@
 #ifndef SHAPE_HPP
 #define SHAPE_HPP
 #include "base-type.hpp"
-namespace fomin {
-  class Shape {
+namespace fomin
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;
@@ -11,5 +13,5 @@ namespace fomin {
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double factor) = 0;
   };
-} // namespace fomin
+}
 #endif

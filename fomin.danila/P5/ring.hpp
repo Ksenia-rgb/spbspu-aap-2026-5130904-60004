@@ -1,8 +1,10 @@
 #ifndef RING_HPP
 #define RING_HPP
 #include "shape.hpp"
-namespace fomin {
-  class Ring: public Shape {
+namespace fomin
+{
+  class Ring: public Shape
+  {
   public:
     Ring(const point_t &pos, double bigger_range, double lower_range);
     double getArea() const override;
@@ -16,5 +18,5 @@ namespace fomin {
     double bigger_range_;
     double lower_range_;
   };
-} // namespace fomin
+}
 #endif

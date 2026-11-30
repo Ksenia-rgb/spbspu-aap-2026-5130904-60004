@@ -8,7 +8,8 @@ fomin::Rubber::Rubber(const point_t &pos_bigger, double bigger_radius, const poi
   pos_lower_(pos_lower),
   lower_radius_(lower_radius)
 {
-  if (bigger_radius <= 0.0 || lower_radius <= 0.0) {
+  if (bigger_radius <= 0.0 || lower_radius <= 0.0)
+  {
     throw std::invalid_argument("Every raduis must be more than zero");
   }
 }
@@ -40,7 +41,8 @@ void fomin::Rubber::move(double dx, double dy)
 
 void fomin::Rubber::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Scale factor must be more than zero");
   }
   bigger_radius_ *= factor;

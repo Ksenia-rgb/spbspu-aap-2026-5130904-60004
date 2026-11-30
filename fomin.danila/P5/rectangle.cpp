@@ -6,7 +6,8 @@ fomin::Rectangle::Rectangle(const point_t &pos, double width, double height):
   width_(width),
   height_(height)
 {
-  if (width <= 0.0 || height <= 0.0) {
+  if (width <= 0.0 || height <= 0.0)
+  {
     throw std::invalid_argument("Width and height must be more than zero");
   }
 }
@@ -34,7 +35,8 @@ void fomin::Rectangle::move(double dx, double dy)
 
 void fomin::Rectangle::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("incrase factor must be more than zero ");
   }
   height_ *= factor;
