@@ -1,53 +1,34 @@
 #include <iostream>
-#include <stdexcept>
-#include <clocale>
-namespace romanov
-{
-  int localMaxNumber();
-}
+#include "LocalMaxCounter.hpp"
+
 int main()
 {
-  std::setlocale(LC_ALL, "Russian");
-  std::cout << "Введите последовательность чисел, 0 - конец ввода\n";
-  try
+  std::cout << "Type sequnce of ints, 0 - end of input\n";
+
+  romanov::LocalMaxCounter counter;
+  int value = 0;
+
+  while (std::cin >> value && value != 0)
   {
-    const int res = romanov::localMaxNumber();
-    std::cout << res << "\n";
+    counter(value);
   }
-  catch (std::invalid_argument &e)
-  {
-    std::cout << e.what();
-    return 1;
-  }
-  catch (std::logic_error &e)
-  {
-    std::cout << e.what();
-    return 2;
-  }
-  return 0;
-}
-int romanov::localMaxNumber()
-{
-  int third = 0, second = 0, first = 0;
-  int input_count = 0, local_max_count = 0;
-  while (std::cin >> third && third != 0)
-  {
-    input_count++;
-    if (input_count >= 3 && second > third && second > first)
-    {
-      local_max_count++;
-    }
-    first = second;
-    second = third;
-  }
+
   if (std::cin.fail())
   {
-    throw std::invalid_argument("Программа принимает только целые числа\n");
+    std::cerr << "Integers only\n";
+    return 1;
   }
-  if (input_count == 0)
-  {
-    throw std::logic_error("Слишком мало значений\n");
-  }
-  return local_max_count;
-}
 
+  try
+  {
+    const size_t result = counter();
+    std::cout << result << "\n";
+  }
+  catch (const std::logic_error& e)
+  {
+    std::cerr << "Error: " << e.what() << "\n";
+    return 2;
+  }
+
+  return 0;
+}
