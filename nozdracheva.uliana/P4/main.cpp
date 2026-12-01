@@ -114,7 +114,8 @@ int main()
 
     if (words.size() == 0)
     {
-      std::cout << "\n";
+      std::cerr << "Empty input\n";
+      return invalid_data;
     }
   }
   catch (const std::bad_alloc&)

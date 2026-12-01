@@ -50,7 +50,6 @@ namespace nozdracheva
     FigureArray preappend(const FigureArray& other) const;
     FigureArray preappend(FigureArray&& other) const;
 
-    // merge methods return how many duplicate addresses were removed.
     std::size_t merge();
     std::pair< FigureArray, std::size_t > merge() const;
     std::size_t merge(const Shape& shape);
