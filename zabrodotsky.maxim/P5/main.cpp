@@ -5,10 +5,11 @@
 #include <stdexcept>
 
 namespace {
-constexpr double INF = 1e18;
+  constexpr double INF = 1e18;
 }
 
-void print(zabrodotsky::Shape **s, size_t n) {
+void print(zabrodotsky::Shape **s, size_t n)
+{
   double area = 0;
   double min_x = INF;
   double max_x = -INF;
@@ -17,20 +18,19 @@ void print(zabrodotsky::Shape **s, size_t n) {
   for (size_t i = 0; i < n; ++i) {
     const auto r = s[i]->getFrameRect();
     area += s[i]->getArea();
-    std::cout << "Area: " << s[i]->getArea() << " | Frame: " << r.width << "x"
-              << r.height << " (" << r.pos.x << ", " << r.pos.y << ")\n";
+    std::cout << "Area: " << s[i]->getArea() << " | Frame: " << r.width << "x" << r.height << " (" << r.pos.x << ", "
+              << r.pos.y << ")\n";
     min_x = std::min(min_x, r.pos.x - r.width / 2);
     max_x = std::max(max_x, r.pos.x + r.width / 2);
     min_y = std::min(min_y, r.pos.y - r.height / 2);
     max_y = std::max(max_y, r.pos.y + r.height / 2);
   }
-  std::cout << "Total area: " << area << " | All Frame: " << (max_x - min_x)
-            << "x" << (max_y - min_y) << " (" << (min_x + max_x) / 2 << ", "
-            << (min_y + max_y) / 2 << ")\n";
+  std::cout << "Total area: " << area << " | All Frame: " << (max_x - min_x) << "x" << (max_y - min_y) << " ("
+            << (min_x + max_x) / 2 << ", " << (min_y + max_y) / 2 << ")\n";
 }
 
-void scaleAll(zabrodotsky::Shape **s, size_t n, zabrodotsky::point_t o,
-              double k) {
+void scaleAll(zabrodotsky::Shape **s, size_t n, zabrodotsky::point_t o, double k)
+{
   for (size_t i = 0; i < n; ++i) {
     const auto p1 = s[i]->getFrameRect().pos;
     s[i]->move(o);
@@ -40,7 +40,8 @@ void scaleAll(zabrodotsky::Shape **s, size_t n, zabrodotsky::point_t o,
   }
 }
 
-int main() {
+int main()
+{
   zabrodotsky::Shape *s[2] = {nullptr, nullptr};
   int code = 0;
   try {
