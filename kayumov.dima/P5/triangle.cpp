@@ -1,7 +1,7 @@
 #include "triangle.hpp"
 #include <stdexcept>
-#include <cmath>
 #include <algorithm>
+#include <cmath>
 
 kayumov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c):
   a_(a),
@@ -10,30 +10,31 @@ kayumov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c
 {
   if (Triangle::getArea() <= 0.0)
   {
-    throw std::invalid_argument("Triangle vertices must not be collinear");
+    throw std::invalid_argument("Triangle vertices cannot be collinear");
   }
 }
 
 double kayumov::Triangle::getArea() const
 {
-  double cross = (b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y);
-  return 0.5 * std::abs(cross);
+  const double cross = (b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y);
+  constexpr double HALF = 0.5;
+  return HALF * std::abs(cross);
 }
 
 kayumov::rectangle_t kayumov::Triangle::getFrameRect() const
 {
-  double minX = std::min({a_.x, b_.x, c_.x});
-  double maxX = std::max({a_.x, b_.x, c_.x});
-  double minY = std::min({a_.y, b_.y, c_.y});
-  double maxY = std::max({a_.y, b_.y, c_.y});
-
-  return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+  const double min_x = std::min({a_.x, b_.x, c_.x});
+  const double max_x = std::max({a_.x, b_.x, c_.x});
+  const double min_y = std::min({a_.y, b_.y, c_.y});
+  const double max_y = std::max({a_.y, b_.y, c_.y});
+  constexpr double HALF = 0.5;
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) * HALF, (min_y + max_y) * HALF}};
 }
 
-void kayumov::Triangle::move(const point_t& pos)
+void kayumov::Triangle::move(const point_t& newPos)
 {
-  point_t center = getCenter();
-  move(pos.x - center.x, pos.y - center.y);
+  const point_t center = getCenter();
+  move(newPos.x - center.x, newPos.y - center.y);
 }
 
 void kayumov::Triangle::move(double dx, double dy)
@@ -52,16 +53,14 @@ void kayumov::Triangle::scale(double factor)
   {
     throw std::invalid_argument("Scale factor must be positive");
   }
-  point_t center = getCenter();
-  a_.x = center.x + (a_.x - center.x) * factor;
-  a_.y = center.y + (a_.y - center.y) * factor;
-  b_.x = center.x + (b_.x - center.x) * factor;
-  b_.y = center.y + (b_.y - center.y) * factor;
-  c_.x = center.x + (c_.x - center.x) * factor;
-  c_.y = center.y + (c_.y - center.y) * factor;
+  const point_t center = getCenter();
+  a_ = {center.x + (a_.x - center.x) * factor, center.y + (a_.y - center.y) * factor};
+  b_ = {center.x + (b_.x - center.x) * factor, center.y + (b_.y - center.y) * factor};
+  c_ = {center.x + (c_.x - center.x) * factor, center.y + (c_.y - center.y) * factor};
 }
 
 kayumov::point_t kayumov::Triangle::getCenter() const
 {
-  return {(a_.x + b_.x + c_.x) / 3.0, (a_.y + b_.y + c_.y) / 3.0};
+  constexpr double VERTICES_COUNT = 3.0;
+  return {(a_.x + b_.x + c_.x) / VERTICES_COUNT, (a_.y + b_.y + c_.y) / VERTICES_COUNT};
 }

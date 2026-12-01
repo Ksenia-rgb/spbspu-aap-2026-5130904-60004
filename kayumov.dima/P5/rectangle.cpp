@@ -10,13 +10,14 @@ kayumov::Rectangle::Rectangle(double width, double height, const point_t& pos):
   }
 }
 
-kayumov::Rectangle::Rectangle(const point_t& bottomLeft, const point_t& topRight):
-  rect_{topRight.x - bottomLeft.x, topRight.y - bottomLeft.y,
-      {(bottomLeft.x + topRight.x) / 2.0, (bottomLeft.y + topRight.y) / 2.0}}
+kayumov::Rectangle::Rectangle(const point_t& bottom_left, const point_t& top_right):
+  rect_{top_right.x - bottom_left.x, top_right.y - bottom_left.y, {0.0, 0.0}}
 {
+  constexpr double HALF = 0.5;
+  rect_.pos = {(bottom_left.x + top_right.x) * HALF, (bottom_left.y + top_right.y) * HALF};
   if (rect_.width <= 0.0 || rect_.height <= 0.0)
   {
-    throw std::invalid_argument("Invalid corner coordinates for Rectangle");
+    throw std::invalid_argument("Invalid rectangle coordinates");
   }
 }
 
@@ -30,9 +31,9 @@ kayumov::rectangle_t kayumov::Rectangle::getFrameRect() const
   return rect_;
 }
 
-void kayumov::Rectangle::move(const point_t& pos)
+void kayumov::Rectangle::move(const point_t& newPos)
 {
-  rect_.pos = pos;
+  rect_.pos = newPos;
 }
 
 void kayumov::Rectangle::move(double dx, double dy)
