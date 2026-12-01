@@ -15,7 +15,9 @@ namespace romanov
   const double k4 = 4.0;
   const double k15 = 1.5;
   const double k0 = 0.0;
-  const unsigned int kShpsCnt = 3;
+  const double k1 = 1.0;
+  const double k5 = 5.0;
+  const unsigned int kShpsCnt = 4;
   const unsigned int kRctPints = 4;
   const unsigned int kPlgnPnts = 5;
 
@@ -33,12 +35,14 @@ int main()
   try
   {
     const point_t r_pts[kRctPints] = {point_t(k0, k0), point_t(k2, k0), point_t(k2, k2), point_t(k0, k2)};
-    shapes[0] = new Rectangle(r_pts[0], r_pts[1], r_pts[2], r_pts[kShpsCnt]);
+    shapes[0] = new Rectangle(k3, k1, point_t(k5, k2));
 
-    shapes[1] = new Complexquad(point_t(k0, k0), point_t(k4, k4), point_t(k4, k0), point_t(k0, k4));
+    shapes[1] = new Rectangle(r_pts[0], r_pts[1], r_pts[2], r_pts[3]);
+
+    shapes[2] = new Complexquad(point_t(k0, k0), point_t(k4, k4), point_t(k4, k0), point_t(k0, k4));
 
     point_t p_pts[kPlgnPnts] = {point_t(k0, k0), point_t(k3, k0), point_t(k3, k3), point_t(k15, k4), point_t(k0, k3)};
-    shapes[2] = new Polygon(p_pts, kPlgnPnts);
+    shapes[3] = new Polygon(p_pts, kPlgnPnts);
 
     std::cout << "--- BEFORE SCALING ---\n";
     printInfo(shapes, SHAPES_COUNT);
