@@ -18,19 +18,15 @@ void print(zabrodotsky::Shape **s, size_t n) {
     const auto r = s[i]->getFrameRect();
     area += s[i]->getArea();
     std::cout << "Area: " << s[i]->getArea() << " | Frame: " << r.width << "x"
-              << r.height << " (" << r.pos.x << ", " << r.pos.y
-              << ")
-                 ";
-        min_x = std::min(min_x, r.pos.x - r.width / 2);
+              << r.height << " (" << r.pos.x << ", " << r.pos.y << ")\n";
+    min_x = std::min(min_x, r.pos.x - r.width / 2);
     max_x = std::max(max_x, r.pos.x + r.width / 2);
     min_y = std::min(min_y, r.pos.y - r.height / 2);
     max_y = std::max(max_y, r.pos.y + r.height / 2);
   }
   std::cout << "Total area: " << area << " | All Frame: " << (max_x - min_x)
             << "x" << (max_y - min_y) << " (" << (min_x + max_x) / 2 << ", "
-            << (min_y + max_y) / 2
-            << ")
-               ";
+            << (min_y + max_y) / 2 << ")\n";
 }
 
 void scaleAll(zabrodotsky::Shape **s, size_t n, zabrodotsky::point_t o,
@@ -60,10 +56,8 @@ int main() {
     scaleAll(s, 2, o, k);
     print(s, 2);
   } catch (const std::exception &e) {
-    std::cerr << e.what()
-              << "
-                 ";
-        code = 1;
+    std::cerr << e.what() << "\n";
+    code = 1;
   }
   for (auto p : s) {
     delete p;
