@@ -7,9 +7,7 @@ namespace dorofeev
     cur_(0),
     best_(0),
     first_(true)
-  {
-  }
-
+  {}
   void MonIncCounter::operator()(int x)
   {
     if (!first_ && x >= prev_)
