@@ -2,8 +2,10 @@
 #define TRIANGLE_HPP
 #include "shape.hpp"
 
-namespace zabrodotsky {
-class Triangle : public Shape {
+namespace zabrodotsky
+{
+class Triangle : public Shape
+{
 public:
   Triangle(const point_t &a, const point_t &b, const point_t &c);
   double getArea() const override;

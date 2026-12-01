@@ -2,8 +2,10 @@
 #define SHAPE_HPP
 #include "base-types.hpp"
 
-namespace zabrodotsky {
-struct Shape {
+namespace zabrodotsky
+{
+struct Shape
+{
   virtual ~Shape() = default;
   virtual double getArea() const = 0;
   virtual rectangle_t getFrameRect() const = 0;

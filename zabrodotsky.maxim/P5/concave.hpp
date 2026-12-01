@@ -2,8 +2,10 @@
 #define CONCAVE_HPP
 #include "shape.hpp"
 
-namespace zabrodotsky {
-class Concave : public Shape {
+namespace zabrodotsky
+{
+class Concave : public Shape
+{
 public:
   Concave(const point_t &a, const point_t &b, const point_t &c,
           const point_t &d);
