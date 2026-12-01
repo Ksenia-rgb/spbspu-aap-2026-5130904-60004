@@ -2,8 +2,13 @@
 #define BASE_TYPES_HPP
 
 namespace zabrodotsky {
-  struct point_t { double x, y; };
-  struct rectangle_t { double width, height; point_t pos; };
-}
-#endif
+struct point_t {
+  double x, y;
+};
 
+struct rectangle_t {
+  double width, height;
+  point_t pos;
+};
+} // namespace zabrodotsky
+#endif
