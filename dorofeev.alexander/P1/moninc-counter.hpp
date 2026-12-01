@@ -3,8 +3,10 @@
 
 #include <cstddef>
 
-namespace dorofeev {
-  class MonIncCounter {
+namespace dorofeev
+{
+  class MonIncCounter
+  {
   private:
     int prev_;
     std::size_t cur_;

@@ -1,21 +1,27 @@
 #include "moninc-counter.hpp"
 
-namespace dorofeev {
+namespace dorofeev
+{
   MonIncCounter::MonIncCounter():
     prev_(0),
     cur_(0),
     best_(0),
     first_(true)
-  {}
+  {
+  }
 
   void MonIncCounter::operator()(int x)
   {
-    if (!first_ && x >= prev_) {
+    if (!first_ && x >= prev_)
+    {
       cur_++;
-    } else {
+    }
+    else
+    {
       cur_ = 1;
     }
-    if (cur_ > best_) {
+    if (cur_ > best_)
+    {
       best_ = cur_;
     }
 
