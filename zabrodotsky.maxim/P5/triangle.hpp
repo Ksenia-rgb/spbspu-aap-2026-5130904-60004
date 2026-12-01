@@ -15,5 +15,5 @@ public:
 private:
   point_t a_, b_, c_;
 };
-} // namespace zabrodotsky
+}
 #endif

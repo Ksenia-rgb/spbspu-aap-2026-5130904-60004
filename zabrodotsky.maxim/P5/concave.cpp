@@ -11,7 +11,7 @@ double triArea(zabrodotsky::point_t a, zabrodotsky::point_t b,
                zabrodotsky::point_t c) {
   return HALF * std::abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y));
 }
-} // namespace
+}
 
 zabrodotsky::Concave::Concave(const point_t &a, const point_t &b,
                               const point_t &c, const point_t &d)
