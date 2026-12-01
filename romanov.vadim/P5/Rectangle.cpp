@@ -7,6 +7,7 @@ namespace romanov
   const double kEpsilon = 1e-9;
   const double kTwo = 2.0;
   const int kNumPoints = 4;
+  
   bool isSamePoint(const point_t& a, const point_t& b)
   {
     const double meas_err = kEpsilon;
@@ -51,7 +52,14 @@ namespace romanov
     pos_.setX((min_x + max_x) / kTwo);
     pos_.setY((min_y + max_y) / kTwo);
   }
-
+  Rectangle::Rectangle(double width, double height, const point_t& pos) :
+    width_(width), height_(height), pos_(pos)
+  {
+    if (width <= 0.0 || height <=0.0)
+    {
+      throw std::invalid_argument("width and height must be positive");
+    }
+  }
   double Rectangle::getArea() const
   {
     return width_ * height_;
