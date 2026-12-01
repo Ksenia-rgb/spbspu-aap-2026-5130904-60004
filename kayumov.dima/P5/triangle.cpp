@@ -31,10 +31,10 @@ kayumov::rectangle_t kayumov::Triangle::getFrameRect() const
   return {max_x - min_x, max_y - min_y, {(min_x + max_x) * HALF, (min_y + max_y) * HALF}};
 }
 
-void kayumov::Triangle::move(const point_t& newPos)
+void kayumov::Triangle::move(const point_t& new_pos)
 {
   const point_t center = getCenter();
-  move(newPos.x - center.x, newPos.y - center.y);
+  move(new_pos.x - center.x, new_pos.y - center.y);
 }
 
 void kayumov::Triangle::move(double dx, double dy)

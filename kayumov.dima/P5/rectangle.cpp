@@ -31,9 +31,9 @@ kayumov::rectangle_t kayumov::Rectangle::getFrameRect() const
   return rect_;
 }
 
-void kayumov::Rectangle::move(const point_t& newPos)
+void kayumov::Rectangle::move(const point_t& new_pos)
 {
-  rect_.pos = newPos;
+  rect_.pos = new_pos;
 }
 
 void kayumov::Rectangle::move(double dx, double dy)
