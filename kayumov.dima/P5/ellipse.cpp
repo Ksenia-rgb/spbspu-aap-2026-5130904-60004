@@ -2,12 +2,13 @@
 #include <stdexcept>
 #include <cmath>
 
-kayumov::Ellipse::Ellipse(double rx, double ry, const point_t& pos) :
+kayumov::Ellipse::Ellipse(double rx, double ry, const point_t& pos):
   rx_(rx),
   ry_(ry),
   pos_(pos)
 {
-  if (rx <= 0.0 || ry <= 0.0) {
+  if (rx <= 0.0 || ry <= 0.0)
+  {
     throw std::invalid_argument("Ellipse radii must be positive");
   }
 }
@@ -20,7 +21,7 @@ double kayumov::Ellipse::getArea() const
 
 kayumov::rectangle_t kayumov::Ellipse::getFrameRect() const
 {
-  return { 2.0 * rx_, 2.0 * ry_, pos_ };
+  return {2.0 * rx_, 2.0 * ry_, pos_};
 }
 
 void kayumov::Ellipse::move(const point_t& pos)
@@ -36,7 +37,8 @@ void kayumov::Ellipse::move(double dx, double dy)
 
 void kayumov::Ellipse::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Scale factor must be positive");
   }
   rx_ *= factor;

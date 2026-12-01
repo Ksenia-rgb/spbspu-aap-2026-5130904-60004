@@ -3,12 +3,13 @@
 #include <cmath>
 #include <algorithm>
 
-kayumov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c) :
+kayumov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c):
   a_(a),
   b_(b),
   c_(c)
 {
-  if (getArea() <= 0.0) {
+  if (Triangle::getArea() <= 0.0)
+  {
     throw std::invalid_argument("Triangle vertices must not be collinear");
   }
 }
@@ -21,16 +22,12 @@ double kayumov::Triangle::getArea() const
 
 kayumov::rectangle_t kayumov::Triangle::getFrameRect() const
 {
-  double minX = std::min({ a_.x, b_.x, c_.x });
-  double maxX = std::max({ a_.x, b_.x, c_.x });
-  double minY = std::min({ a_.y, b_.y, c_.y });
-  double maxY = std::max({ a_.y, b_.y, c_.y });
+  double minX = std::min({a_.x, b_.x, c_.x});
+  double maxX = std::max({a_.x, b_.x, c_.x});
+  double minY = std::min({a_.y, b_.y, c_.y});
+  double maxY = std::max({a_.y, b_.y, c_.y});
 
-  return {
-    maxX - minX,
-    maxY - minY,
-    { (minX + maxX) / 2.0, (minY + maxY) / 2.0 }
-  };
+  return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
 }
 
 void kayumov::Triangle::move(const point_t& pos)
@@ -51,7 +48,8 @@ void kayumov::Triangle::move(double dx, double dy)
 
 void kayumov::Triangle::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Scale factor must be positive");
   }
   point_t center = getCenter();
@@ -65,8 +63,5 @@ void kayumov::Triangle::scale(double factor)
 
 kayumov::point_t kayumov::Triangle::getCenter() const
 {
-  return {
-    (a_.x + b_.x + c_.x) / 3.0,
-    (a_.y + b_.y + c_.y) / 3.0
-  };
+  return {(a_.x + b_.x + c_.x) / 3.0, (a_.y + b_.y + c_.y) / 3.0};
 }

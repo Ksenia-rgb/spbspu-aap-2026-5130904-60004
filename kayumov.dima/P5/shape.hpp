@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace kayumov {
-  class Shape {
+namespace kayumov
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
 

@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace kayumov {
-  class Rectangle : public Shape {
+namespace kayumov
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(double width, double height, const point_t& pos);
     Rectangle(const point_t& bottomLeft, const point_t& topRight);
