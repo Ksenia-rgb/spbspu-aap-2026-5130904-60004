@@ -5,26 +5,26 @@
 
 namespace
 {
-constexpr double HALF = 0.5;
-constexpr double EPSILON = 1e-9;
+  constexpr double HALF = 0.5;
+  constexpr double EPSILON = 1e-9;
 
-double triArea(zabrodotsky::point_t a, zabrodotsky::point_t b,
-               zabrodotsky::point_t c)
-{
-  return HALF * std::abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y));
-}
+  double triArea(zabrodotsky::point_t a, zabrodotsky::point_t b, zabrodotsky::point_t c)
+  {
+    return HALF * std::abs((b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y));
+  }
 }
 
-zabrodotsky::Concave::Concave(const point_t &a, const point_t &b,
-                              const point_t &c, const point_t &d)
-    : a_(a), b_(b), c_(c), d_(d)
+zabrodotsky::Concave::Concave(const point_t &a, const point_t &b, const point_t &c, const point_t &d):
+  a_(a),
+  b_(b),
+  c_(c),
+  d_(d)
 {
   const double s = triArea(a, b, d);
   const double s1 = triArea(c, a, b);
   const double s2 = triArea(c, b, d);
   const double s3 = triArea(c, d, a);
-  if (s <= 0 || std::abs(s - (s1 + s2 + s3)) > EPSILON || s1 == 0 || s2 == 0 ||
-      s3 == 0)
+  if (s <= 0 || std::abs(s - (s1 + s2 + s3)) > EPSILON || s1 == 0 || s2 == 0 || s3 == 0)
   {
     throw std::invalid_argument("Bad concave");
   }
@@ -41,8 +41,7 @@ zabrodotsky::rectangle_t zabrodotsky::Concave::getFrameRect() const
   const double max_x = std::max({a_.x, b_.x, c_.x, d_.x});
   const double min_y = std::min({a_.y, b_.y, c_.y, d_.y});
   const double max_y = std::max({a_.y, b_.y, c_.y, d_.y});
-  return {
-      max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
+  return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2, (min_y + max_y) / 2}};
 }
 
 void zabrodotsky::Concave::move(const point_t &pos)
