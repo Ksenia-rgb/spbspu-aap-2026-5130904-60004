@@ -14,7 +14,7 @@ namespace maldonado {
       bool has_elements = false;
 
       for (int i = 0; i < rows; ++i) {
-        int j = i + diff;
+        const int j = i + diff;
         if (j >= 0 && j < cols) {
           current_sum += matrix[i][j];
           has_elements = true;
@@ -41,7 +41,7 @@ namespace maldonado {
       bool has_elements = false;
 
       for (int i = 0; i < rows; ++i) {
-        int j = i + diff;
+        const int j = i + diff;
         if (j >= 0 && j < cols) {
           current_sum += matrix[i * cols + j];
           has_elements = true;
@@ -67,9 +67,11 @@ int main(int argc, char* argv[])
     return 1;
   }
 
+  const int MAX_SIZE = 100;
+
   int mode = 0;
   try {
-    std::string arg1(argv[1]);
+    const std::string arg1(argv[1]);
     if (arg1 != "1" && arg1 != "2") {
       std::cerr << "Error: First parameter must be 1 or 2.\n";
       return 1;
@@ -80,20 +82,20 @@ int main(int argc, char* argv[])
     return 1;
   }
 
-  std::ifstream inFile(argv[2]);
-  if (!inFile.is_open()) {
+  std::ifstream in_file(argv[2]);
+  if (!in_file.is_open()) {
     std::cerr << "Error: Cannot open input file.\n";
     return 2;
   }
 
   int rows = 0;
   int cols = 0;
-  if (!(inFile >> rows >> cols) || rows < 0 || cols < 0) {
+  if (!(in_file >> rows >> cols) || rows < 0 || cols < 0) {
     std::cerr << "Error: Invalid matrix dimensions.\n";
     return 2;
   }
 
-  if (mode == 1 && rows * cols > 10000) {
+  if (mode == 1 && rows * cols > MAX_SIZE * MAX_SIZE) {
     std::cerr << "Error: Matrix too large for static allocation.\n";
     return 2;
   }
@@ -101,17 +103,16 @@ int main(int argc, char* argv[])
   long long result = 0;
 
   if (mode == 1) {
-    const int MAX_SIZE = 100;
-    if (rows > MAX_SIZE || cols > MAX_SIZE || rows * cols > 10000) {
-      int static_matrix[10000];
+    if (rows > MAX_SIZE || cols > MAX_SIZE || rows * cols > MAX_SIZE * MAX_SIZE) {
+      int static_matrix[MAX_SIZE * MAX_SIZE];
       for (int i = 0; i < rows * cols; ++i) {
-        if (!(inFile >> static_matrix[i])) {
+        if (!(in_file >> static_matrix[i])) {
           std::cerr << "Error: Failed to read matrix elements.\n";
           return 2;
         }
       }
-      int dummy;
-      if (inFile >> dummy) {
+      int dummy = 0;
+      if (in_file >> dummy) {
         std::cerr << "Error: Extra data in input file.\n";
         return 2;
       }
@@ -120,14 +121,14 @@ int main(int argc, char* argv[])
       int static_matrix[MAX_SIZE][MAX_SIZE];
       for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < cols; ++j) {
-          if (!(inFile >> static_matrix[i][j])) {
+          if (!(in_file >> static_matrix[i][j])) {
             std::cerr << "Error: Failed to read matrix elements.\n";
             return 2;
           }
         }
       }
-      int dummy;
-      if (inFile >> dummy) {
+      int dummy = 0;
+      if (in_file >> dummy) {
         std::cerr << "Error: Extra data in input file.\n";
         return 2;
       }
@@ -148,7 +149,7 @@ int main(int argc, char* argv[])
       }
 
       for (int i = 0; i < rows * cols; ++i) {
-        if (!(inFile >> flat_matrix[i])) {
+        if (!(in_file >> flat_matrix[i])) {
           delete[] flat_matrix;
           delete[] dyn_matrix;
           std::cerr << "Error: Failed to read matrix elements.\n";
@@ -156,8 +157,8 @@ int main(int argc, char* argv[])
         }
       }
 
-      int dummy;
-      if (inFile >> dummy) {
+      int dummy = 0;
+      if (in_file >> dummy) {
         delete[] flat_matrix;
         delete[] dyn_matrix;
         std::cerr << "Error: Extra data in input file.\n";
@@ -176,16 +177,16 @@ int main(int argc, char* argv[])
     }
   }
 
-  inFile.close();
+  in_file.close();
 
-  std::ofstream outFile(argv[3]);
-  if (!outFile.is_open()) {
+  std::ofstream out_file(argv[3]);
+  if (!out_file.is_open()) {
     std::cerr << "Error: Cannot open output file.\n";
     return 2;
   }
 
-  outFile << result << "\n";
-  outFile.close();
+  out_file << result << "\n";
+  out_file.close();
 
   return 0;
 }
