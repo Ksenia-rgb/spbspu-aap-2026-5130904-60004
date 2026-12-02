@@ -4,8 +4,7 @@
 #include <new>
 #include <stdexcept>
 
-namespace alekseev
-{
+namespace alekseev {
   char *removeDigits(char *destination, const char *source);
   char *readLine(std::istream &in);
 }
