@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 #include "base-types.hpp"
-namespace serdyukov {
-  class Rectangle: public Shape {
+namespace serdyukov
+{
+  class Rectangle: public Shape
+  {
   private:
     rectangle_t rectangle_;
 

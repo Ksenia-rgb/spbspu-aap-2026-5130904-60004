@@ -10,7 +10,8 @@
 #include <iostream>
 #include <stdexcept>
 
-namespace serdyukov {
+namespace serdyukov
+{
   constexpr double rectangle_width = 4.0;
   constexpr double rectangle_height = 2.0;
 
@@ -61,19 +62,24 @@ int main()
   double coefficient = 0.0;
   std::cout << "\n Enter scaling point x y : ";
 
-  if (!(std::cin >> scaling_point.x >> scaling_point.y)) {
+  if (!(std::cin >> scaling_point.x >> scaling_point.y))
+  {
     std::cerr << "Invalid scaling point\n";
     return 1;
   }
   std::cout << "\n Enter coefficient\n";
-  if ((!(std::cin >> coefficient)) || coefficient <= 0.0) {
+  if ((!(std::cin >> coefficient)) || coefficient <= 0.0)
+  {
     std::cerr << "Invalid coefficient\n";
     return 1;
   }
 
-  try {
+  try
+  {
     scaleShapes(shapes, centers, size, scaling_point, coefficient);
-  } catch (const std::exception &e) {
+  }
+  catch (const std::exception &e)
+  {
     std::cerr << e.what() << '\n';
     return 1;
   }
@@ -85,7 +91,8 @@ int main()
 void serdyukov::scaleShapes(
     Shape *shapes[], point_t centers[], std::size_t size, const point_t &point, double coefficient)
 {
-  for (std::size_t i = 0; i < size; ++i) {
+  for (std::size_t i = 0; i < size; ++i)
+  {
     const double dx = (coefficient - 1.0) * (centers[i].x - point.x);
 
     const double dy = (coefficient - 1.0) * (centers[i].y - point.y);
@@ -113,7 +120,8 @@ serdyukov::rectangle_t serdyukov::getTotalFrameRect(Shape *shapes[], std::size_t
   double min_y = first.pos.y - first.height * half;
   double max_y = first.pos.y + first.height * half;
 
-  for (std::size_t i = 1; i < size; ++i) {
+  for (std::size_t i = 1; i < size; ++i)
+  {
     const rectangle_t frame = shapes[i]->getFrameRect();
 
     min_x = std::min(min_x, frame.pos.x - frame.width * half);
@@ -132,7 +140,8 @@ void serdyukov::printShapes(Shape *shapes[], const char *names[], std::size_t si
 {
   double total_area = 0.0;
 
-  for (std::size_t i = 0; i < size; ++i) {
+  for (std::size_t i = 0; i < size; ++i)
+  {
     std::cout << '\n' << names[i] << '\n';
 
     const double area = shapes[i]->getArea();

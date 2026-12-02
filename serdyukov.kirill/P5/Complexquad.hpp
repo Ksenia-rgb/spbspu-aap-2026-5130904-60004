@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace serdyukov {
-  class Complexquad: public Shape {
+namespace serdyukov
+{
+  class Complexquad: public Shape
+  {
   private:
     point_t center_;
 

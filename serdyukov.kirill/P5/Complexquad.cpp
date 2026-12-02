@@ -5,9 +5,11 @@
 #include <limits>
 #include <stdexcept>
 
-namespace serdyukov {
+namespace serdyukov
+{
   constexpr double half = 0.5;
-  namespace complexquadhelp {
+  namespace complexquadhelp
+  {
     point_t calculatePoint(const point_t& center, double distance, double angle, bool pos_dir)
     {
       const double direction = pos_dir ? 1.0 : -1.0;
@@ -26,11 +28,13 @@ namespace serdyukov {
     angle1_(angle1),
     angle2_(angle2)
   {
-    if (dist_a_ <= 0.0 || dist_b_ <= 0.0 || dist_c_ <= 0.0 || dist_d_ <= 0.0) {
+    if (dist_a_ <= 0.0 || dist_b_ <= 0.0 || dist_c_ <= 0.0 || dist_d_ <= 0.0)
+    {
       throw std::invalid_argument("Invalid parameters for ComplexQuad");
     }
     const double angle_dif = angle2_ - angle1_;
-    if (std::abs(std::sin(angle_dif)) <= std::numeric_limits< double >::epsilon()) {
+    if (std::abs(std::sin(angle_dif)) <= std::numeric_limits< double >::epsilon())
+    {
       throw std::invalid_argument("Lines can't be parallel");
     }
   }
@@ -86,11 +90,13 @@ namespace serdyukov {
 
   void Complexquad::scale(double coefficient)
   {
-    if (coefficient <= 0.0) {
+    if (coefficient <= 0.0)
+    {
       throw std::invalid_argument("Invalid scale coefficient");
     }
     const double mx = std::max({dist_a_, dist_b_, dist_c_, dist_d_});
-    if (std::numeric_limits< double >::max() / coefficient < mx) {
+    if (std::numeric_limits< double >::max() / coefficient < mx)
+    {
       throw std::invalid_argument("Invalid scale coefficient: overflow");
     }
     dist_a_ = dist_a_ * coefficient;

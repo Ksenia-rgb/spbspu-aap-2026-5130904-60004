@@ -5,10 +5,12 @@
 #include <cmath>
 #include <algorithm>
 
-namespace serdyukov {
+namespace serdyukov
+{
   constexpr double half = 0.5;
 
-  namespace concavehelper {
+  namespace concavehelper
+  {
 
     point_t calculatePoint(const point_t& center, double radius, double angle)
     {
@@ -25,14 +27,16 @@ namespace serdyukov {
     angle2_(angle2),
     angle3_(angle3)
   {
-    if (r1_ <= 0.0 || r2_ <= 0.0 || r3_ <= 0.0) {
+    if (r1_ <= 0.0 || r2_ <= 0.0 || r3_ <= 0.0)
+    {
       throw std::invalid_argument("Invalid parameters for concave");
     }
     const double PI = std::acos(-1.0);
     const double gap12 = angle2_ - angle1_;
     const double gap23 = angle3_ - angle2_;
     const double gap31 = (2 * PI) - (angle3_ - angle1_);
-    if (!(gap12 > 0.0 && gap12 < PI && gap23 > 0.0 && gap23 < PI && gap31 > 0.0 && gap31 < PI)) {
+    if (!(gap12 > 0.0 && gap12 < PI && gap23 > 0.0 && gap23 < PI && gap31 > 0.0 && gap31 < PI))
+    {
       throw std::invalid_argument("Angles incorrect for concave");
     }
   }
@@ -82,10 +86,12 @@ namespace serdyukov {
 
   void Concave::scale(double coefficient)
   {
-    if (coefficient <= 0.0) {
+    if (coefficient <= 0.0)
+    {
       throw std::invalid_argument("Invalid scale coefficient");
     }
-    if (std::numeric_limits< double >::max() / coefficient < std::max({r1_, r2_, r3_})) {
+    if (std::numeric_limits< double >::max() / coefficient < std::max({r1_, r2_, r3_}))
+    {
       throw std::invalid_argument("Double overflow while scaling");
     }
     r1_ *= coefficient;

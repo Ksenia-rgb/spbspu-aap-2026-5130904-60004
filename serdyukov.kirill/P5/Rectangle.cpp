@@ -3,12 +3,14 @@
 #include <stdexcept>
 #include <limits>
 
-namespace serdyukov {
+namespace serdyukov
+{
 
   Rectangle::Rectangle(double width, double height, const point_t& point):
     rectangle_(width, height, point)
   {
-    if (width <= 0.0 || height <= 0) {
+    if (width <= 0.0 || height <= 0)
+    {
       throw std::invalid_argument("Invalid parameters for constructing rectangle");
     }
   }
@@ -31,10 +33,12 @@ namespace serdyukov {
   }
   void Rectangle::scale(double coefficient)
   {
-    if (coefficient <= 0.0) {
+    if (coefficient <= 0.0)
+    {
       throw std::invalid_argument("rectangle can't be negative or zero sides");
     }
-    if (std::numeric_limits< double >::max() / coefficient < (std::max(rectangle_.height, rectangle_.width))) {
+    if (std::numeric_limits< double >::max() / coefficient < (std::max(rectangle_.height, rectangle_.width)))
+    {
       throw std::invalid_argument("double type oveflow");
     }
     rectangle_.width *= coefficient;

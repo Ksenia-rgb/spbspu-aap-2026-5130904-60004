@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace serdyukov {
-  class Concave: public Shape {
+namespace serdyukov
+{
+  class Concave: public Shape
+  {
   private:
     point_t center_;
 
