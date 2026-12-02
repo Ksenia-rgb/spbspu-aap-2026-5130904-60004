@@ -1,8 +1,8 @@
-#include "base-types.hpp"
-#include "ellipse.hpp"
-#include "rectangle.hpp"
-#include "rubber.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/rubber.hpp"
+#include "../common/shape.hpp"
 #include <cstddef>
 #include <iomanip>
 #include <iostream>
