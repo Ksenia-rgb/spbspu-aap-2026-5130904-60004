@@ -3,7 +3,6 @@
 
 #include "shape.hpp"
 #include <cstddef>
-#include <memory>
 #include <utility>
 
 namespace nozdracheva
@@ -30,21 +29,21 @@ namespace nozdracheva
     const Shape& get(std::size_t index) const;
 
     void add(std::size_t index, const Shape& shape);
-    void add(std::size_t index, const std::shared_ptr< Shape >& shape);
+    void add(std::size_t index, Shape* shape);
     void add(std::size_t index, const FigureArray& other);
     void add(std::size_t index, FigureArray&& other);
     FigureArray add(std::size_t index, const FigureArray& other) const;
     FigureArray add(std::size_t index, FigureArray&& other) const;
 
     void append(const Shape& shape);
-    void append(const std::shared_ptr< Shape >& shape);
+    void append(Shape* shape);
     void append(const FigureArray& other);
     void append(FigureArray&& other);
     FigureArray append(const FigureArray& other) const;
     FigureArray append(FigureArray&& other) const;
 
     void preappend(const Shape& shape);
-    void preappend(const std::shared_ptr< Shape >& shape);
+    void preappend(Shape* shape);
     void preappend(const FigureArray& other);
     void preappend(FigureArray&& other);
     FigureArray preappend(const FigureArray& other) const;
@@ -53,7 +52,7 @@ namespace nozdracheva
     std::size_t merge();
     std::pair< FigureArray, std::size_t > merge() const;
     std::size_t merge(const Shape& shape);
-    std::size_t merge(const std::shared_ptr< Shape >& shape);
+    std::size_t merge(Shape* shape);
     std::size_t merge(const FigureArray& other);
     std::size_t merge(FigureArray&& other);
     std::pair< FigureArray, std::size_t > merge(const FigureArray& other) const;
@@ -62,7 +61,7 @@ namespace nozdracheva
     std::size_t premerge();
     std::pair< FigureArray, std::size_t > premerge() const;
     std::size_t premerge(const Shape& shape);
-    std::size_t premerge(const std::shared_ptr< Shape >& shape);
+    std::size_t premerge(Shape* shape);
     std::size_t premerge(const FigureArray& other);
     std::size_t premerge(FigureArray&& other);
     std::pair< FigureArray, std::size_t > premerge(const FigureArray& other) const;
@@ -71,7 +70,7 @@ namespace nozdracheva
     std::size_t mergeAt(std::size_t index);
     std::pair< FigureArray, std::size_t > mergeAt(std::size_t index) const;
     std::size_t mergeAt(std::size_t index, const Shape& shape);
-    std::size_t mergeAt(std::size_t index, const std::shared_ptr< Shape >& shape);
+    std::size_t mergeAt(std::size_t index, Shape* shape);
     std::size_t mergeAt(std::size_t index, const FigureArray& other);
     std::size_t mergeAt(std::size_t index, FigureArray&& other);
     std::pair< FigureArray, std::size_t > mergeAt(std::size_t index, const FigureArray& other) const;
@@ -82,14 +81,14 @@ namespace nozdracheva
     void dropLast();
     void clear() noexcept;
 
-    std::shared_ptr< Shape > share(std::size_t index) const;
+    Shape* share(std::size_t index) const;
 
   private:
-    std::shared_ptr< Shape >* shapes_;
+    Shape** shapes_;
     std::size_t size_;
 
     void swap(FigureArray& other) noexcept;
-    void insertOne(std::size_t index, const std::shared_ptr< Shape >& shape);
+    void insertOne(std::size_t index, Shape* shape, bool owned);
     void insertMove(std::size_t index, FigureArray&& other);
     bool contains(const Shape* shape) const noexcept;
     std::size_t mergeAtImpl(std::size_t index, FigureArray&& other);

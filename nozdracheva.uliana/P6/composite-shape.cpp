@@ -84,7 +84,7 @@ namespace nozdracheva
       bool already_moved = false;
       for (std::size_t j = 0; j < i; ++j)
       {
-        if (share(j).get() == share(i).get())
+        if (share(j) == share(i))
         {
           already_moved = true;
           break;
@@ -113,7 +113,7 @@ namespace nozdracheva
       bool already_scaled = false;
       for (std::size_t j = 0; j < i; ++j)
       {
-        if (share(j).get() == share(i).get())
+        if (share(j) == share(i))
         {
           already_scaled = true;
           break;

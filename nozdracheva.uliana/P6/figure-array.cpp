@@ -1,5 +1,6 @@
 #include "figure-array.hpp"
 #include <stdexcept>
+#include <utility>
 
 namespace nozdracheva
 {
@@ -11,25 +12,36 @@ namespace nozdracheva
   FigureArray::FigureArray(const FigureArray& other):
     FigureArray()
   {
-    std::unique_ptr< std::shared_ptr< Shape >[] > copy(new std::shared_ptr< Shape >[other.size_]);
-    for (std::size_t i = 0; i < other.size_; ++i)
+    if (other.size_ == 0)
     {
-      std::size_t j = 0;
-      while (j < i && other.shapes_[j].get() != other.shapes_[i].get())
+      return;
+    }
+    shapes_ = new Shape*[other.size_]();
+    size_ = other.size_;
+    try
+    {
+      for (std::size_t i = 0; i < size_; ++i)
       {
-        ++j;
-      }
-      if (j < i)
-      {
-        copy[i] = copy[j];
-      }
-      else
-      {
-        copy[i].reset(other.shapes_[i]->clone());
+        std::size_t j = 0;
+        while (j < i && other.shapes_[j] != other.shapes_[i])
+        {
+          ++j;
+        }
+        if (j < i)
+        {
+          shapes_[i] = shapes_[j];
+        }
+        else
+        {
+          shapes_[i] = other.shapes_[i]->clone();
+        }
       }
     }
-    shapes_ = copy.release();
-    size_ = other.size_;
+    catch (...)
+    {
+      clear();
+      throw;
+    }
   }
 
   FigureArray::FigureArray(FigureArray&& other) noexcept:
@@ -140,28 +152,54 @@ namespace nozdracheva
     return at(size_ - 1);
   }
 
-  void FigureArray::insertOne(std::size_t index, const std::shared_ptr< Shape >& shape)
+  void FigureArray::insertOne(std::size_t index, Shape* shape, bool owned)
   {
     if (index > size_)
     {
+      if (owned)
+      {
+        delete shape;
+      }
       throw std::out_of_range("Invalid insertion index");
     }
     if (!shape)
     {
       throw std::invalid_argument("Null shape");
     }
-    std::unique_ptr< std::shared_ptr< Shape >[] > next(new std::shared_ptr< Shape >[size_ + 1]);
+    Shape* stored = shape;
+    bool newly_owned = owned;
+    if (!owned)
+    {
+      if (!contains(shape))
+      {
+        stored = shape->clone();
+        newly_owned = true;
+      }
+    }
+    Shape** next = nullptr;
+    try
+    {
+      next = new Shape*[size_ + 1];
+    }
+    catch (...)
+    {
+      if (newly_owned)
+      {
+        delete stored;
+      }
+      throw;
+    }
     for (std::size_t i = 0; i < index; ++i)
     {
       next[i] = shapes_[i];
     }
-    next[index] = shape;
+    next[index] = stored;
     for (std::size_t i = index; i < size_; ++i)
     {
       next[i + 1] = shapes_[i];
     }
     delete[] shapes_;
-    shapes_ = next.release();
+    shapes_ = next;
     ++size_;
   }
 
@@ -175,33 +213,39 @@ namespace nozdracheva
     {
       return;
     }
-    std::unique_ptr< std::shared_ptr< Shape >[] > next(new std::shared_ptr< Shape >[size_ + other.size_]);
+    Shape** const next = new Shape*[size_ + other.size_];
     for (std::size_t i = 0; i < index; ++i)
     {
-      next[i] = std::move(shapes_[i]);
+      next[i] = shapes_[i];
     }
     for (std::size_t i = 0; i < other.size_; ++i)
     {
-      next[index + i] = std::move(other.shapes_[i]);
+      next[index + i] = other.shapes_[i];
     }
     for (std::size_t i = index; i < size_; ++i)
     {
-      next[other.size_ + i] = std::move(shapes_[i]);
+      next[other.size_ + i] = shapes_[i];
     }
     size_ += other.size_;
     delete[] shapes_;
-    shapes_ = next.release();
-    other.clear();
+    shapes_ = next;
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
   }
 
   void FigureArray::add(std::size_t index, const Shape& shape)
   {
-    insertOne(index, std::shared_ptr< Shape >(shape.clone()));
+    if (index > size_)
+    {
+      throw std::out_of_range("Invalid insertion index");
+    }
+    insertOne(index, shape.clone(), true);
   }
 
-  void FigureArray::add(std::size_t index, const std::shared_ptr< Shape >& shape)
+  void FigureArray::add(std::size_t index, Shape* shape)
   {
-    insertOne(index, shape);
+    insertOne(index, shape, false);
   }
 
   void FigureArray::add(std::size_t index, const FigureArray& other)
@@ -225,7 +269,14 @@ namespace nozdracheva
   FigureArray FigureArray::add(std::size_t index, FigureArray&& other) const
   {
     FigureArray copy(*this);
-    copy.add(index, std::move(other));
+    if (this == &other)
+    {
+      copy.add(index, static_cast< const FigureArray& >(other));
+    }
+    else
+    {
+      copy.add(index, std::move(other));
+    }
     return copy;
   }
 
@@ -234,7 +285,7 @@ namespace nozdracheva
     add(size_, shape);
   }
 
-  void FigureArray::append(const std::shared_ptr< Shape >& shape)
+  void FigureArray::append(Shape* shape)
   {
     add(size_, shape);
   }
@@ -264,7 +315,7 @@ namespace nozdracheva
     add(0, shape);
   }
 
-  void FigureArray::preappend(const std::shared_ptr< Shape >& shape)
+  void FigureArray::preappend(Shape* shape)
   {
     add(0, shape);
   }
@@ -295,11 +346,25 @@ namespace nozdracheva
     {
       throw std::out_of_range("Invalid removal index");
     }
+    Shape* const removed = shapes_[index];
+    bool found = false;
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (i != index && shapes_[i] == removed)
+      {
+        found = true;
+        break;
+      }
+    }
+    if (!found)
+    {
+      delete removed;
+    }
     for (std::size_t i = index; i + 1 < size_; ++i)
     {
-      shapes_[i] = std::move(shapes_[i + 1]);
+      shapes_[i] = shapes_[i + 1];
     }
-    shapes_[size_ - 1].reset();
+    shapes_[size_ - 1] = nullptr;
     --size_;
     if (empty())
     {
@@ -323,12 +388,27 @@ namespace nozdracheva
 
   void FigureArray::clear() noexcept
   {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      Shape* const shape = shapes_[i];
+      if (shape)
+      {
+        for (std::size_t j = i + 1; j < size_; ++j)
+        {
+          if (shapes_[j] == shape)
+          {
+            shapes_[j] = nullptr;
+          }
+        }
+        delete shape;
+      }
+    }
     delete[] shapes_;
     shapes_ = nullptr;
     size_ = 0;
   }
 
-  std::shared_ptr< Shape > FigureArray::share(std::size_t index) const
+  Shape* FigureArray::share(std::size_t index) const
   {
     if (index >= size_)
     {
@@ -341,7 +421,7 @@ namespace nozdracheva
   {
     for (std::size_t i = 0; i < size_; ++i)
     {
-      if (shapes_[i].get() == shape)
+      if (shapes_[i] == shape)
       {
         return true;
       }
@@ -359,21 +439,48 @@ namespace nozdracheva
     {
       return merge();
     }
-    FigureArray unique;
+    if (other.empty())
+    {
+      return 0;
+    }
+    Shape** const next = new Shape*[size_ + other.size_];
+    for (std::size_t i = 0; i < index; ++i)
+    {
+      next[i] = shapes_[i];
+    }
+    std::size_t added = 0;
     std::size_t removed = 0;
     for (std::size_t i = 0; i < other.size_; ++i)
     {
-      if (contains(other.shapes_[i].get()) || unique.contains(other.shapes_[i].get()))
+      Shape* const shape = other.shapes_[i];
+      bool duplicate = contains(shape);
+      for (std::size_t j = 0; j < i && !duplicate; ++j)
+      {
+        if (other.shapes_[j] == shape)
+        {
+          duplicate = true;
+        }
+      }
+      if (duplicate)
       {
         ++removed;
       }
       else
       {
-        unique.append(other.shapes_[i]);
+        next[index + added] = shape;
+        ++added;
       }
     }
-    insertMove(index, std::move(unique));
-    other.clear();
+    for (std::size_t i = index; i < size_; ++i)
+    {
+      next[i + added] = shapes_[i];
+    }
+    delete[] shapes_;
+    shapes_ = next;
+    size_ += added;
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
     return removed;
   }
 
@@ -386,7 +493,7 @@ namespace nozdracheva
       bool duplicate = false;
       for (std::size_t j = 0; j < i; ++j)
       {
-        if (shapes_[j].get() == shapes_[i].get())
+        if (shapes_[j] == shapes_[i])
         {
           duplicate = true;
           break;
@@ -432,13 +539,33 @@ namespace nozdracheva
 
   std::size_t FigureArray::mergeAt(std::size_t index, const Shape& shape)
   {
+    if (index > size_)
+    {
+      throw std::out_of_range("Invalid insertion index");
+    }
+    if (contains(&shape))
+    {
+      return 1;
+    }
     FigureArray incoming;
     incoming.append(shape);
     return mergeAtImpl(index, std::move(incoming));
   }
 
-  std::size_t FigureArray::mergeAt(std::size_t index, const std::shared_ptr< Shape >& shape)
+  std::size_t FigureArray::mergeAt(std::size_t index, Shape* shape)
   {
+    if (index > size_)
+    {
+      throw std::out_of_range("Invalid insertion index");
+    }
+    if (!shape)
+    {
+      throw std::invalid_argument("Null shape");
+    }
+    if (contains(shape))
+    {
+      return 1;
+    }
     FigureArray incoming;
     incoming.append(shape);
     return mergeAtImpl(index, std::move(incoming));
@@ -446,8 +573,33 @@ namespace nozdracheva
 
   std::size_t FigureArray::mergeAt(std::size_t index, const FigureArray& other)
   {
-    FigureArray incoming(other);
-    return mergeAtImpl(index, std::move(incoming));
+    if (index > size_)
+    {
+      throw std::out_of_range("Invalid insertion index");
+    }
+    FigureArray incoming;
+    std::size_t removed = 0;
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      bool duplicate = contains(other.shapes_[i]);
+      for (std::size_t j = 0; j < i && !duplicate; ++j)
+      {
+        if (other.shapes_[j] == other.shapes_[i])
+        {
+          duplicate = true;
+        }
+      }
+      if (duplicate)
+      {
+        ++removed;
+      }
+      else
+      {
+        incoming.append(*other.shapes_[i]);
+      }
+    }
+    insertMove(index, std::move(incoming));
+    return removed;
   }
 
   std::size_t FigureArray::mergeAt(std::size_t index, FigureArray&& other)
@@ -457,13 +609,47 @@ namespace nozdracheva
 
   std::pair< FigureArray, std::size_t > FigureArray::mergeAt(std::size_t index, const FigureArray& other) const
   {
+    if (index > size_)
+    {
+      throw std::out_of_range("Invalid insertion index");
+    }
+    FigureArray incoming;
+    std::size_t removed = 0;
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      bool duplicate = contains(other.shapes_[i]);
+      for (std::size_t j = 0; j < i && !duplicate; ++j)
+      {
+        if (other.shapes_[j] == other.shapes_[i])
+        {
+          duplicate = true;
+        }
+      }
+      if (duplicate)
+      {
+        ++removed;
+      }
+      else
+      {
+        incoming.append(*other.shapes_[i]);
+      }
+    }
     FigureArray copy(*this);
-    const std::size_t removed = copy.mergeAt(index, other);
+    copy.insertMove(index, std::move(incoming));
     return {std::move(copy), removed};
   }
 
   std::pair< FigureArray, std::size_t > FigureArray::mergeAt(std::size_t index, FigureArray&& other) const
   {
+    if (index > size_)
+    {
+      throw std::out_of_range("Invalid insertion index");
+    }
+    if (this == &other)
+    {
+      FigureArray copy(*this);
+      return {std::move(copy), other.size_};
+    }
     FigureArray copy(*this);
     const std::size_t removed = copy.mergeAt(index, std::move(other));
     return {std::move(copy), removed};
@@ -474,7 +660,7 @@ namespace nozdracheva
     return mergeAt(size_, shape);
   }
 
-  std::size_t FigureArray::merge(const std::shared_ptr< Shape >& shape)
+  std::size_t FigureArray::merge(Shape* shape)
   {
     return mergeAt(size_, shape);
   }
@@ -514,7 +700,7 @@ namespace nozdracheva
     return mergeAt(0, shape);
   }
 
-  std::size_t FigureArray::premerge(const std::shared_ptr< Shape >& shape)
+  std::size_t FigureArray::premerge(Shape* shape)
   {
     return mergeAt(0, shape);
   }
