@@ -79,21 +79,20 @@ chervov::rectangle_t chervov::CompositeShape::getFrameRect() const
   {
     return {0.0, 0.0, {0.0, 0.0}};
   }
-
   const rectangle_t first_frame = first().getFrameRect();
-  double left = first_frame.pos.x - first_frame.width / 2.0;
-  double right = first_frame.pos.x + first_frame.width / 2.0;
-  double bottom = first_frame.pos.y - first_frame.height / 2.0;
-  double top = first_frame.pos.y + first_frame.height / 2.0;
+  double left = first_frame.pos.x - first_frame.width / 2;
+  double right = first_frame.pos.x + first_frame.width / 2;
+  double bottom = first_frame.pos.y - first_frame.height / 2;
+  double top = first_frame.pos.y + first_frame.height / 2;
   for (std::size_t i = 1; i < size_; ++i)
   {
     const rectangle_t frame = get(i).getFrameRect();
-    left = std::min(left, frame.pos.x - frame.width / 2.0);
-    right = std::max(right, frame.pos.x + frame.width / 2.0);
-    bottom = std::min(bottom, frame.pos.y - frame.height / 2.0);
-    top = std::max(top, frame.pos.y + frame.height / 2.0);
+    left = std::min(left, frame.pos.x - frame.width / 2);
+    right = std::max(right, frame.pos.x + frame.width / 2);
+    bottom = std::min(bottom, frame.pos.y - frame.height / 2);
+    top = std::max(top, frame.pos.y + frame.height / 2);
   }
-  return {right - left, top - bottom, {left + (right - left) / 2.0, bottom + (top - bottom) / 2.0}};
+  return {right - left, top - bottom, {left + (right - left) / 2, bottom + (top - bottom) / 2}};
 }
 
 void chervov::CompositeShape::move(const point_t &pos)
@@ -149,7 +148,7 @@ void chervov::CompositeShape::add(std::size_t index, const Shape &shape)
     throw std::out_of_range("Add index out of range");
   }
 
-  Shape **next = new Shape *[size_ + 1];
+  Shape **const next = new Shape *[size_ + 1];
   try
   {
     next[index] = shape.clone();
