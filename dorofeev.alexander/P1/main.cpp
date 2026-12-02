@@ -1,42 +1,30 @@
+#include "moninc-counter.hpp"
+
 #include <exception>
 #include <iostream>
 #include <stdexcept>
 
-namespace dorofeev {
-  int maxMonoInt()
+int main()
+{
+  try
   {
-    int x = 0;
-    int prev = 0;
-    int cur = 0;
-    int best = 0;
-    bool first = true;
+    dorofeev::MonIncCounter counter;
 
-    while (std::cin >> x) {
-      if (x == 0) {
-        return best;
+    int x = 0;
+    while (std::cin >> x)
+    {
+      if (x == 0)
+      {
+        std::cout << counter() << '\n';
+        return 0;
       }
-      if (!first && x >= prev) {
-        cur++;
-      } else {
-        cur = 1;
-      }
-      if (cur > best) {
-        best = cur;
-      }
-      prev = x;
-      first = false;
+      counter(x);
     }
     throw std::invalid_argument("input is not a valid sequence");
   }
-}
-
-int main()
-{
-  try {
-    const int result = dorofeev::maxMonoInt();
-    std::cout << result << "\n";
-  } catch (const std::exception & e) {
-    std::cerr << "Error" << e.what() << "\n";
+  catch (const std::exception& e)
+  {
+    std::cerr << "Error:" << e.what() << "\n";
     return 1;
   }
   return 0;
