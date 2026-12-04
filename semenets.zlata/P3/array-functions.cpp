@@ -1,4 +1,6 @@
 #include "array-functions.hpp"
+#include <istream>
+#include <ostream>
 
 namespace semenets {
   bool readArray(std::istream& input, int* a, long long total)

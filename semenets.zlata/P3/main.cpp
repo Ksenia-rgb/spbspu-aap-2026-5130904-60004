@@ -1,5 +1,5 @@
 #include "array-functions.hpp"
-#include "spiral-decrease.hpp""
+#include "spiral-decrease.hpp"
 
 #include <iostream>
 #include <fstream>

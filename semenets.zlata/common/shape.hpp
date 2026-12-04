@@ -11,6 +11,7 @@ namespace semenets {
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double k) = 0;
     virtual ~Shape() = default;
+    virtual Shape* clone() const = 0;
   };
 }
 #endif

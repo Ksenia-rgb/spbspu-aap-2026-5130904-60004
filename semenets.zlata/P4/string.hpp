@@ -1,6 +1,7 @@
 #ifdef STRING_HPP
 #define STRING_HPP
 #include <cstddef>
+#include <iosfwd>
 namespace semenets {
   class String {
     char* data_;

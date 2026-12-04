@@ -37,4 +37,7 @@ namespace semenets {
     rx_ *= k;
     ry_ *= k;
   }
+  Shape* Ellipse::clone() const {
+    return new Ellipse(*this);
+ }
 }

@@ -64,4 +64,7 @@ namespace semenets {
     b_ = {cent.x + (b_.x - cent.x) * k, cent.y + (b_.y - cent.y) * k};
     c_ = {cent.x + (c_.x - cent.x) * k, cent.y + (c_.y - cent.y) * k};
   }
+  Shape* Triangle::clone() const {
+    return new Triangle(*this);
+  }
 }
