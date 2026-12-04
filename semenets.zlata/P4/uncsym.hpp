@@ -5,7 +5,7 @@
 
 namespace semenets
 {
-  String uncSym(const String& str, String literal);
+String uncSym(const String &str, String literal);
 }
 
 #endif
