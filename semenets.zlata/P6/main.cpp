@@ -1,33 +1,31 @@
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/triangle.hpp"
+#include "composite-shape.hpp"
 #include <cstddef>
 #include <exception>
 #include <iostream>
 #include <utility>
-#include "composite-shape.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/ellipse.hpp"
-#include "../common/triangle.hpp"
 
 namespace semenets {
-  void printFrame(const rectangle_t& frame)
-  {
-    std::cout << "width=" << frame.width << " height=" << frame.height << " pos=(" << frame.pos.x << ", " << frame.pos.y
-              << ")\n";
-  }
-
-  void printShapes(const CompositeShape& shapes)
-  {
-    for (std::size_t i = 0; i < shapes.size(); ++i) {
-      const Shape& shape = shapes.get(i);
-      std::cout << "Shape " << i + 1 << "\nArea: " << shape.getArea() << "\nFrame: ";
-      printFrame(shape.getFrameRect());
-    }
-    std::cout << "Total area: " << shapes.getArea() << "\nTotal frame: ";
-    printFrame(shapes.getFrameRect());
-  }
+void printFrame(const rectangle_t &frame) {
+  std::cout << "width=" << frame.width << " height=" << frame.height << " pos=("
+            << frame.pos.x << ", " << frame.pos.y << ")\n";
 }
 
-int main()
-{
+void printShapes(const CompositeShape &shapes) {
+  for (std::size_t i = 0; i < shapes.size(); ++i) {
+    const Shape &shape = shapes.get(i);
+    std::cout << "Shape " << i + 1 << "\nArea: " << shape.getArea()
+              << "\nFrame: ";
+    printFrame(shape.getFrameRect());
+  }
+  std::cout << "Total area: " << shapes.getArea() << "\nTotal frame: ";
+  printFrame(shapes.getFrameRect());
+}
+} // namespace semenets
+
+int main() {
   const double rect_width = 4.0;
   const double rect_height = 2.0;
   const semenets::point_t rect_pos = {0.0, 0.0};
@@ -70,7 +68,7 @@ int main()
     shapes.scale(point, factor);
     std::cout << "After scaling:\n";
     semenets::printShapes(shapes);
-  } catch (const std::exception& error) {
+  } catch (const std::exception &error) {
     std::cerr << error.what() << '\n';
     return 1;
   }
