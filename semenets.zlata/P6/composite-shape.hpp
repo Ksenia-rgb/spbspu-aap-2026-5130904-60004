@@ -3,10 +3,8 @@
 #include "../common/shape.hpp"
 #include <cstddef>
 
-namespace semenets
-{
-class CompositeShape
-{
+namespace semenets {
+class CompositeShape {
   Shape **shapes_;
   size_t size_;
 
@@ -48,4 +46,6 @@ public:
 
   void swap(CompositeShape &other) noexcept;
 };
+} // namespace semenets
+
 #endif

@@ -3,21 +3,19 @@
 
 #include "iseq-property.hpp"
 
-namespace semenets
-{
-struct CountSignChanges : ISeqProperty
-{
-  CountSignChanges();
+namespace semenets {
+  struct CountSignChanges: ISeqProperty {
+    CountSignChanges();
 
-private:
-  size_t result() const override;
-  void next(int value) override;
+  private:
+    size_t result() const override;
+    void next(int value) override;
 
-  int count_;
-  int count_num_;
-  int znak_past_;
-  int znak_new_;
-};
-} // namespace semenets
+    int count_;
+    int count_num_;
+    int znak_past_;
+    int znak_new_;
+  };
+}
 
 #endif
