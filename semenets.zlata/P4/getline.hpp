@@ -1,6 +1,7 @@
 #ifndef GETLINE_HPP
 #define GETLINE_HPP
 
+#include <istream>
 #include "string.hpp"
 
 namespace semenets

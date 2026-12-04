@@ -1,5 +1,5 @@
 #include "uncsym.hpp"
-
+#include "string.hpp"
 namespace semenets
 {
   String uncSym(const String& str, String literal)

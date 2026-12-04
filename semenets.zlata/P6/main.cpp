@@ -2,7 +2,7 @@
 #include <exception>
 #include <iostream>
 #include <utility>
-#include "composite_shape.hpp"
+#include "composite-shape.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/ellipse.hpp"
 #include "../common/triangle.hpp"
