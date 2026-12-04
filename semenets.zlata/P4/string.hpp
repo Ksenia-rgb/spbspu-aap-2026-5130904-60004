@@ -1,4 +1,4 @@
-#ifdef STRING_HPP
+#ifndef STRING_HPP
 #define STRING_HPP
 #include <cstddef>
 #include <iosfwd>
