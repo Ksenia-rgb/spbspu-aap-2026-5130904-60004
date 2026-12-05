@@ -1,13 +1,12 @@
-#include <iostream>
+#include "getline.hpp"
+#include "string.hpp"
+#include "uncsym.hpp"
 #include <cstring>
+#include <iostream>
 #include <new>
 #include <stdexcept>
-#include "string.hpp"
-#include "getline.hpp"
-#include "uncsym.hpp"
 
-int main()
-{
+int main() {
   try {
     const semenets::String literal("abc_ef");
     semenets::String str;
@@ -17,7 +16,7 @@ int main()
     }
     const semenets::String result = semenets::uncSym(str, literal);
     std::cout << result.data() << "\n";
-  } catch (const std::bad_alloc&) {
+  } catch (const std::bad_alloc &) {
     std::cerr << "Error: insufficient memory\n";
     return 1;
   }

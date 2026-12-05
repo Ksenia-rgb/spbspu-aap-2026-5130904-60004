@@ -52,4 +52,3 @@ std::istream &getLine(std::istream &in, String &str) {
 
   return in;
 }
-} // namespace semenets

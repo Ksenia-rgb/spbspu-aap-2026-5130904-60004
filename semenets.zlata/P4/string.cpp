@@ -149,4 +149,3 @@ String &String::del(size_t start, size_t end) {
 
   return *this;
 }
-} // namespace semenets

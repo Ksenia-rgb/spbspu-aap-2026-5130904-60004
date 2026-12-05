@@ -217,4 +217,3 @@ void CompositeShape::swap(CompositeShape &other) noexcept {
   std::swap(shapes_, other.shapes_);
   std::swap(size_, other.size_);
 }
-} // namespace semenets

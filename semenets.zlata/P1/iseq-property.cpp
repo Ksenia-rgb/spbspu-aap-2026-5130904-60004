@@ -1,13 +1,7 @@
 #include "iseq-property.hpp"
 
 namespace semenets {
-  size_t ISeqProperty::operator()() const
-  {
-    return result();
-  }
+size_t ISeqProperty::operator()() const { return result(); }
 
-  void ISeqProperty::operator()(int value)
-  {
-    next(value);
-  }
-}
+void ISeqProperty::operator()(int value) { next(value); }
+} // namespace semenets
