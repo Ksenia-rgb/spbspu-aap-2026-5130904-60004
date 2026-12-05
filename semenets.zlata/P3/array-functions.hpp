@@ -3,8 +3,7 @@
 
 #include <iosfwd>
 
-namespace semenets
-{
+namespace semenets {
   bool readArray(std::istream& input, int* a, long long total);
   bool writeArray(std::ostream& output, const int* a, int n, int m);
 }
