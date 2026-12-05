@@ -5,8 +5,7 @@
 #include <cstddef>
 
 namespace semenets {
-  class CompositeShape
-  {
+  class CompositeShape {
     Shape **shapes_;
     size_t size_;
 

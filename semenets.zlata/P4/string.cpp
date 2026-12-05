@@ -125,8 +125,7 @@ namespace semenets {
 
     size_t k = pos;
 
-    for (size_t i = pos + len_str_add; i < len_str; i++)
-    {
+    for (size_t i = pos + len_str_add; i < len_str; i++) {
       new_str[i] = data_[k];
       ++k;
     }
