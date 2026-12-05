@@ -46,6 +46,4 @@ public:
 
   void swap(CompositeShape &other) noexcept;
 };
-} // namespace semenets
-
 #endif

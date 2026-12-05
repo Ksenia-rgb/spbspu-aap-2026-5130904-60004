@@ -7,7 +7,8 @@
 
 const int max_elements = 10000;
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[])
+{
   if (argc != 4) {
     std::cerr << "Error: programm need 3 parameters\n";
     return 1;

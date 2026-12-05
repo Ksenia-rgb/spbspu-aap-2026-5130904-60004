@@ -17,7 +17,7 @@ int main()
     }
     const semenets::String result = semenets::uncSym(str, literal);
     std::cout << result.data() << "\n";
-  } catch (const std::bad_alloc&) {
+  } catch (const std::bad_alloc& e) {
     std::cerr << "Error: insufficient memory\n";
     return 1;
   }
