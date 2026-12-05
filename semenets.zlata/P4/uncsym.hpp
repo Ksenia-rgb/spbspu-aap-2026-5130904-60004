@@ -3,8 +3,9 @@
 
 #include "string.hpp"
 
-namespace semenets {
-String uncSym(const String &str, String literal);
+namespace semenets
+{
+  String uncSym(const String& str, String literal);
 }
 
 #endif

@@ -23,6 +23,7 @@ void printShapes(const CompositeShape &shapes) {
   std::cout << "Total area: " << shapes.getArea() << "\nTotal frame: ";
   printFrame(shapes.getFrameRect());
 }
+} // namespace semenets
 
 int main() {
   const double rect_width = 4.0;
