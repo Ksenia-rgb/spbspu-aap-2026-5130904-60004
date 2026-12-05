@@ -5,26 +5,30 @@
 #include <cstddef>
 #include <exception>
 #include <iostream>
-#include <utility>
 
-namespace semenets {
-void printFrame(const rectangle_t &frame) {
-  std::cout << "width=" << frame.width << " height=" << frame.height << " pos=("
-            << frame.pos.x << ", " << frame.pos.y << ")\n";
-}
-
-void printShapes(const CompositeShape &shapes) {
-  for (std::size_t i = 0; i < shapes.size(); ++i) {
-    const Shape &shape = shapes.get(i);
-    std::cout << "Shape " << i + 1 << "\nArea: " << shape.getArea()
-              << "\nFrame: ";
-    printFrame(shape.getFrameRect());
+namespace semenets
+{
+  void printFrame(const rectangle_t &frame)
+  {
+    std::cout << "width=" << frame.width << " height=" << frame.height << " pos=(" << frame.pos.x << ", " << frame.pos.y
+              << ")\n";
   }
-  std::cout << "Total area: " << shapes.getArea() << "\nTotal frame: ";
-  printFrame(shapes.getFrameRect());
+
+  void printShapes(const CompositeShape &shapes)
+  {
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
+      const Shape &shape = shapes.get(i);
+      std::cout << "Shape " << i + 1 << "\nArea: " << shape.getArea() << "\nFrame: ";
+      printFrame(shape.getFrameRect());
+    }
+    std::cout << "Total area: " << shapes.getArea() << "\nTotal frame: ";
+    printFrame(shapes.getFrameRect());
+  }
 }
 
-int main() {
+int main()
+{
   const double rect_width = 4.0;
   const double rect_height = 2.0;
   const semenets::point_t rect_pos = {0.0, 0.0};
@@ -41,7 +45,8 @@ int main() {
   const semenets::point_t tri_b = {4.0, 5.0};
   const semenets::point_t tri_c = {0.0, 8.0};
 
-  try {
+  try
+  {
     const semenets::Rectangle rectangle(rect_width, rect_height, rect_pos);
     const semenets::Ellipse ellipse(ellipse_pos, ellipse_rx, ellipse_ry);
     const semenets::Ellipse ellipse2(ellipse2_pos, ellipse2_rx, ellipse2_ry);
@@ -59,7 +64,8 @@ int main() {
     std::cout << "Enter x, y and scale factor:\n";
     semenets::point_t point{};
     double factor = 0.0;
-    if (!(std::cin >> point.x >> point.y >> factor)) {
+    if (!(std::cin >> point.x >> point.y >> factor))
+    {
       std::cerr << "Invalid x, y or scale factor\n";
       return 1;
     }
@@ -67,7 +73,9 @@ int main() {
     shapes.scale(point, factor);
     std::cout << "After scaling:\n";
     semenets::printShapes(shapes);
-  } catch (const std::exception &error) {
+  }
+  catch (const std::exception &error)
+  {
     std::cerr << error.what() << '\n';
     return 1;
   }
