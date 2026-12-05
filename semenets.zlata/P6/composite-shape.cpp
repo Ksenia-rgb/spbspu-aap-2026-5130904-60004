@@ -4,35 +4,27 @@
 #include <stdexcept>
 #include <utility>
 
-namespace semenets
-{
+namespace semenets {
   CompositeShape::CompositeShape():
     shapes_(nullptr),
     size_(0)
-  {
-  }
+  {}
 
   CompositeShape::CompositeShape(const CompositeShape &other):
     shapes_(nullptr),
     size_(0)
   {
-    if (other.size_ == 0)
-    {
+    if (other.size_ == 0) {
       return;
     }
-    Shape **cop = new Shape *[other.size_];
+    const Shape **cop = new Shape *[other.size_];
     size_t i = 0;
-    try
-    {
-      for (; i < other.size_; i++)
-      {
+    try {
+      for (; i < other.size_; i++) {
         cop[i] = other.shapes_[i]->clone();
       }
-    }
-    catch (...)
-    {
-      for (size_t j = 0; j < i; ++j)
-      {
+    } catch (...) {
+      for (size_t j = 0; j < i; ++j) {
         delete cop[j];
       }
       delete[] cop;
@@ -52,8 +44,7 @@ namespace semenets
 
   CompositeShape &CompositeShape::operator=(const CompositeShape &other)
   {
-    if (this != &other)
-    {
+    if (this != &other) {
       CompositeShape temp(other);
       swap(temp);
     }
@@ -62,8 +53,7 @@ namespace semenets
 
   CompositeShape &CompositeShape::operator=(CompositeShape &&other) noexcept
   {
-    if (this != &other)
-    {
+    if (this != &other) {
       clear();
       swap(other);
     }
@@ -78,8 +68,7 @@ namespace semenets
   double CompositeShape::getArea() const
   {
     double area = 0.0;
-    for (std::size_t i = 0; i < size_; ++i)
-    {
+    for (std::size_t i = 0; i < size_; ++i) {
       area += get(i).getArea();
     }
     return area;
@@ -87,8 +76,7 @@ namespace semenets
 
   rectangle_t CompositeShape::getFrameRect() const
   {
-    if (empty())
-    {
+    if (empty()) {
       return {0.0, 0.0, {0.0, 0.0}};
     }
     rectangle_t f = first().getFrameRect();
@@ -96,8 +84,7 @@ namespace semenets
     double max_x = f.pos.x + f.width / 2;
     double min_y = f.pos.y - f.height / 2;
     double max_y = f.pos.y + f.height / 2;
-    for (size_t i = 1; i < size_; ++i)
-    {
+    for (size_t i = 1; i < size_; ++i) {
       f = get(i).getFrameRect();
       min_x = std::min(min_x, f.pos.x - f.width / 2);
       max_x = std::max(max_x, f.pos.x + f.width / 2);
@@ -115,20 +102,17 @@ namespace semenets
 
   void CompositeShape::move(double dx, double dy)
   {
-    for (size_t i = 0; i < size_; ++i)
-    {
+    for (size_t i = 0; i < size_; ++i) {
       get(i).move(dx, dy);
     }
   }
 
   void CompositeShape::scale(const point_t &p, double f)
   {
-    if (!(f > 0.0))
-    {
+    if (!(f > 0.0)) {
       throw std::invalid_argument("Scale factor must be positive");
     }
-    for (size_t i = 0; i < size_; ++i)
-    {
+    for (size_t i = 0; i < size_; ++i) {
       Shape &s = *shapes_[i];
       const point_t before = s.getFrameRect().pos;
       s.move(p);
@@ -150,28 +134,22 @@ namespace semenets
 
   void CompositeShape::add(size_t index, const Shape &shape)
   {
-    if (index > size_)
-    {
+    if (index > size_) {
       throw std::out_of_range("CompositeShape::add: index out of range");
     }
-    Shape **cop = new Shape *[size_ + 1];
+    const Shape **cop = new Shape *[size_ + 1];
     Shape *c = nullptr;
-    try
-    {
+    try {
       c = shape.clone();
-    }
-    catch (...)
-    {
+    } catch (...) {
       delete[] cop;
       throw;
     }
-    for (size_t i = 0; i < index; i++)
-    {
+    for (size_t i = 0; i < index; i++) {
       cop[i] = shapes_[i];
     }
     cop[index] = c;
-    for (size_t i = index; i < size_; i++)
-    {
+    for (size_t i = index; i < size_; i++) {
       cop[i + 1] = shapes_[i];
     }
     delete[] shapes_;
@@ -191,8 +169,7 @@ namespace semenets
 
   Shape &CompositeShape::last()
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("Composite shape is empty");
     }
     return *shapes_[size_ - 1];
@@ -200,8 +177,7 @@ namespace semenets
 
   const Shape &CompositeShape::last() const
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("Composite shape is empty");
     }
     return *shapes_[size_ - 1];
@@ -209,8 +185,7 @@ namespace semenets
 
   Shape &CompositeShape::at(size_t index)
   {
-    if (index >= size_)
-    {
+    if (index >= size_) {
       throw std::out_of_range("Index out of range");
     }
     return *shapes_[index];
@@ -218,8 +193,7 @@ namespace semenets
 
   const Shape &CompositeShape::at(size_t index) const
   {
-    if (index >= size_)
-    {
+    if (index >= size_) {
       throw std::out_of_range("Index out of range");
     }
     return *shapes_[index];
@@ -237,18 +211,15 @@ namespace semenets
 
   void CompositeShape::remove(size_t index)
   {
-    if (index >= size_)
-    {
+    if (index >= size_) {
       throw std::out_of_range("Index out of range");
     }
     delete shapes_[index];
-    for (size_t i = index + 1; i < size_; ++i)
-    {
+    for (size_t i = index + 1; i < size_; ++i) {
       shapes_[i - 1] = shapes_[i];
     }
     --size_;
-    if (size_ == 0)
-    {
+    if (size_ == 0) {
       delete[] shapes_;
       shapes_ = nullptr;
     }
@@ -256,8 +227,7 @@ namespace semenets
 
   void CompositeShape::dropFirst()
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("composite shape is empty");
     }
     remove(0);
@@ -265,8 +235,7 @@ namespace semenets
 
   void CompositeShape::dropLast()
   {
-    if (empty())
-    {
+    if (empty()) {
       throw std::out_of_range("CompositeShape::dropLast: empty");
     }
     remove(size_ - 1);
@@ -274,8 +243,7 @@ namespace semenets
 
   void CompositeShape::clear() noexcept
   {
-    for (size_t i = 0; i < size_; ++i)
-    {
+    for (size_t i = 0; i < size_; ++i) {
       delete shapes_[i];
     }
     delete[] shapes_;

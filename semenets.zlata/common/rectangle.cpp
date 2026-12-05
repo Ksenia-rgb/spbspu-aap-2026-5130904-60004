@@ -34,7 +34,8 @@ namespace semenets {
     rect_.height *= k;
     rect_.width *= k;
   }
-  Shape* Rectangle::clone() const {
+  Shape* Rectangle::clone() const
+  {
     return new Rectangle(*this);
   }
 }

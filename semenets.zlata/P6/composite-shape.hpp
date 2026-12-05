@@ -4,8 +4,7 @@
 #include "../common/shape.hpp"
 #include <cstddef>
 
-namespace semenets
-{
+namespace semenets {
   class CompositeShape
   {
     Shape **shapes_;

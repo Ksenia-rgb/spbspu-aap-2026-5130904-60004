@@ -4,8 +4,7 @@
 #include <istream>
 #include "string.hpp"
 
-namespace semenets
-{
+namespace semenets {
   std::istream& getLine(std::istream& in, String& str);
 }
 

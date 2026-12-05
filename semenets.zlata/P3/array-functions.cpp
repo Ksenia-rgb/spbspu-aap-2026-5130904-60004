@@ -15,7 +15,7 @@ namespace semenets {
 
   bool writeArray(std::ostream& output, const int* a, int n, int m)
   {
-    long long total = static_cast< long long >(n) * m;
+    const long long total = static_cast< long long >(n) * m;
 
     output << n << " " << m;
 

@@ -3,8 +3,7 @@
 #include <cstring>
 #include <stdexcept>
 
-namespace semenets
-{
+namespace semenets {
   String::String():
     data_(new char[1]),
     size_(0)
@@ -18,8 +17,7 @@ namespace semenets
   {
     data_ = new char[size_ + 1];
 
-    for (size_t i = 0; i < size_; i++)
-    {
+    for (size_t i = 0; i < size_; i++) {
       data_[i] = str[i];
     }
 
@@ -30,8 +28,7 @@ namespace semenets
     data_(new char[other.size_ + 1]),
     size_(other.size_)
   {
-    for (size_t i = 0; i < size_; i++)
-    {
+    for (size_t i = 0; i < size_; i++) {
       data_[i] = other.data_[i];
     }
 
@@ -53,12 +50,10 @@ namespace semenets
 
   String &String::operator=(const String &other)
   {
-    if (this != &other)
-    {
+    if (this != &other) {
       char *const s = new char[other.size_ + 1];
 
-      for (size_t i = 0; i < other.size_; i++)
-      {
+      for (size_t i = 0; i < other.size_; i++) {
         s[i] = other.data_[i];
       }
 
@@ -74,8 +69,7 @@ namespace semenets
 
   String &String::operator=(String &&other) noexcept
   {
-    if (this != &other)
-    {
+    if (this != &other) {
       delete[] data_;
 
       data_ = other.data_;
@@ -110,8 +104,7 @@ namespace semenets
 
   String &String::add(size_t pos, const char *str)
   {
-    if (pos > size_)
-    {
+    if (pos > size_) {
       throw std::out_of_range("The string length is less then the position");
     }
 
@@ -119,15 +112,13 @@ namespace semenets
     const size_t len_str = size_ + len_str_add;
     char *const new_str = new char[len_str + 1];
 
-    for (size_t i = 0; i < pos; i++)
-    {
+    for (size_t i = 0; i < pos; i++) {
       new_str[i] = data_[i];
     }
 
     size_t j = 0;
 
-    for (size_t i = pos; i < pos + len_str_add; i++)
-    {
+    for (size_t i = pos; i < pos + len_str_add; i++) {
       new_str[i] = str[j];
       ++j;
     }
@@ -157,33 +148,28 @@ namespace semenets
 
   String &String::del(size_t start, size_t end)
   {
-    if (start > size_)
-    {
+    if (start > size_) {
       throw std::out_of_range("The position more than length");
     }
 
-    if (end > size_)
-    {
+    if (end > size_) {
       end = size_;
     }
 
-    if (end < start)
-    {
+    if (end < start) {
       end = start;
     }
 
     const size_t new_size = size_ - (end - start);
     char *const str = new char[new_size + 1];
 
-    for (size_t i = 0; i < start; i++)
-    {
+    for (size_t i = 0; i < start; i++) {
       str[i] = data_[i];
     }
 
     size_t j = start;
 
-    for (size_t i = end; i < size_; i++)
-    {
+    for (size_t i = end; i < size_; i++) {
       str[j] = data_[i];
       ++j;
     }
