@@ -13,6 +13,6 @@ private:
   virtual std::size_t result() const = 0;
   virtual void next(int i) = 0;
 };
-} // namespace dorofeev
+}
 
 #endif
