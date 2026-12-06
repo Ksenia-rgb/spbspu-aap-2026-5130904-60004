@@ -1,4 +1,4 @@
-#include "xsquare.hpp"
+#include "../common/xsquare.hpp"
 
 #include <cmath>
 #include <stdexcept>
@@ -9,6 +9,11 @@ namespace ibragimov
     side_(side),
     pos_(pos)
   {}
+
+  Shape *Xsquare::clone() const
+  {
+    return new Xsquare(*this);
+  }
 
   double Xsquare::getArea() const
   {
