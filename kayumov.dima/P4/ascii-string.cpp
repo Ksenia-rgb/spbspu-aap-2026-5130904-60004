@@ -3,6 +3,10 @@
 #include <stdexcept>
 #include <utility>
 
+namespace {
+const size_t EXTRA_SPACE = 2;
+}
+
 kayumov::AsciiString::AsciiString() : size_(0), data_(new char[1]) {
   data_[0] = '\0';
 }
@@ -57,7 +61,7 @@ void kayumov::AsciiString::insert(size_t index, char ch) {
   if (index > size_) {
     throw std::out_of_range("Index out of range");
   }
-  char *const new_data = new char[size_ + 2];
+  char *const new_data = new char[size_ + EXTRA_SPACE];
   for (size_t i = 0; i < index; ++i) {
     new_data[i] = data_[i];
   }

@@ -42,5 +42,6 @@ private:
   size_t size_;
   Shape **shapes_;
 };
+} // namespace kayumov
 
 #endif

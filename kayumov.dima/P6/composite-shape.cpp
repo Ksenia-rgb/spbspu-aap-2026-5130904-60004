@@ -12,6 +12,7 @@ void destroyShapes(kayumov::Shape **shapes, size_t count) noexcept {
   }
   delete[] shapes;
 }
+} // namespace
 
 kayumov::CompositeShape::CompositeShape() : size_(0), shapes_(nullptr) {}
 

@@ -22,5 +22,6 @@ private:
 
   point_t getCenter() const;
 };
+} // namespace kayumov
 
 #endif
