@@ -7,7 +7,7 @@
 int main() {
     try {
         std::unique_ptr<dorofeev::ISeqProperty> counter(new dorofeev::MonIncCounter());
-        
+
         int x = 0;
         while (std::cin >> x) {
             if (x == 0) {
@@ -16,13 +16,13 @@ int main() {
             }
             (*counter)(x);
         }
-        
+
         throw std::invalid_argument("input is not a valid sequence");
     }
     catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << '\n';
         return 1;
     }
-    
+
     return 0;
 }

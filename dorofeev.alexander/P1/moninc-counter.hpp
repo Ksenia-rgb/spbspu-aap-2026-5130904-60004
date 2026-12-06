@@ -11,7 +11,7 @@ namespace dorofeev {
         std::size_t cur_;
         std::size_t best_;
         bool first_;
-        
+
         public:
         MonIncCounter();
 

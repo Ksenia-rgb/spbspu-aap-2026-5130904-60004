@@ -6,7 +6,7 @@ namespace dorofeev {
     cur_(0),
     best_(0),
     first_(true) {}
-    
+
     void MonIncCounter::next(int x) {
         if (!first_ && x >= prev_){
             cur_++;
@@ -20,7 +20,7 @@ namespace dorofeev {
         prev_ = x;
         first_ = false;
     }
-    
+
     std::size_t MonIncCounter::result() const {
         return best_;
     }
