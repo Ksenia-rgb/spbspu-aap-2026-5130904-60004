@@ -18,7 +18,9 @@ namespace
   }
 } // namespace
 
-kayumov::CompositeShape::CompositeShape(): size_(0), shapes_(nullptr)
+kayumov::CompositeShape::CompositeShape():
+  size_(0),
+  shapes_(nullptr)
 {
 }
 
@@ -40,7 +42,9 @@ kayumov::CompositeShape::CompositeShape(const CompositeShape& other):
   }
 }
 
-kayumov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept: size_(other.size_), shapes_(other.shapes_)
+kayumov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
+  size_(other.size_),
+  shapes_(other.shapes_)
 {
   other.size_ = 0;
   other.shapes_ = nullptr;
