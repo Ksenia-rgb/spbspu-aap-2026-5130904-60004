@@ -2,26 +2,28 @@
 #include <algorithm>
 #include <stdexcept>
 
-namespace {
+namespace
+{
 const double HALF = 2.0;
 const double VERTICES_COUNT = 3.0;
 } // namespace
 
-kayumov::Triangle::Triangle(const point_t &a, const point_t &b,
-                            const point_t &c)
-    : a_(a), b_(b), c_(c) {
-  if (getArea() <= 0.0) {
+kayumov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c) : a_(a), b_(b), c_(c)
+{
+  if (getArea() <= 0.0)
+  {
     throw std::invalid_argument("Degenerate triangle");
   }
 }
 
-double kayumov::Triangle::getArea() const {
-  const double cross =
-      ((b_.x - a_.x) * (c_.y - a_.y)) - ((c_.x - a_.x) * (b_.y - a_.y));
+double kayumov::Triangle::getArea() const
+{
+  const double cross = ((b_.x - a_.x) * (c_.y - a_.y)) - ((c_.x - a_.x) * (b_.y - a_.y));
   return (cross < 0.0 ? -cross : cross) / HALF;
 }
 
-kayumov::rectangle_t kayumov::Triangle::getFrameRect() const {
+kayumov::rectangle_t kayumov::Triangle::getFrameRect() const
+{
   const double min_x = std::min({a_.x, b_.x, c_.x});
   const double max_x = std::max({a_.x, b_.x, c_.x});
   const double min_y = std::min({a_.y, b_.y, c_.y});
@@ -33,12 +35,14 @@ kayumov::rectangle_t kayumov::Triangle::getFrameRect() const {
   return {width, height, pos};
 }
 
-void kayumov::Triangle::move(const point_t &pos) {
+void kayumov::Triangle::move(const point_t& pos)
+{
   const point_t center = getCenter();
   move(pos.x - center.x, pos.y - center.y);
 }
 
-void kayumov::Triangle::move(double dx, double dy) {
+void kayumov::Triangle::move(double dx, double dy)
+{
   a_.x += dx;
   a_.y += dy;
   b_.x += dx;
@@ -47,8 +51,10 @@ void kayumov::Triangle::move(double dx, double dy) {
   c_.y += dy;
 }
 
-void kayumov::Triangle::scale(double factor) {
-  if (factor <= 0.0) {
+void kayumov::Triangle::scale(double factor)
+{
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("Invalid scale factor");
   }
   const point_t center = getCenter();
@@ -60,9 +66,9 @@ void kayumov::Triangle::scale(double factor) {
   c_.y = center.y + ((c_.y - center.y) * factor);
 }
 
-kayumov::Shape *kayumov::Triangle::clone() const { return new Triangle(*this); }
+kayumov::Shape* kayumov::Triangle::clone() const { return new Triangle(*this); }
 
-kayumov::point_t kayumov::Triangle::getCenter() const {
-  return {(a_.x + b_.x + c_.x) / VERTICES_COUNT,
-          (a_.y + b_.y + c_.y) / VERTICES_COUNT};
+kayumov::point_t kayumov::Triangle::getCenter() const
+{
+  return {(a_.x + b_.x + c_.x) / VERTICES_COUNT, (a_.y + b_.y + c_.y) / VERTICES_COUNT};
 }

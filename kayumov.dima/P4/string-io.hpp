@@ -4,8 +4,9 @@
 #include "ascii-string.hpp"
 #include <istream>
 
-namespace kayumov {
-std::istream &getline(std::istream &in, AsciiString &str);
+namespace kayumov
+{
+std::istream& getline(std::istream& in, AsciiString& str);
 }
 
 #endif
