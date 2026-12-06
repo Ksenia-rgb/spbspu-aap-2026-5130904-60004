@@ -3,10 +3,11 @@
 
 #include "shape.hpp"
 
-namespace kayumov {
+namespace kayumov
+{
 class Rectangle : public Shape
 {
-public:
+  public:
   Rectangle(double width, double height, const point_t& pos);
   Rectangle(const point_t& bottom_left, const point_t& top_right);
 
@@ -17,7 +18,7 @@ public:
   void scale(double factor) override;
   Shape* clone() const override;
 
-private:
+  private:
   rectangle_t rect_;
 };
 } // namespace kayumov

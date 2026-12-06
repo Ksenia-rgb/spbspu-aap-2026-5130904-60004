@@ -1,7 +1,8 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-namespace {
+namespace
+{
 const double HALF = 2.0;
 }
 

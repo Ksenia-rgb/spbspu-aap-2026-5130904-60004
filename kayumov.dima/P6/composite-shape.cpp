@@ -2,7 +2,8 @@
 #include <stdexcept>
 #include <utility>
 
-namespace {
+namespace
+{
 void destroyShapes(kayumov::Shape** shapes, size_t count) noexcept
 {
   if (!shapes)

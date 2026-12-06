@@ -3,10 +3,11 @@
 
 #include "base-types.hpp"
 
-namespace kayumov {
+namespace kayumov
+{
 class Shape
 {
-public:
+  public:
   virtual ~Shape() = default;
 
   virtual double getArea() const = 0;

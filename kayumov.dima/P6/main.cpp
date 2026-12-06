@@ -8,7 +8,8 @@
 #include <iostream>
 #include <stdexcept>
 
-namespace {
+namespace
+{
 const double HALF = 2.0;
 
 void scaleShapeAroundPoint(kayumov::Shape& shape, const kayumov::point_t& center, double factor)
@@ -104,9 +105,19 @@ int main()
   try
   {
     kayumov::CompositeShape composite;
-    composite.append(kayumov::Rectangle(4.0, 2.0, {1.0, 1.0}));
-    composite.preappend(kayumov::Ellipse(3.0, 1.5, {-2.0, 4.0}));
-    composite.add(1, kayumov::Triangle({0.0, 0.0}, {4.0, 0.0}, {0.0, 3.0}));
+    const double rect_w = 4.0;
+    const double rect_h = 2.0;
+    const double rect_x = 1.0;
+    const double rect_y = 1.0;
+    composite.append(kayumov::Rectangle(rect_w, rect_h, {rect_x, rect_y}));
+    const double ell_rx = 3.0;
+    const double ell_ry = 1.5;
+    const double ell_x = -2.0;
+    const double ell_y = 4.0;
+    composite.preappend(kayumov::Ellipse(ell_rx, ell_ry, {ell_x, ell_y}));
+    const double tri_x2 = 4.0;
+    const double tri_y3 = 3.0;
+    composite.add(1, kayumov::Triangle({0.0, 0.0}, {tri_x2, 0.0}, {0.0, tri_y3}));
 
     std::cout << "Before scaling:\n";
     printCompositeInfo(std::cout, composite);

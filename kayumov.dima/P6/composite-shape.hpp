@@ -4,10 +4,11 @@
 #include "../common/shape.hpp"
 #include <cstddef>
 
-namespace kayumov {
+namespace kayumov
+{
 class CompositeShape
 {
-public:
+  public:
   CompositeShape();
   CompositeShape(const CompositeShape& other);
   CompositeShape(CompositeShape&& other) noexcept;
@@ -39,7 +40,7 @@ public:
   bool empty() const noexcept;
   void swap(CompositeShape& other) noexcept;
 
-private:
+  private:
   size_t size_;
   Shape** shapes_;
 };
