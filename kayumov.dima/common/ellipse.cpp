@@ -1,9 +1,10 @@
 #include "ellipse.hpp"
 #include <stdexcept>
 
-namespace {
-const double PI = 3.14159265358979323846;
-const double DIAMETER_FACTOR = 2.0;
+namespace
+{
+  const double PI = 3.14159265358979323846;
+  const double DIAMETER_FACTOR = 2.0;
 } // namespace
 
 kayumov::Ellipse::Ellipse(double radius_x, double radius_y, const point_t& pos)

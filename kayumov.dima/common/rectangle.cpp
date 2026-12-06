@@ -1,8 +1,9 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-namespace {
-const double HALF = 2.0;
+namespace
+{
+  const double HALF = 2.0;
 }
 
 kayumov::Rectangle::Rectangle(double width, double height, const point_t& pos) : rect_{width, height, pos}

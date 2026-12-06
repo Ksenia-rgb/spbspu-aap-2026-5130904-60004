@@ -2,22 +2,25 @@
 #include <stdexcept>
 #include <utility>
 
-namespace {
-void destroyShapes(kayumov::Shape** shapes, size_t count) noexcept
+namespace
 {
-  if (!shapes)
+  void destroyShapes(kayumov::Shape** shapes, size_t count) noexcept
   {
-    return;
+    if (!shapes)
+    {
+      return;
+    }
+    for (size_t i = 0; i < count; ++i)
+    {
+      delete shapes[i];
+    }
+    delete[] shapes;
   }
-  for (size_t i = 0; i < count; ++i)
-  {
-    delete shapes[i];
-  }
-  delete[] shapes;
-}
 } // namespace
 
-kayumov::CompositeShape::CompositeShape() : size_(0), shapes_(nullptr) {}
+kayumov::CompositeShape::CompositeShape() : size_(0), shapes_(nullptr)
+{
+}
 
 kayumov::CompositeShape::CompositeShape(const CompositeShape& other)
   : size_(other.size_), shapes_(other.size_ > 0 ? new Shape*[other.size_] : nullptr)

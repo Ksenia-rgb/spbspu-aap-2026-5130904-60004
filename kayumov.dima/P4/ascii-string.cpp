@@ -3,8 +3,9 @@
 #include <stdexcept>
 #include <utility>
 
-namespace {
-const size_t EXTRA_SPACE = 2;
+namespace
+{
+  const size_t EXTRA_SPACE = 2;
 }
 
 kayumov::AsciiString::AsciiString() : size_(0), data_(new char[1])
