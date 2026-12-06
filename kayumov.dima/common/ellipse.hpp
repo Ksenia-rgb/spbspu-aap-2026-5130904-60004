@@ -20,6 +20,5 @@ private:
   double ry_;
   point_t pos_;
 };
-} // namespace kayumov
 
 #endif

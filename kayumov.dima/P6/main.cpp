@@ -87,7 +87,6 @@ void printCompositeInfo(std::ostream &out,
     out << "]\n";
   }
 }
-} // namespace
 
 int main() {
   try {
