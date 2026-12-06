@@ -21,7 +21,7 @@ double kayumov::Ellipse::getArea() const
 
 kayumov::rectangle_t kayumov::Ellipse::getFrameRect() const
 {
-  constexpr double DIAMETER_MULT = 2.0;
+  constexpr double DIAMETER_MULT = 2;
   return {DIAMETER_MULT * rx_, DIAMETER_MULT * ry_, pos_};
 }
 

@@ -27,7 +27,7 @@ namespace kayumov
     bool empty() const noexcept;
 
     const char * data() const noexcept;
-    const char * c_str() const noexcept;
+    const char * Str() const noexcept;
 
     void swap(AsciiString & other) noexcept;
 

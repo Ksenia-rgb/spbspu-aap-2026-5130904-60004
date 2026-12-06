@@ -136,7 +136,7 @@ const char * kayumov::AsciiString::data() const noexcept
   return data_;
 }
 
-const char * kayumov::AsciiString::c_str() const noexcept
+const char * kayumov::AsciiString::Str() const noexcept
 {
   return data_ ? data_ : "";
 }

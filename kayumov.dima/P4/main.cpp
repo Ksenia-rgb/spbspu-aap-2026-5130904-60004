@@ -24,7 +24,7 @@ int main()
     const size_t result_capacity = input_str.size() + std::strlen(literal_str) + 1;
     result_buffer = new char[result_capacity];
 
-    char * const status = kayumov::mergeInterleaved(result_buffer, input_str.c_str(), literal_str, result_capacity);
+    char * const status = kayumov::mergeInterleaved(result_buffer, input_str.Str(), literal_str, result_capacity);
 
     if (status != nullptr)
     {

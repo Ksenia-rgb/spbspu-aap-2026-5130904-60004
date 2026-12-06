@@ -49,22 +49,22 @@ namespace
     }
 
     const kayumov::rectangle_t first_rect = composite.first().getFrameRect();
-    double min_x = first_rect.pos.x - (first_rect.width / 2.0);
-    double max_x = first_rect.pos.x + (first_rect.width / 2.0);
-    double min_y = first_rect.pos.y - (first_rect.height / 2.0);
-    double max_y = first_rect.pos.y + (first_rect.height / 2.0);
+    double min_x = first_rect.pos.x - (first_rect.width / 2);
+    double max_x = first_rect.pos.x + (first_rect.width / 2);
+    double min_y = first_rect.pos.y - (first_rect.height / 2);
+    double max_y = first_rect.pos.y + (first_rect.height / 2);
 
     for (size_t i = 1; i < composite.size(); ++i) {
       const kayumov::rectangle_t rect = composite.at(i).getFrameRect();
-      min_x = std::min(min_x, rect.pos.x - (rect.width / 2.0));
-      max_x = std::max(max_x, rect.pos.x + (rect.width / 2.0));
-      min_y = std::min(min_y, rect.pos.y - (rect.height / 2.0));
-      max_y = std::max(max_y, rect.pos.y + (rect.height / 2.0));
+      min_x = std::min(min_x, rect.pos.x - (rect.width / 2));
+      max_x = std::max(max_x, rect.pos.x + (rect.width / 2));
+      min_y = std::min(min_y, rect.pos.y - (rect.height / 2));
+      max_y = std::max(max_y, rect.pos.y + (rect.height / 2));
     }
 
     const double width = max_x - min_x;
     const double height = max_y - min_y;
-    const kayumov::point_t pos = { min_x + (width / 2.0), min_y + (height / 2.0) };
+    const kayumov::point_t pos = { min_x + (width / 2), min_y + (height / 2) };
     return { width, height, pos };
   }
 
@@ -95,9 +95,9 @@ int main()
 {
   try {
     kayumov::CompositeShape composite;
-    composite.append(kayumov::Rectangle(4.0, 2.0, { 1.0, 1.0 }));
-    composite.append(kayumov::Rectangle({ 0.0, 0.0 }, { 2.0, 4.0 }));
-    composite.preappend(kayumov::Ellipse(3.0, 1.5, { -2.0, 4.0 }));
+    composite.append(kayumov::Rectangle(4.0, 2, { 1.0, 1.0 }));
+    composite.append(kayumov::Rectangle({ 0.0, 0.0 }, { 2, 4.0 }));
+    composite.preappend(kayumov::Ellipse(3.0, 1.5, { -2, 4.0 }));
     composite.add(1, kayumov::Triangle({ 0.0, 0.0 }, { 4.0, 0.0 }, { 0.0, 3.0 }));
 
     std::cout << "Before scaling:\n";

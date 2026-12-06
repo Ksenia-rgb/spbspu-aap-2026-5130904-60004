@@ -119,7 +119,7 @@ kayumov::Shape& kayumov::CompositeShape::last()
   if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
-  return at(size_ - 1);
+  return *(shapes_[size_ - 1]);
 }
 
 const kayumov::Shape& kayumov::CompositeShape::last() const
@@ -127,7 +127,7 @@ const kayumov::Shape& kayumov::CompositeShape::last() const
   if (empty()) {
     throw std::out_of_range("CompositeShape is empty");
   }
-  return at(size_ - 1);
+  return *(shapes_[size_ - 1]);
 }
 
 kayumov::Shape& kayumov::CompositeShape::at(size_t index)
