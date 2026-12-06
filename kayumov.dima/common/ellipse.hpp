@@ -7,7 +7,7 @@ namespace kayumov
 {
 class Ellipse : public Shape
 {
-public:
+  public:
   Ellipse(double radius_x, double radius_y, const point_t& pos);
 
   double getArea() const override;
@@ -17,7 +17,7 @@ public:
   void scale(double factor) override;
   Shape* clone() const override;
 
-private:
+  private:
   double radius_x_;
   double radius_y_;
   point_t pos_;

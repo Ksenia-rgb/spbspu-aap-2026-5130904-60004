@@ -7,7 +7,7 @@ namespace kayumov
 {
 class AsciiString
 {
-public:
+  public:
   AsciiString();
   AsciiString(const char* str);
   AsciiString(const AsciiString& other);
@@ -31,7 +31,7 @@ public:
 
   void swap(AsciiString& other) noexcept;
 
-private:
+  private:
   size_t size_;
   char* data_;
 };

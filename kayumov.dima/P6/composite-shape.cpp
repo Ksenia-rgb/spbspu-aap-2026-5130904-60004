@@ -18,10 +18,15 @@ void destroyShapes(kayumov::Shape** shapes, size_t count) noexcept
 }
 } // namespace
 
-kayumov::CompositeShape::CompositeShape() : size_(0), shapes_(nullptr) {}
+kayumov::CompositeShape::CompositeShape()
+: size_(0)
+, shapes_(nullptr)
+{
+}
 
-kayumov::CompositeShape::CompositeShape(const CompositeShape& other) :
-  size_(other.size_), shapes_(other.size_ > 0 ? new Shape*[other.size_] : nullptr)
+kayumov::CompositeShape::CompositeShape(const CompositeShape& other)
+: size_(other.size_)
+, shapes_(other.size_ > 0 ? new Shape*[other.size_] : nullptr)
 {
   size_t created = 0;
   try
@@ -38,7 +43,9 @@ kayumov::CompositeShape::CompositeShape(const CompositeShape& other) :
   }
 }
 
-kayumov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept : size_(other.size_), shapes_(other.shapes_)
+kayumov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept
+: size_(other.size_)
+, shapes_(other.shapes_)
 {
   other.size_ = 0;
   other.shapes_ = nullptr;
@@ -85,7 +92,7 @@ void kayumov::CompositeShape::add(size_t index, const Shape& shape)
   {
     throw std::out_of_range("Index out of range");
   }
-  Shape** new_shapes = new Shape*[size_ + 1];
+  Shape** const new_shapes = new Shape*[size_ + 1];
   Shape* cloned = nullptr;
   try
   {
@@ -169,7 +176,7 @@ void kayumov::CompositeShape::remove(size_t index)
     clear();
     return;
   }
-  Shape** new_shapes = new Shape*[size_ - 1];
+  Shape** const new_shapes = new Shape*[size_ - 1];
   for (size_t i = 0; i < index; ++i)
   {
     new_shapes[i] = shapes_[i];
