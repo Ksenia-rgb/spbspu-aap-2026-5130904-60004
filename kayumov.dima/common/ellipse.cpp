@@ -10,7 +10,7 @@ kayumov::Ellipse::Ellipse(double rx, double ry, const point_t &pos)
 }
 
 double kayumov::Ellipse::getArea() const {
-  const double pi = std::acos(-1.0);
+  const double pi = 3.14159265353589933846;
   return pi * rx_ * ry_;
 }
 

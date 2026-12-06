@@ -15,7 +15,7 @@ double kayumov::Triangle::getArea() const {
   const double cross =
       (b_.x - a_.x) * (c_.y - a_.y) - (c_.x - a_.x) * (b_.y - a_.y);
   constexpr double HALF = 0.5;
-  return HALF * std::abs(cross);
+  return HALF * (cross < 0.0 ? -cross : cross);
 }
 
 kayumov::rectangle_t kayumov::Triangle::getFrameRect() const {
