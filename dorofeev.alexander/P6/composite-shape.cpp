@@ -25,10 +25,6 @@ namespace dorofeev {
     try {
       for (; created < other.size_; ++created) {
         copy[created] = other.shapes_[created]->clone();
-
-        if (copy[created] == nullptr) {
-          throw std::bad_alloc();
-        }
       }
     } catch (...) {
       for (std::size_t i = 0; i < created; ++i) {
@@ -88,9 +84,6 @@ namespace dorofeev {
       throw std::out_of_range("CompositeShape::add: index is out of range");
     }
     Shape *const copy = shape.clone();
-    if (copy == nullptr) {
-      throw std::bad_alloc();
-    }
     Shape **const bigger = new (std::nothrow) Shape *[size_ + 1];
     if (bigger == nullptr) {
       delete copy;
@@ -123,7 +116,7 @@ namespace dorofeev {
     if (size_ == 0) {
       throw std::out_of_range("CompositeShape::last: shape is empty");
     }
-    return *shapes_[size_ - 1];
+    return at(size_ - 1);
   }
 
   const Shape &CompositeShape::last() const
@@ -131,7 +124,7 @@ namespace dorofeev {
     if (size_ == 0) {
       throw std::out_of_range("CompositeShape::last: shape is empty");
     }
-    return *shapes_[size_ - 1];
+    return at(size_ - 1);
   }
 
   Shape &CompositeShape::at(std::size_t index)

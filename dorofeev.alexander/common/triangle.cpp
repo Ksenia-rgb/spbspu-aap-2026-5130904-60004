@@ -9,7 +9,7 @@ namespace dorofeev {
     const double half = 0.5;
   }
 
-  Triangle::Triangle(const point_t &a, const point_t &b, const point_t &c):
+  Triangle::Triangle(const point_t & a, const point_t & b, const point_t & c):
     a_(a),
     b_(b),
     c_(c)
@@ -34,7 +34,7 @@ namespace dorofeev {
     return {maxX - minX, maxY - minY, {(minX + maxX) / 2, (minY + maxY) / 2}};
   }
 
-  void Triangle::move(const point_t &point)
+  void Triangle::move(const point_t & point)
   {
     const double dx = point.x - (a_.x + b_.x + c_.x) / 3;
     const double dy = point.y - (a_.y + b_.y + c_.y) / 3;
@@ -66,7 +66,7 @@ namespace dorofeev {
     c_.y = centerY + (c_.y - centerY) * coefficient;
   }
 
-  Shape *Triangle::clone() const
+  Shape * Triangle::clone() const
   {
     return new Triangle(*this);
   }

@@ -1,16 +1,11 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
-#include "shape.hpp"
+
+#include "../common/shape.hpp"
 #include <cstddef>
 
 namespace dorofeev {
   class CompositeShape {
-  private:
-    Shape ** shapes_;
-    std::size_t size_;
-
-    void swap(CompositeShape & other) noexcept;
-
   public:
     CompositeShape();
     CompositeShape(const CompositeShape & other);
@@ -40,6 +35,12 @@ namespace dorofeev {
 
     std::size_t size() const;
     bool empty() const;
+
+  private:
+    Shape ** shapes_;
+    std::size_t size_;
+
+    void swap(CompositeShape & other) noexcept;
   };
 }
 
