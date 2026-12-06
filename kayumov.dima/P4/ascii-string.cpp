@@ -3,21 +3,16 @@
 #include <stdexcept>
 #include <utility>
 
-namespace
-{
+namespace {
 const size_t EXTRA_SPACE = 2;
 }
 
-kayumov::AsciiString::AsciiString()
-: size_(0)
-, data_(new char[1])
+kayumov::AsciiString::AsciiString() : size_(0), data_(new char[1])
 {
   data_[0] = '\0';
 }
 
-kayumov::AsciiString::AsciiString(const char* str)
-: size_(str ? std::strlen(str) : 0)
-, data_(new char[size_ + 1])
+kayumov::AsciiString::AsciiString(const char* str) : size_(str ? std::strlen(str) : 0), data_(new char[size_ + 1])
 {
   if (str)
   {
@@ -29,16 +24,12 @@ kayumov::AsciiString::AsciiString(const char* str)
   }
 }
 
-kayumov::AsciiString::AsciiString(const AsciiString& other)
-: size_(other.size_)
-, data_(new char[size_ + 1])
+kayumov::AsciiString::AsciiString(const AsciiString& other) : size_(other.size_), data_(new char[size_ + 1])
 {
   std::memcpy(data_, other.data_, size_ + 1);
 }
 
-kayumov::AsciiString::AsciiString(AsciiString&& other) noexcept
-: size_(other.size_)
-, data_(other.data_)
+kayumov::AsciiString::AsciiString(AsciiString&& other) noexcept : size_(other.size_), data_(other.data_)
 {
   other.size_ = 0;
   other.data_ = nullptr;
