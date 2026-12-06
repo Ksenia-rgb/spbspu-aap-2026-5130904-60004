@@ -1,6 +1,5 @@
 #include "triangle.hpp"
 #include <algorithm>
-#include <cmath>
 #include <stdexcept>
 
 kayumov::Triangle::Triangle(const point_t &a, const point_t &b,

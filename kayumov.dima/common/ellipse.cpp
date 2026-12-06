@@ -1,5 +1,4 @@
 #include "ellipse.hpp"
-#include <cmath>
 #include <stdexcept>
 
 kayumov::Ellipse::Ellipse(double rx, double ry, const point_t &pos)
