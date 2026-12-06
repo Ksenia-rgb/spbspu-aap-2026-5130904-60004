@@ -7,8 +7,8 @@ namespace
   const double DIAMETER_FACTOR = 2.0;
 } // namespace
 
-kayumov::Ellipse::Ellipse(double radius_x, double radius_y, const point_t& pos)
-  : radius_x_(radius_x), radius_y_(radius_y), pos_(pos)
+kayumov::Ellipse::Ellipse(double radius_x, double radius_y, const point_t& pos):
+  radius_x_(radius_x), radius_y_(radius_y), pos_(pos)
 {
   if ((radius_x_ <= 0.0) || (radius_y_ <= 0.0))
   {

@@ -18,12 +18,12 @@ namespace
   }
 } // namespace
 
-kayumov::CompositeShape::CompositeShape() : size_(0), shapes_(nullptr)
+kayumov::CompositeShape::CompositeShape(): size_(0), shapes_(nullptr)
 {
 }
 
-kayumov::CompositeShape::CompositeShape(const CompositeShape& other)
-  : size_(other.size_), shapes_(other.size_ > 0 ? new Shape*[other.size_] : nullptr)
+kayumov::CompositeShape::CompositeShape(const CompositeShape& other):
+  size_(other.size_), shapes_(other.size_ > 0 ? new Shape*[other.size_] : nullptr)
 {
   size_t created = 0;
   try
@@ -40,7 +40,7 @@ kayumov::CompositeShape::CompositeShape(const CompositeShape& other)
   }
 }
 
-kayumov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept : size_(other.size_), shapes_(other.shapes_)
+kayumov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept: size_(other.size_), shapes_(other.shapes_)
 {
   other.size_ = 0;
   other.shapes_ = nullptr;
@@ -114,7 +114,7 @@ void kayumov::CompositeShape::add(size_t index, const Shape& shape)
 
 kayumov::Shape& kayumov::CompositeShape::first()
 {
-  return const_cast<Shape&>(static_cast<const CompositeShape&>(*this).first());
+  return const_cast< Shape& >(static_cast< const CompositeShape& >(*this).first());
 }
 
 const kayumov::Shape& kayumov::CompositeShape::first() const
@@ -124,7 +124,7 @@ const kayumov::Shape& kayumov::CompositeShape::first() const
 
 kayumov::Shape& kayumov::CompositeShape::last()
 {
-  return const_cast<Shape&>(static_cast<const CompositeShape&>(*this).last());
+  return const_cast< Shape& >(static_cast< const CompositeShape& >(*this).last());
 }
 
 const kayumov::Shape& kayumov::CompositeShape::last() const
@@ -138,7 +138,7 @@ const kayumov::Shape& kayumov::CompositeShape::last() const
 
 kayumov::Shape& kayumov::CompositeShape::at(size_t index)
 {
-  return const_cast<Shape&>(static_cast<const CompositeShape&>(*this).at(index));
+  return const_cast< Shape& >(static_cast< const CompositeShape& >(*this).at(index));
 }
 
 const kayumov::Shape& kayumov::CompositeShape::at(size_t index) const

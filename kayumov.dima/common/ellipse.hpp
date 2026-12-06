@@ -5,7 +5,7 @@
 
 namespace kayumov
 {
-  class Ellipse : public Shape
+  class Ellipse: public Shape
   {
   public:
     Ellipse(double radius_x, double radius_y, const point_t& pos);
