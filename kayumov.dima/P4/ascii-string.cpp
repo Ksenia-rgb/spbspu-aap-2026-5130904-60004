@@ -8,7 +8,10 @@ namespace
 const size_t EXTRA_SPACE = 2;
 }
 
-kayumov::AsciiString::AsciiString() : size_(0), data_(new char[1]) { data_[0] = '\0'; }
+kayumov::AsciiString::AsciiString() : size_(0), data_(new char[1])
+{
+  data_[0] = '\0';
+}
 
 kayumov::AsciiString::AsciiString(const char* str) : size_(str ? std::strlen(str) : 0), data_(new char[size_ + 1])
 {
@@ -33,7 +36,10 @@ kayumov::AsciiString::AsciiString(AsciiString&& other) noexcept : size_(other.si
   other.data_ = nullptr;
 }
 
-kayumov::AsciiString::~AsciiString() { delete[] data_; }
+kayumov::AsciiString::~AsciiString()
+{
+  delete[] data_;
+}
 
 kayumov::AsciiString& kayumov::AsciiString::operator=(const AsciiString& other)
 {
@@ -57,7 +63,10 @@ kayumov::AsciiString& kayumov::AsciiString::operator=(AsciiString&& other) noexc
   return *this;
 }
 
-const char& kayumov::AsciiString::operator[](size_t index) const noexcept { return data_[index]; }
+const char& kayumov::AsciiString::operator[](size_t index) const noexcept
+{
+  return data_[index];
+}
 
 void kayumov::AsciiString::insert(size_t index, char ch)
 {
@@ -104,15 +113,30 @@ void kayumov::AsciiString::erase(size_t index)
   --size_;
 }
 
-void kayumov::AsciiString::pushBack(char ch) { insert(size_, ch); }
+void kayumov::AsciiString::pushBack(char ch)
+{
+  insert(size_, ch);
+}
 
-size_t kayumov::AsciiString::size() const noexcept { return size_; }
+size_t kayumov::AsciiString::size() const noexcept
+{
+  return size_;
+}
 
-bool kayumov::AsciiString::empty() const noexcept { return size_ == 0; }
+bool kayumov::AsciiString::empty() const noexcept
+{
+  return size_ == 0;
+}
 
-const char* kayumov::AsciiString::data() const noexcept { return data_; }
+const char* kayumov::AsciiString::data() const noexcept
+{
+  return data_;
+}
 
-const char* kayumov::AsciiString::cStr() const noexcept { return data_ ? data_ : ""; }
+const char* kayumov::AsciiString::cStr() const noexcept
+{
+  return data_ ? data_ : "";
+}
 
 void kayumov::AsciiString::swap(AsciiString& other) noexcept
 {

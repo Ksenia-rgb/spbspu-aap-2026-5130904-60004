@@ -20,8 +20,8 @@ void destroyShapes(kayumov::Shape** shapes, size_t count) noexcept
 
 kayumov::CompositeShape::CompositeShape() : size_(0), shapes_(nullptr) {}
 
-kayumov::CompositeShape::CompositeShape(const CompositeShape& other)
-  : size_(other.size_), shapes_(other.size_ > 0 ? new Shape*[other.size_] : nullptr)
+kayumov::CompositeShape::CompositeShape(const CompositeShape& other) :
+  size_(other.size_), shapes_(other.size_ > 0 ? new Shape*[other.size_] : nullptr)
 {
   size_t created = 0;
   try
@@ -44,7 +44,10 @@ kayumov::CompositeShape::CompositeShape(CompositeShape&& other) noexcept : size_
   other.shapes_ = nullptr;
 }
 
-kayumov::CompositeShape::~CompositeShape() { clear(); }
+kayumov::CompositeShape::~CompositeShape()
+{
+  clear();
+}
 
 kayumov::CompositeShape& kayumov::CompositeShape::operator=(const CompositeShape& other)
 {
@@ -66,9 +69,15 @@ kayumov::CompositeShape& kayumov::CompositeShape::operator=(CompositeShape&& oth
   return *this;
 }
 
-void kayumov::CompositeShape::preappend(const Shape& shape) { add(0, shape); }
+void kayumov::CompositeShape::preappend(const Shape& shape)
+{
+  add(0, shape);
+}
 
-void kayumov::CompositeShape::append(const Shape& shape) { add(size_, shape); }
+void kayumov::CompositeShape::append(const Shape& shape)
+{
+  add(size_, shape);
+}
 
 void kayumov::CompositeShape::add(size_t index, const Shape& shape)
 {
@@ -106,7 +115,10 @@ kayumov::Shape& kayumov::CompositeShape::first()
   return const_cast<Shape&>(static_cast<const CompositeShape&>(*this).first());
 }
 
-const kayumov::Shape& kayumov::CompositeShape::first() const { return at(0); }
+const kayumov::Shape& kayumov::CompositeShape::first() const
+{
+  return at(0);
+}
 
 kayumov::Shape& kayumov::CompositeShape::last()
 {
@@ -136,9 +148,15 @@ const kayumov::Shape& kayumov::CompositeShape::at(size_t index) const
   return *(shapes_[index]);
 }
 
-kayumov::Shape& kayumov::CompositeShape::get(size_t index) noexcept { return *(shapes_[index]); }
+kayumov::Shape& kayumov::CompositeShape::get(size_t index) noexcept
+{
+  return *(shapes_[index]);
+}
 
-const kayumov::Shape& kayumov::CompositeShape::get(size_t index) const noexcept { return *(shapes_[index]); }
+const kayumov::Shape& kayumov::CompositeShape::get(size_t index) const noexcept
+{
+  return *(shapes_[index]);
+}
 
 void kayumov::CompositeShape::remove(size_t index)
 {
@@ -166,7 +184,10 @@ void kayumov::CompositeShape::remove(size_t index)
   --size_;
 }
 
-void kayumov::CompositeShape::dropFirst() { remove(0); }
+void kayumov::CompositeShape::dropFirst()
+{
+  remove(0);
+}
 
 void kayumov::CompositeShape::dropLast()
 {
@@ -184,9 +205,15 @@ void kayumov::CompositeShape::clear() noexcept
   size_ = 0;
 }
 
-size_t kayumov::CompositeShape::size() const noexcept { return size_; }
+size_t kayumov::CompositeShape::size() const noexcept
+{
+  return size_;
+}
 
-bool kayumov::CompositeShape::empty() const noexcept { return size_ == 0; }
+bool kayumov::CompositeShape::empty() const noexcept
+{
+  return size_ == 0;
+}
 
 void kayumov::CompositeShape::swap(CompositeShape& other) noexcept
 {

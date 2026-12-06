@@ -1,9 +1,9 @@
-#include "base-types.hpp"
+#include "../common/base-types.hpp"
+#include "../common/ellipse.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/triangle.hpp"
 #include "composite-shape.hpp"
-#include "ellipse.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "triangle.hpp"
 #include <algorithm>
 #include <iostream>
 #include <stdexcept>

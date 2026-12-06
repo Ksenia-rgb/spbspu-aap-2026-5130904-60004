@@ -14,8 +14,8 @@ kayumov::Rectangle::Rectangle(double width, double height, const point_t& pos) :
   }
 }
 
-kayumov::Rectangle::Rectangle(const point_t& bottom_left, const point_t& top_right)
-  : rect_{top_right.x - bottom_left.x, top_right.y - bottom_left.y, {0.0, 0.0}}
+kayumov::Rectangle::Rectangle(const point_t& bottom_left, const point_t& top_right) :
+  rect_{top_right.x - bottom_left.x, top_right.y - bottom_left.y, {0.0, 0.0}}
 {
   if ((rect_.width <= 0.0) || (rect_.height <= 0.0))
   {
@@ -25,11 +25,20 @@ kayumov::Rectangle::Rectangle(const point_t& bottom_left, const point_t& top_rig
   rect_.pos.y = bottom_left.y + (rect_.height / HALF);
 }
 
-double kayumov::Rectangle::getArea() const { return rect_.width * rect_.height; }
+double kayumov::Rectangle::getArea() const
+{
+  return rect_.width * rect_.height;
+}
 
-kayumov::rectangle_t kayumov::Rectangle::getFrameRect() const { return rect_; }
+kayumov::rectangle_t kayumov::Rectangle::getFrameRect() const
+{
+  return rect_;
+}
 
-void kayumov::Rectangle::move(const point_t& pos) { rect_.pos = pos; }
+void kayumov::Rectangle::move(const point_t& pos)
+{
+  rect_.pos = pos;
+}
 
 void kayumov::Rectangle::move(double dx, double dy)
 {
@@ -47,4 +56,7 @@ void kayumov::Rectangle::scale(double factor)
   rect_.height *= factor;
 }
 
-kayumov::Shape* kayumov::Rectangle::clone() const { return new Rectangle(*this); }
+kayumov::Shape* kayumov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

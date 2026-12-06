@@ -66,7 +66,10 @@ void kayumov::Triangle::scale(double factor)
   c_.y = center.y + ((c_.y - center.y) * factor);
 }
 
-kayumov::Shape* kayumov::Triangle::clone() const { return new Triangle(*this); }
+kayumov::Shape* kayumov::Triangle::clone() const
+{
+  return new Triangle(*this);
+}
 
 kayumov::point_t kayumov::Triangle::getCenter() const
 {
