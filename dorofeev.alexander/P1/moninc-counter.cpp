@@ -17,4 +17,3 @@ void MonIncCounter::next(int x) {
 }
 
 std::size_t MonIncCounter::result() const { return best_; }
-} // namespace dorofeev
