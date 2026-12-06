@@ -17,9 +17,7 @@ void destroyShapes(kayumov::Shape** shapes, size_t count) noexcept
 }
 } // namespace
 
-kayumov::CompositeShape::CompositeShape() : size_(0), shapes_(nullptr)
-{
-}
+kayumov::CompositeShape::CompositeShape() : size_(0), shapes_(nullptr) {}
 
 kayumov::CompositeShape::CompositeShape(const CompositeShape& other)
   : size_(other.size_), shapes_(other.size_ > 0 ? new Shape*[other.size_] : nullptr)
