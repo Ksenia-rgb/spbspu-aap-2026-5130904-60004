@@ -6,7 +6,8 @@ namespace
   const double HALF = 2.0;
 }
 
-kayumov::Rectangle::Rectangle(double width, double height, const point_t& pos): rect_{width, height, pos}
+kayumov::Rectangle::Rectangle(double width, double height, const point_t& pos):
+  rect_{width, height, pos}
 {
   if ((width <= 0.0) || (height <= 0.0))
   {
