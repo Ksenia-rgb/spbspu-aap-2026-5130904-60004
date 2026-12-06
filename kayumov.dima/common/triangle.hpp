@@ -3,11 +3,10 @@
 
 #include "shape.hpp"
 
-namespace kayumov
-{
+namespace kayumov {
 class Triangle : public Shape
 {
-  public:
+public:
   Triangle(const point_t& a, const point_t& b, const point_t& c);
 
   double getArea() const override;
@@ -17,7 +16,7 @@ class Triangle : public Shape
   void scale(double factor) override;
   Shape* clone() const override;
 
-  private:
+private:
   point_t a_;
   point_t b_;
   point_t c_;

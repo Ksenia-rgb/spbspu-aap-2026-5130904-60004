@@ -2,8 +2,7 @@
 #include <algorithm>
 #include <stdexcept>
 
-namespace
-{
+namespace {
 const double HALF = 2.0;
 const double VERTICES_COUNT = 3.0;
 } // namespace

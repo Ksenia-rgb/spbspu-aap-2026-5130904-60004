@@ -3,8 +3,7 @@
 #include <stdexcept>
 #include <utility>
 
-namespace
-{
+namespace {
 const size_t EXTRA_SPACE = 2;
 }
 

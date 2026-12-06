@@ -8,8 +8,7 @@
 #include <iostream>
 #include <stdexcept>
 
-namespace
-{
+namespace {
 const double HALF = 2.0;
 
 void scaleShapeAroundPoint(kayumov::Shape& shape, const kayumov::point_t& center, double factor)
