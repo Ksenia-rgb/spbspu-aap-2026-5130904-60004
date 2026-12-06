@@ -5,6 +5,7 @@
 #include <cstddef>
 
 namespace dorofeev {
+
 class MonIncCounter : public ISeqProperty {
 private:
   int prev_;
@@ -19,5 +20,7 @@ private:
   std::size_t result() const override;
   void next(int i) override;
 };
+
+} // namespace dorofeev
 
 #endif

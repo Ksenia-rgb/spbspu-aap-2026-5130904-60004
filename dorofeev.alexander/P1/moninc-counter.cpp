@@ -1,6 +1,7 @@
 #include "moninc-counter.hpp"
 
 namespace dorofeev {
+
 MonIncCounter::MonIncCounter() : prev_(0), cur_(0), best_(0), first_(true) {}
 
 void MonIncCounter::next(int x) {
@@ -17,3 +18,5 @@ void MonIncCounter::next(int x) {
 }
 
 std::size_t MonIncCounter::result() const { return best_; }
+
+} // namespace dorofeev

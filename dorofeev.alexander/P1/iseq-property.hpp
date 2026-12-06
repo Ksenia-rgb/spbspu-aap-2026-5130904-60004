@@ -4,6 +4,7 @@
 #include <cstddef>
 
 namespace dorofeev {
+
 struct ISeqProperty {
   std::size_t operator()() const;
   void operator()(int i);
@@ -13,5 +14,7 @@ private:
   virtual std::size_t result() const = 0;
   virtual void next(int i) = 0;
 };
+
+} // namespace dorofeev
 
 #endif
