@@ -5,16 +5,16 @@
 
 namespace dorofeev {
 
-struct ISeqProperty {
-  std::size_t operator()() const;
-  void operator()(int i);
-  virtual ~ISeqProperty() = default;
+  struct ISeqProperty {
+    std::size_t operator()() const;
+    void operator()(int i);
+    virtual ~ISeqProperty() = default;
 
-private:
-  virtual std::size_t result() const = 0;
-  virtual void next(int i) = 0;
-};
+  private:
+    virtual std::size_t result() const = 0;
+    virtual void next(int i) = 0;
+  };
 
-} // namespace dorofeev
+}
 
 #endif

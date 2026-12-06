@@ -4,10 +4,10 @@
 #include <memory>
 #include <stdexcept>
 
-int main() {
+int main()
+{
   try {
-    std::unique_ptr<dorofeev::ISeqProperty> counter(
-        new dorofeev::MonIncCounter());
+    std::unique_ptr< dorofeev::ISeqProperty > counter(new dorofeev::MonIncCounter());
     int x = 0;
     while (std::cin >> x) {
       if (x == 0) {
