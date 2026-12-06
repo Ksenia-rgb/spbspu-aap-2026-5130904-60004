@@ -7,9 +7,9 @@ namespace dorofeev {
 
 int *readMatrix(std::ifstream &in, int &rows, int &cols);
 
-void writeMatrix(std::ofstream &out, int *m, int rows, int cols);
+void writeMatrix(std::ofstream &out, const int *m, int rows, int cols);
 
-void freeMatrix(int *m);
+void freeMatrix(const int *m);
 
 } // namespace dorofeev
 
