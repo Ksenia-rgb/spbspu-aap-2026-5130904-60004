@@ -1,3 +1,4 @@
+
 #include "complexquad.hpp"
 #include "rectangle.hpp"
 #include "triangle.hpp"
@@ -20,7 +21,8 @@ namespace {
   constexpr double triangle_leg = 6.0;
   constexpr double quadrilateral_side = 4.0;
 
-  rectangle_t getOverallFrame(Shape *const *shapes, std::size_t count) {
+  rectangle_t getOverallFrame(Shape *const *shapes, std::size_t count)
+  {
     const rectangle_t first = shapes[0]->getFrameRect();
 
     double min_x = first.pos.x - first.width / half;
@@ -53,13 +55,15 @@ namespace {
     return {max_x - min_x, max_y - min_y, {(min_x + max_x) / half, (min_y + max_y) / half}};
   }
 
-  void printFrame(const rectangle_t &frame) {
+  void printFrame(const rectangle_t &frame)
+  {
     std::cout << "Width: " << frame.width << "\n";
     std::cout << "Height: " << frame.height << "\n";
     std::cout << "Center: (" << frame.pos.x << "," << frame.pos.y << ")\n";
   }
 
-  void printReport(Shape *const *shapes, std::size_t count) {
+  void printReport(Shape *const *shapes, std::size_t count)
+  {
     double total_area = 0.0;
 
     for (std::size_t i = 0; i < count; ++i) {
@@ -75,7 +79,8 @@ namespace {
     printFrame(getOverallFrame(shapes, count));
   }
 
-  void scaleAll(Shape **shapes, std::size_t count, const point_t &scale_point, double coefficient) {
+  void scaleAll(Shape **shapes, std::size_t count, const point_t &scale_point, double coefficient)
+  {
     for (std::size_t i = 0; i < count; ++i) {
       const rectangle_t before = shapes[i]->getFrameRect();
 
@@ -91,51 +96,45 @@ namespace {
   }
 }
 
-int main() {
-  Shape *shapes[shape_count] = {nullptr, nullptr, nullptr};
+int main()
+{
   int result = 0;
 
-  try
-  {
-    shapes[0] = new Rectangle(rectangle_width, rectangle_height, point_t{rectangle_center_x, rectangle_center_y});
+  try {
+    Rectangle rectangle(rectangle_width, rectangle_height, point_t{rectangle_center_x, rectangle_center_y});
 
-    shapes[1] = new Triangle(point_t{0.0, 0.0}, point_t{triangle_leg, 0.0}, point_t{0.0, triangle_leg});
+    Triangle triangle(point_t{0.0, 0.0}, point_t{triangle_leg, 0.0}, point_t{0.0, triangle_leg});
 
-    shapes[2] = new Complexquad(point_t{0.0, 0.0}, point_t{quadrilateral_side, quadrilateral_side},
-      point_t{quadrilateral_side, 0.0}, point_t{0.0, quadrilateral_side});
+    Complexquad complexquad(point_t{0.0, 0.0}, point_t{quadrilateral_side, quadrilateral_side},
+        point_t{quadrilateral_side, 0.0}, point_t{0.0, quadrilateral_side});
 
-      std::cout << "Before scaling:\n";
-      printReport(shapes, shape_count);
+    Shape *shapes[shape_count] = {&rectangle, &triangle, &complexquad};
 
-      point_t scale_point = {0.0, 0.0};
-      std::cout << "Enter scaling point (x y): ";
+    std::cout << "Before scaling:\n";
+    printReport(shapes, shape_count);
 
-      if (!(std::cin >> scale_point.x >> scale_point.y)) {
-        throw std::invalid_argument("Invalid point");
-      }
+    point_t scale_point = {0.0, 0.0};
+    std::cout << "Enter scaling point (x y): ";
 
-      double coefficient = 0.0;
-
-      std::cout << "Enter scale coefficient: ";
-
-      if (!(std::cin >> coefficient) || coefficient <= 0.0) {
-        throw std::invalid_argument("Scale coefficient must be positive");
-      }
-
-      scaleAll(shapes, shape_count, scale_point, coefficient);
-
-      std::cout << "\nAfter scaling:\n";
-      printReport(shapes, shape_count);
+    if (!(std::cin >> scale_point.x >> scale_point.y)) {
+      throw std::invalid_argument("Invalid point");
     }
 
-    catch (const std::exception &e) {
-      std::cerr << "Error: " << e.what() << "\n";
-      result = 1;
+    double coefficient = 0.0;
+    std::cout << "Enter scale coefficient: ";
+
+    if (!(std::cin >> coefficient) || coefficient <= 0.0) {
+      throw std::invalid_argument("Scale coefficient must be positive");
     }
 
-    for (std::size_t i = 0; i < shape_count; ++i) {
-      delete shapes[i];
-    }
+    scaleAll(shapes, shape_count, scale_point, coefficient);
 
-    return result;
+    std::cout << "\nAfter scaling:\n";
+    printReport(shapes, shape_count);
+  } catch (const std::exception &e) {
+    std::cerr << "Error: " << e.what() << "\n";
+    result = 1;
+  }
+
+  return result;
 }
