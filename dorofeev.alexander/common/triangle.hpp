@@ -9,7 +9,7 @@ namespace dorofeev {
         point_t a_;
         point_t b_;
         point_t c_;
-        
+
         public:
         Triangle(const point_t &a, const point_t &b, const point_t &c);
         double getArea() const override;
