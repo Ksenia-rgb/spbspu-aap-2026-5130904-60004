@@ -3,24 +3,22 @@
 
 #include "shape.hpp"
 
-namespace kayumov
-{
-  class Rectangle: public Shape
-  {
-  public:
-    Rectangle(double width, double height, const point_t& pos);
-    Rectangle(const point_t& bottom_left, const point_t& top_right);
+namespace kayumov {
+class Rectangle : public Shape {
+public:
+  Rectangle(double width, double height, const point_t &pos);
+  Rectangle(const point_t &bottom_left, const point_t &top_right);
 
-    double getArea() const override;
-    rectangle_t getFrameRect() const override;
-    void move(const point_t& pos) override;
-    void move(double dx, double dy) override;
-    void scale(double factor) override;
-    Shape* clone() const override;
+  double getArea() const override;
+  rectangle_t getFrameRect() const override;
+  void move(const point_t &pos) override;
+  void move(double dx, double dy) override;
+  void scale(double factor) override;
+  Shape *clone() const override;
 
-  private:
-    rectangle_t rect_;
-  };
-}
+private:
+  rectangle_t rect_;
+};
+} // namespace kayumov
 
 #endif

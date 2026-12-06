@@ -1,109 +1,106 @@
-#include <algorithm>
-#include <iostream>
-#include <stdexcept>
 #include "base-types.hpp"
 #include "composite-shape.hpp"
 #include "ellipse.hpp"
 #include "rectangle.hpp"
 #include "shape.hpp"
 #include "triangle.hpp"
+#include <algorithm>
+#include <iostream>
+#include <stdexcept>
 
-namespace
-{
-  void scaleShapeAroundPoint(kayumov::Shape& shape, const kayumov::point_t& center, double factor)
-  {
-    const kayumov::point_t initial_pos = shape.getFrameRect().pos;
-    shape.move(center);
-    const kayumov::point_t after_move_pos = shape.getFrameRect().pos;
+namespace {
+void scaleShapeAroundPoint(kayumov::Shape &shape,
+                           const kayumov::point_t &center, double factor) {
+  const kayumov::point_t initial_pos = shape.getFrameRect().pos;
+  shape.move(center);
+  const kayumov::point_t after_move_pos = shape.getFrameRect().pos;
 
-    const double dx = (initial_pos.x - after_move_pos.x) * factor;
-    const double dy = (initial_pos.y - after_move_pos.y) * factor;
+  const double dx = (initial_pos.x - after_move_pos.x) * factor;
+  const double dy = (initial_pos.y - after_move_pos.y) * factor;
 
-    shape.scale(factor);
-    shape.move(dx, dy);
+  shape.scale(factor);
+  shape.move(dx, dy);
+}
+
+void scaleAll(kayumov::CompositeShape &composite,
+              const kayumov::point_t &center, double factor) {
+  if (factor <= 0.0) {
+    throw std::invalid_argument("Scale factor must be positive");
   }
-
-  void scaleAll(kayumov::CompositeShape& composite, const kayumov::point_t& center, double factor)
-  {
-    if (factor <= 0.0) {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
-    for (size_t i = 0; i < composite.size(); ++i) {
-      scaleShapeAroundPoint(composite.at(i), center, factor);
-    }
-  }
-
-  double getTotalArea(const kayumov::CompositeShape& composite)
-  {
-    double total = 0.0;
-    for (size_t i = 0; i < composite.size(); ++i) {
-      total += composite.at(i).getArea();
-    }
-    return total;
-  }
-
-  kayumov::rectangle_t getTotalFrameRect(const kayumov::CompositeShape& composite)
-  {
-    if (composite.empty()) {
-      throw std::logic_error("Cannot compute frame rect of empty composite shape");
-    }
-
-    const kayumov::rectangle_t first_rect = composite.first().getFrameRect();
-    double min_x = first_rect.pos.x - (first_rect.width / 2);
-    double max_x = first_rect.pos.x + (first_rect.width / 2);
-    double min_y = first_rect.pos.y - (first_rect.height / 2);
-    double max_y = first_rect.pos.y + (first_rect.height / 2);
-
-    for (size_t i = 1; i < composite.size(); ++i) {
-      const kayumov::rectangle_t rect = composite.at(i).getFrameRect();
-      min_x = std::min(min_x, rect.pos.x - (rect.width / 2));
-      max_x = std::max(max_x, rect.pos.x + (rect.width / 2));
-      min_y = std::min(min_y, rect.pos.y - (rect.height / 2));
-      max_y = std::max(max_y, rect.pos.y + (rect.height / 2));
-    }
-
-    const double width = max_x - min_x;
-    const double height = max_y - min_y;
-    const kayumov::point_t pos = { min_x + (width / 2), min_y + (height / 2) };
-    return { width, height, pos };
-  }
-
-  void printRect(std::ostream& out, const kayumov::rectangle_t& rect)
-  {
-    out << "width=" << rect.width << ", height=" << rect.height;
-    out << ", center=(" << rect.pos.x << ", " << rect.pos.y << ")";
-  }
-
-  void printCompositeInfo(std::ostream& out, const kayumov::CompositeShape& composite)
-  {
-    for (size_t i = 0; i < composite.size(); ++i) {
-      const kayumov::Shape& shape = composite.at(i);
-      out << "Shape " << i << ": area=" << shape.getArea() << ", frame=[";
-      printRect(out, shape.getFrameRect());
-      out << "]\n";
-    }
-    out << "Total area: " << getTotalArea(composite) << "\n";
-    if (!composite.empty()) {
-      out << "Total frame: [";
-      printRect(out, getTotalFrameRect(composite));
-      out << "]\n";
-    }
+  for (size_t i = 0; i < composite.size(); ++i) {
+    scaleShapeAroundPoint(composite.at(i), center, factor);
   }
 }
 
-int main()
-{
+double getTotalArea(const kayumov::CompositeShape &composite) {
+  double total = 0.0;
+  for (size_t i = 0; i < composite.size(); ++i) {
+    total += composite.at(i).getArea();
+  }
+  return total;
+}
+
+kayumov::rectangle_t
+getTotalFrameRect(const kayumov::CompositeShape &composite) {
+  if (composite.empty()) {
+    throw std::logic_error(
+        "Cannot compute frame rect of empty composite shape");
+  }
+
+  const kayumov::rectangle_t first_rect = composite.first().getFrameRect();
+  double min_x = first_rect.pos.x - (first_rect.width / 2);
+  double max_x = first_rect.pos.x + (first_rect.width / 2);
+  double min_y = first_rect.pos.y - (first_rect.height / 2);
+  double max_y = first_rect.pos.y + (first_rect.height / 2);
+
+  for (size_t i = 1; i < composite.size(); ++i) {
+    const kayumov::rectangle_t rect = composite.at(i).getFrameRect();
+    min_x = std::min(min_x, rect.pos.x - (rect.width / 2));
+    max_x = std::max(max_x, rect.pos.x + (rect.width / 2));
+    min_y = std::min(min_y, rect.pos.y - (rect.height / 2));
+    max_y = std::max(max_y, rect.pos.y + (rect.height / 2));
+  }
+
+  const double width = max_x - min_x;
+  const double height = max_y - min_y;
+  const kayumov::point_t pos = {min_x + (width / 2), min_y + (height / 2)};
+  return {width, height, pos};
+}
+
+void printRect(std::ostream &out, const kayumov::rectangle_t &rect) {
+  out << "width=" << rect.width << ", height=" << rect.height;
+  out << ", center=(" << rect.pos.x << ", " << rect.pos.y << ")";
+}
+
+void printCompositeInfo(std::ostream &out,
+                        const kayumov::CompositeShape &composite) {
+  for (size_t i = 0; i < composite.size(); ++i) {
+    const kayumov::Shape &shape = composite.at(i);
+    out << "Shape " << i << ": area=" << shape.getArea() << ", frame=[";
+    printRect(out, shape.getFrameRect());
+    out << "]\n";
+  }
+  out << "Total area: " << getTotalArea(composite) << "\n";
+  if (!composite.empty()) {
+    out << "Total frame: [";
+    printRect(out, getTotalFrameRect(composite));
+    out << "]\n";
+  }
+}
+} // namespace
+
+int main() {
   try {
     kayumov::CompositeShape composite;
-    composite.append(kayumov::Rectangle(4.0, 2, { 1.0, 1.0 }));
-    composite.append(kayumov::Rectangle({ 0.0, 0.0 }, { 2, 4.0 }));
-    composite.preappend(kayumov::Ellipse(3.0, 1.5, { -2, 4.0 }));
-    composite.add(1, kayumov::Triangle({ 0.0, 0.0 }, { 4.0, 0.0 }, { 0.0, 3.0 }));
+    composite.append(kayumov::Rectangle(4.0, 2, {1.0, 1.0}));
+    composite.append(kayumov::Rectangle({0.0, 0.0}, {2, 4.0}));
+    composite.preappend(kayumov::Ellipse(3.0, 1.5, {-2, 4.0}));
+    composite.add(1, kayumov::Triangle({0.0, 0.0}, {4.0, 0.0}, {0.0, 3.0}));
 
     std::cout << "Before scaling:\n";
     printCompositeInfo(std::cout, composite);
 
-    kayumov::point_t scale_center = { 0.0, 0.0 };
+    kayumov::point_t scale_center = {0.0, 0.0};
     double factor = 1.0;
     if (!(std::cin >> scale_center.x >> scale_center.y >> factor)) {
       std::cerr << "Error: invalid input parameters\n";
@@ -114,7 +111,7 @@ int main()
 
     std::cout << "\nAfter scaling:\n";
     printCompositeInfo(std::cout, composite);
-  } catch (const std::exception& err) {
+  } catch (const std::exception &err) {
     std::cerr << "Error: " << err.what() << "\n";
     return 2;
   }
