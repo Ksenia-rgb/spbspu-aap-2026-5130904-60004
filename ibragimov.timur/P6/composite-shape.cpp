@@ -45,11 +45,11 @@ namespace ibragimov
 
     CompositeShape copy(other);
 
-    Shape **tmp_shapes = shapes_;
+    Shape **const tmp_shapes = shapes_;
     shapes_ = copy.shapes_;
     copy.shapes_ = tmp_shapes;
 
-    std::size_t tmp_size = size_;
+    const std::size_t tmp_size = size_;
     size_ = copy.size_;
     copy.size_ = tmp_size;
 
@@ -90,7 +90,7 @@ namespace ibragimov
 
   void CompositeShape::append(Shape *shape)
   {
-    Shape **n_shapes = new Shape *[size_ + 1];
+    Shape **const n_shapes = new Shape *[size_ + 1];
     for (std::size_t i = 0; i < size_; ++i)
     {
       n_shapes[i] = shapes_[i];
@@ -103,7 +103,7 @@ namespace ibragimov
 
   void CompositeShape::preappend(Shape *shape)
   {
-    Shape **n_shapes = new Shape *[size_ + 1];
+    Shape **const n_shapes = new Shape *[size_ + 1];
     for (std::size_t i = 1; i < size_ + 1; ++i)
     {
       n_shapes[i] = shapes_[i - 1];
@@ -121,7 +121,7 @@ namespace ibragimov
       throw std::out_of_range("Index out of size");
     }
 
-    Shape **n_shapes = new Shape *[size_ + 1];
+    Shape **const n_shapes = new Shape *[size_ + 1];
     for (std::size_t i = 0; i < index; ++i)
     {
       n_shapes[i] = shapes_[i];
@@ -202,22 +202,17 @@ namespace ibragimov
       throw std::out_of_range("Index out of size");
     }
 
-    Shape **n_shapes;
+    Shape **n_shapes = nullptr;
 
     if (size_ == 1)
     {
-      n_shapes = nullptr;
+      n_shapes = new Shape *[size_ - 1];
     }
     else
     {
-      n_shapes = new Shape *[size_ - 1];
+      
     }
-
-    for (std::size_t i = 0; i < index; ++i)
-    {
-      n_shapes[i] = shapes_[i];
-    }
-
+    
     delete shapes_[index];
 
     for (std::size_t i = index + 1; i < size_; ++i)
