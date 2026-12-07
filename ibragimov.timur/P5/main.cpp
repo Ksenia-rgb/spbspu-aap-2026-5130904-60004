@@ -8,7 +8,6 @@
 #include "../common/square.hpp"
 #include "../common/xsquare.hpp"
 
-
 namespace ibragimov
 {
   void printFrame(const rectangle_t &frame);
