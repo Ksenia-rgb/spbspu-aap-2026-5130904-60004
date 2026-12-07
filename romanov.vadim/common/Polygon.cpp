@@ -2,13 +2,10 @@
 #include <cmath>
 #include <stdexcept>
 #include <limits>
+#include "../common/constants.hpp"
 
 namespace romanov
 {
-  const double kHalf = 0.5;
-  const double kEpsilon = 1e-9;
-  const double kSix = 6.0;
-  const double kTwo = 2.0;
   Polygon::Polygon(const point_t* vertices, unsigned int size):
     size_(size),
     pos_(0.0, 0.0)
