@@ -1,24 +1,28 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef TRIANGLE_HPP
+#define TRIANGLE_HPP
 
 #include "shape.hpp"
 
 namespace kayumov
 {
-  class Rectangle: public Shape
+  class Triangle: public Shape
   {
   public:
-    Rectangle(double width, double height, const point_t& pos);
-    Rectangle(const point_t& bottom_left, const point_t& top_right);
+    Triangle(const point_t& a, const point_t& b, const point_t& c);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape* clone() const override;
 
   private:
-    rectangle_t rect_;
+    point_t a_;
+    point_t b_;
+    point_t c_;
+
+    point_t getCenter() const;
   };
 }
 
