@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace maldonado {
-  struct Shape {
+namespace maldonado
+{
+  struct Shape
+  {
     virtual ~Shape() = default;
     virtual double getArea() const = 0;
     virtual rectangle_t getFrameRect() const = 0;

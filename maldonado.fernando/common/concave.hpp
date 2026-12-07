@@ -1,10 +1,13 @@
 #ifndef CONCAVE_HPP
 #define CONCAVE_HPP
 
+#include "base-types.hpp"
 #include "shape.hpp"
 
-namespace maldonado {
-  struct Concave: Shape {
+namespace maldonado
+{
+  struct Concave: Shape
+  {
     Concave(const point_t &a, const point_t &b, const point_t &c, const point_t &d);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
