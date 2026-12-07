@@ -89,10 +89,10 @@ namespace romanov
   void printInfo(const CompoundShape* compound)
   {
     double total_area = k0;
-    double min_x = std::numeric_limits<double>::max();
-    double min_y = std::numeric_limits<double>::max();
-    double max_x = std::numeric_limits<double>::lowest();
-    double max_y = std::numeric_limits<double>::lowest();
+    double min_x = std::numeric_limits< double >::max();
+    double min_y = std::numeric_limits< double >::max();
+    double max_x = std::numeric_limits< double >::lowest();
+    double max_y = std::numeric_limits< double >::lowest();
 
     for (unsigned int i = 0; i < compound->size(); ++i)
     {

@@ -12,11 +12,11 @@ namespace romanov
     local_max_count_(0)
   {}
 
-  void LocalMaxCounter::operator()(int next)
+  void LocalMaxCounter::next(int i)
   {
     first_ = second_;
     second_ = third_;
-    third_ = next;
+    third_ = i;
     count_++;
 
     if (count_ >= 3 && second_ > first_ && second_ > third_)
@@ -25,7 +25,7 @@ namespace romanov
     }
   }
 
-  size_t LocalMaxCounter::operator()() const
+  size_t LocalMaxCounter::result() const
   {
     if (count_ == 0)
     {
