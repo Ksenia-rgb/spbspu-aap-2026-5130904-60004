@@ -204,13 +204,14 @@ namespace ibragimov
 
     Shape **n_shapes = nullptr;
 
-    if (size_ == 1)
+    if (size_ > 1)
     {
       n_shapes = new Shape *[size_ - 1];
     }
-    else
-    {
 
+    for (std::size_t i = 0; i < index; ++i)
+    {
+      n_shapes[i] = shapes_[i];
     }
 
     delete shapes_[index];
