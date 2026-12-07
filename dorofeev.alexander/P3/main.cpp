@@ -6,7 +6,8 @@
 #include <iostream>
 #include <stdexcept>
 
-int main(int argc, char **argv) {
+int main(int argc, char **argv)
+{
   if (argc != 4) {
     std::cerr << "Error: wrong number of arguments\n";
     return 1;

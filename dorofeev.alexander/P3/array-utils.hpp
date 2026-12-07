@@ -5,12 +5,12 @@
 
 namespace dorofeev {
 
-int *readMatrix(std::ifstream &in, int &rows, int &cols);
+  int *readMatrix(std::ifstream &in, int &rows, int &cols);
 
-void writeMatrix(std::ofstream &out, const int *m, int rows, int cols);
+  void writeMatrix(std::ofstream &out, const int *m, int rows, int cols);
 
-void freeMatrix(const int *m);
+  void freeMatrix(const int *m);
 
-} // namespace dorofeev
+}
 
 #endif

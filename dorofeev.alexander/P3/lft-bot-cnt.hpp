@@ -3,7 +3,7 @@
 
 namespace dorofeev {
 
-void lftBotCnt(int *m, int rows, int cols);
+  void lftBotCnt(int *m, int rows, int cols);
 
 }
 
