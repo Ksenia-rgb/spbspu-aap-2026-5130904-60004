@@ -1,8 +1,8 @@
 
 #include "CompositeShape.hpp"
-#include "Rectangle.hpp"
-#include "Concave.hpp"
-#include "Complexquad.hpp"
+#include "../common/Rectangle.hpp"
+#include "../common/Concave.hpp"
+#include "../common/Complexquad.hpp"
 
 #include <cmath>
 #include <cstddef>
