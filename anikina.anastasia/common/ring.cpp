@@ -1,5 +1,4 @@
 #include "ring.hpp"
-
 #include <cmath>
 #include <stdexcept>
 
@@ -45,7 +44,13 @@ namespace anikina
     {
       throw std::invalid_argument("Ring: scale coefficient must be positive");
     }
+
     outer_radius_ *= scale_coefficient;
     inner_radius_ *= scale_coefficient;
+  }
+
+  Shape * Ring::clone() const
+  {
+    return new Ring(*this);
   }
 }

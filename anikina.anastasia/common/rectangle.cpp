@@ -1,5 +1,4 @@
 #include "rectangle.hpp"
-
 #include <stdexcept>
 
 namespace anikina
@@ -42,7 +41,13 @@ namespace anikina
     {
       throw std::invalid_argument("Rectangle: scale coefficient must be positive");
     }
+
     width_ *= scale_coefficient;
     height_ *= scale_coefficient;
+  }
+
+  Shape * Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

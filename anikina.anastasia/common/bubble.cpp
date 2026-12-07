@@ -1,5 +1,4 @@
 #include "bubble.hpp"
-
 #include <cmath>
 #include <stdexcept>
 
@@ -14,9 +13,11 @@ namespace anikina
     {
       throw std::invalid_argument("Bubble: radius must be positive");
     }
+
     const double dx = pos_.x - circle_center_.x;
     const double dy = pos_.y - circle_center_.y;
     const double distance_squared = dx * dx + dy * dy;
+
     if (distance_squared <= 0.0 || distance_squared >= radius_ * radius_)
     {
       throw std::invalid_argument("Bubble: center must be inside the circle and differ from its center");
@@ -54,8 +55,14 @@ namespace anikina
     {
       throw std::invalid_argument("Bubble: scale coefficient must be positive");
     }
+
     circle_center_.x = pos_.x + (circle_center_.x - pos_.x) * scale_coefficient;
     circle_center_.y = pos_.y + (circle_center_.y - pos_.y) * scale_coefficient;
     radius_ *= scale_coefficient;
+  }
+
+  Shape * Bubble::clone() const
+  {
+    return new Bubble(*this);
   }
 }

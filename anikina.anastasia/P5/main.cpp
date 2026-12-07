@@ -8,20 +8,10 @@
 #include "rectangle.hpp"
 #include "ring.hpp"
 #include "shape.hpp"
+#include "../common/shape-utils.hpp"
 
 namespace anikina
 {
-  void scaleRelativeTo(Shape & shape, const point_t & scale_point, double scale_coefficient)
-  {
-    const point_t center_before = shape.getFrameRect().pos;
-    shape.move(scale_point);
-    const point_t center_after = shape.getFrameRect().pos;
-    const double dx = center_before.x - center_after.x;
-    const double dy = center_before.y - center_after.y;
-    shape.scale(scale_coefficient);
-    shape.move(dx * scale_coefficient, dy * scale_coefficient);
-  }
-
   void scaleAll(Shape ** shapes, std::size_t count, const point_t & scale_point, double scale_coefficient)
   {
     for (std::size_t i = 0; i < count; ++i)
