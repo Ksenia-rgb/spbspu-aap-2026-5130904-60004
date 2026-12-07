@@ -37,7 +37,7 @@ void fomin::Ring::scale(double factor)
 {
   if (factor <= 0.0)
   {
-    std::invalid_argument("inraise factor must be more than zero");
+    throw std::invalid_argument("inraise factor must be more than zero");
   }
   bigger_range_ *= factor;
   lower_range_ *= factor;
