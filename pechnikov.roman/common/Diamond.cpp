@@ -51,4 +51,8 @@ namespace pechnikov
     diag_x_ *= k;
     diag_y_ *= k;
   }
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
+  }
 }

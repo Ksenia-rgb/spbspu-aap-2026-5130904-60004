@@ -1,7 +1,7 @@
 #include <iostream>
-#include "Rectangle.hpp"
-#include "Circle.hpp"
-#include "Diamond.hpp"
+#include "../common/Rectangle.hpp"
+#include "../common/Circle.hpp"
+#include "../common/Diamond.hpp"
 
 namespace
 {
