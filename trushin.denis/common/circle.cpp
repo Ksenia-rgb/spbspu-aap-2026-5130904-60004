@@ -42,4 +42,9 @@ namespace trushin
     }
     radius_ *= k;
   }
+
+  Shape* Circle::clone() const
+  {
+    return new Circle(*this);
+  }
 }
