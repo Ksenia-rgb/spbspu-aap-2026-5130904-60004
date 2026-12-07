@@ -7,18 +7,18 @@
 #include "../common/shape.hpp"
 #include "../common/square.hpp"
 #include "../common/xsquare.hpp"
-#include "composite-shape.hpp"
 
+#include "composite-shape.hpp"
 
 namespace ibragimov
 {
   void printFrame(const rectangle_t &frame);
-  void printShapes(const CompositeShape &);
-  double getTotalArea(const CompositeShape &);
-  rectangle_t getTotalFrameRect(const CompositeShape &);
+  void printShapes(const CompositeShape &composite);
+  double getTotalArea(const CompositeShape &composite);
+  rectangle_t getTotalFrameRect(const CompositeShape &composite);
   void scaleAboutPoint(Shape &shape, const point_t &point, double k);
-  void scaleAll(CompositeShape &, const point_t &point, double k);
-  void printState(const CompositeShape &);
+  void scaleAll(CompositeShape &composite, const point_t &point, double k);
+  void printState(const CompositeShape &composite);
 }
 
 int main()
