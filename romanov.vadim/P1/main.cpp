@@ -5,7 +5,7 @@ int main()
 {
   std::cout << "Type sequence of ints, 0 - end of input\n";
 
-  romanov::ISeqProperty* prop = new romanov::LocalMaxCounter();
+  romanov::ISeqProperty* const prop = new romanov::LocalMaxCounter();
   int value = 0;
 
   try

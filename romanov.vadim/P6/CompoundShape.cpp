@@ -1,4 +1,5 @@
 #include "CompoundShape.hpp"
+#include "../common/constants.hpp"
 #include <stdexcept>
 #include <limits>
 
@@ -43,8 +44,8 @@ namespace romanov
     if (this != &other)
     {
       Shape** new_shapes = nullptr;
-      unsigned int new_size = other.size_;
-      unsigned int new_capacity = other.size_;
+      const unsigned int new_size = other.size_;
+      const unsigned int new_capacity = other.size_;
 
       if (new_size > 0)
       {
@@ -96,7 +97,7 @@ namespace romanov
     {
       return;
     }
-    Shape** new_shapes = new Shape*[new_capacity];
+    Shape** const new_shapes = new Shape*[new_capacity];
     for (unsigned int i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
@@ -323,11 +324,11 @@ namespace romanov
 
     for (unsigned int i = 0; i < size_; ++i)
     {
-      rectangle_t rect = shapes_[i]->getFrameRect();
-      double r_min_x = rect.getPos().getX() - rect.getWidth() / 2.0;
-      double r_min_y = rect.getPos().getY() - rect.getHeight() / 2.0;
-      double r_max_x = rect.getPos().getX() + rect.getWidth() / 2.0;
-      double r_max_y = rect.getPos().getY() + rect.getHeight() / 2.0;
+      const rectangle_t rect = shapes_[i]->getFrameRect();
+      const double r_min_x = rect.getPos().getX() - rect.getWidth() / kTwo;
+      const double r_min_y = rect.getPos().getY() - rect.getHeight() / kTwo;
+      const double r_max_x = rect.getPos().getX() + rect.getWidth() / kTwo;
+      const double r_max_y = rect.getPos().getY() + rect.getHeight() / kTwo;
 
       if (r_min_x < min_x)
       {
@@ -347,7 +348,7 @@ namespace romanov
       }
     }
 
-    return rectangle_t(max_x - min_x, max_y - min_y, point_t((min_x + max_x) / 2.0, (min_y + max_y) / 2.0));
+    return rectangle_t(max_x - min_x, max_y - min_y, point_t((min_x + max_x) / kTwo, (min_y + max_y) / kTwo));
   }
 
   void CompoundShape::move(double dx, double dy)
@@ -360,9 +361,9 @@ namespace romanov
 
   void CompoundShape::move(const point_t& new_center)
   {
-    rectangle_t frame = getFrameRect();
-    double dx = new_center.getX() - frame.getPos().getX();
-    double dy = new_center.getY() - frame.getPos().getY();
+    const rectangle_t frame = getFrameRect();
+    const double dx = new_center.getX() - frame.getPos().getX();
+    const double dy = new_center.getY() - frame.getPos().getY();
     move(dx, dy);
   }
 

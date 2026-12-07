@@ -6,25 +6,25 @@
 namespace romanov
 {
 
-class ISeqProperty
-{
-public:
-  size_t operator()() const
+  class ISeqProperty
   {
-    return result();
-  }
+  public:
+    size_t operator()() const
+    {
+      return result();
+    }
 
-  void operator()(int i)
-  {
-    next(i);
-  }
+    void operator()(int i)
+    {
+      next(i);
+    }
 
-  virtual ~ISeqProperty() = default;
+    virtual ~ISeqProperty() = default;
 
-private:
-  virtual size_t result() const = 0;
-  virtual void next(int i) = 0;
-};
+  private:
+    virtual size_t result() const = 0;
+    virtual void next(int i) = 0;
+  };
 
 }
 

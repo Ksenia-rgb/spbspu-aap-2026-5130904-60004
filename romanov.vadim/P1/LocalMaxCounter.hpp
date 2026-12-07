@@ -5,7 +5,7 @@
 #include "ISeqProperty.hpp"
 namespace romanov
 {
-  class LocalMaxCounter : public ISeqProperty
+  class LocalMaxCounter: public ISeqProperty
   {
   public:
     LocalMaxCounter();
