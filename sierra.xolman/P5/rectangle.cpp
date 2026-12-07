@@ -1,11 +1,11 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-sierra::Rectangle::Rectangle(point_t leftBottom, point_t rightTop):
-  leftBottom_(leftBottom),
-  rightTop_(rightTop)
+sierra::Rectangle::Rectangle(point_t left_bottom, point_t right_top):
+  left_bottom_(left_bottom),
+  right_top_(right_top)
 {
-  if (leftBottom.x >= rightTop.x || leftBottom.y >= rightTop.y)
+  if (left_bottom.x >= right_top.x || left_bottom.y >= right_top.y)
   {
     throw std::invalid_argument("Rectangle: wrong corners");
   }
@@ -13,14 +13,14 @@ sierra::Rectangle::Rectangle(point_t leftBottom, point_t rightTop):
 
 double sierra::Rectangle::getArea() const
 {
-  return (rightTop_.x - leftBottom_.x) * (rightTop_.y - leftBottom_.y);
+  return (right_top_.x - left_bottom_.x) * (right_top_.y - left_bottom_.y);
 }
 
 sierra::rectangle_t sierra::Rectangle::getFrameRect() const
 {
-  const double width = rightTop_.x - leftBottom_.x;
-  const double height = rightTop_.y - leftBottom_.y;
-  const point_t center = {(leftBottom_.x + rightTop_.x) / 2, (leftBottom_.y + rightTop_.y) / 2};
+  const double width = right_top_.x - left_bottom_.x;
+  const double height = right_top_.y - left_bottom_.y;
+  const point_t center = {(left_bottom_.x + right_top_.x) / 2, (left_bottom_.y + right_top_.y) / 2};
   return {width, height, center};
 }
 
@@ -32,10 +32,10 @@ void sierra::Rectangle::move(point_t to)
 
 void sierra::Rectangle::move(double dx, double dy)
 {
-  leftBottom_.x += dx;
-  leftBottom_.y += dy;
-  rightTop_.x += dx;
-  rightTop_.y += dy;
+  left_bottom_.x += dx;
+  left_bottom_.y += dy;
+  right_top_.x += dx;
+  right_top_.y += dy;
 }
 
 void sierra::Rectangle::scale(double k)
@@ -45,8 +45,8 @@ void sierra::Rectangle::scale(double k)
     throw std::invalid_argument("Rectangle: scale must be positive");
   }
   const point_t center = getFrameRect().pos;
-  leftBottom_.x = center.x + (leftBottom_.x - center.x) * k;
-  leftBottom_.y = center.y + (leftBottom_.y - center.y) * k;
-  rightTop_.x = center.x + (rightTop_.x - center.x) * k;
-  rightTop_.y = center.y + (rightTop_.y - center.y) * k;
+  left_bottom_.x = center.x + (left_bottom_.x - center.x) * k;
+  left_bottom_.y = center.y + (left_bottom_.y - center.y) * k;
+  right_top_.x = center.x + (right_top_.x - center.x) * k;
+  right_top_.y = center.y + (right_top_.y - center.y) * k;
 }

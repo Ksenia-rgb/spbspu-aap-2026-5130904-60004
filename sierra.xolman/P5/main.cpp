@@ -83,19 +83,19 @@ int main()
   sierra::Shape* shapes[count] = {};
   try
   {
-    const sierra::point_t rectLeftBottom = {0.0, 0.0};
-    const sierra::point_t rectRightTop = {4.0, 2.0};
-    shapes[0] = new sierra::Rectangle(rectLeftBottom, rectRightTop);
+    const sierra::point_t rect_left_bottom = {0.0, 0.0};
+    const sierra::point_t rect_right_top = {4.0, 2.0};
+    shapes[0] = new sierra::Rectangle(rect_left_bottom, rect_right_top);
 
-    const sierra::point_t bubbleCenter = {6.0, 1.0};
-    const double bubbleRadius = 2.0;
-    const sierra::point_t bubbleAnchor = {7.0, 1.0};
-    shapes[1] = new sierra::Bubble(bubbleCenter, bubbleRadius, bubbleAnchor);
+    const sierra::point_t bubble_center = {6.0, 1.0};
+    const double bubble_radius = 2.0;
+    const sierra::point_t bubble_anchor = {7.0, 1.0};
+    shapes[1] = new sierra::Bubble(bubble_center, bubble_radius, bubble_anchor);
 
-    const sierra::point_t ringCenter = {-3.0, 3.0};
-    const double ringOuter = 2.0;
-    const double ringInner = 1.0;
-    shapes[2] = new sierra::Ring(ringCenter, ringOuter, ringInner);
+    const sierra::point_t ring_center = {-3.0, 3.0};
+    const double ring_outer = 2.0;
+    const double ring_inner = 1.0;
+    shapes[2] = new sierra::Ring(ring_center, ring_outer, ring_inner);
   }
   catch (const std::exception& e)
   {

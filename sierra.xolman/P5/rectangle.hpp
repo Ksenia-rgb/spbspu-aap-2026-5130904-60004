@@ -8,7 +8,7 @@ namespace sierra
   class Rectangle: public Shape
   {
   public:
-    Rectangle(point_t leftBottom, point_t rightTop);
+    Rectangle(point_t left_bottom, point_t right_top);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t to) override;
@@ -16,8 +16,8 @@ namespace sierra
     void scale(double k) override;
 
   private:
-    point_t leftBottom_;
-    point_t rightTop_;
+    point_t left_bottom_;
+    point_t right_top_;
   };
 }
 

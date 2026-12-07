@@ -2,12 +2,12 @@
 #include <cmath>
 #include <stdexcept>
 
-sierra::Ring::Ring(point_t center, double outerRadius, double innerRadius):
+sierra::Ring::Ring(point_t center, double outer_radius, double inner_radius):
   center_(center),
-  outerRadius_(outerRadius),
-  innerRadius_(innerRadius)
+  outer_radius_(outer_radius),
+  inner_radius_(inner_radius)
 {
-  if (innerRadius <= 0 || outerRadius <= innerRadius)
+  if (inner_radius <= 0 || outer_radius <= inner_radius)
   {
     throw std::invalid_argument("Ring: wrong radiuses");
   }
@@ -16,12 +16,12 @@ sierra::Ring::Ring(point_t center, double outerRadius, double innerRadius):
 double sierra::Ring::getArea() const
 {
   const double pi = std::acos(-1.0);
-  return pi * (outerRadius_ * outerRadius_ - innerRadius_ * innerRadius_);
+  return pi * (outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_);
 }
 
 sierra::rectangle_t sierra::Ring::getFrameRect() const
 {
-  return {outerRadius_ * 2, outerRadius_ * 2, center_};
+  return {outer_radius_ * 2, outer_radius_ * 2, center_};
 }
 
 void sierra::Ring::move(point_t to)
@@ -41,6 +41,6 @@ void sierra::Ring::scale(double k)
   {
     throw std::invalid_argument("Ring: scale must be positive");
   }
-  outerRadius_ *= k;
-  innerRadius_ *= k;
+  outer_radius_ *= k;
+  inner_radius_ *= k;
 }

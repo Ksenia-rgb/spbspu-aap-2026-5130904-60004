@@ -2,8 +2,8 @@
 #include <cmath>
 #include <stdexcept>
 
-sierra::Bubble::Bubble(point_t circleCenter, double radius, point_t anchor):
-  circleCenter_(circleCenter),
+sierra::Bubble::Bubble(point_t circle_center, double radius, point_t anchor):
+  circle_center_(circle_center),
   radius_(radius),
   anchor_(anchor)
 {
@@ -11,8 +11,8 @@ sierra::Bubble::Bubble(point_t circleCenter, double radius, point_t anchor):
   {
     throw std::invalid_argument("Bubble: radius must be positive");
   }
-  const double dx = anchor.x - circleCenter.x;
-  const double dy = anchor.y - circleCenter.y;
+  const double dx = anchor.x - circle_center.x;
+  const double dy = anchor.y - circle_center.y;
   const double distance = std::sqrt(dx * dx + dy * dy);
   if (distance == 0.0 || distance >= radius)
   {
@@ -28,7 +28,7 @@ double sierra::Bubble::getArea() const
 
 sierra::rectangle_t sierra::Bubble::getFrameRect() const
 {
-  return {radius_ * 2, radius_ * 2, circleCenter_};
+  return {radius_ * 2, radius_ * 2, circle_center_};
 }
 
 void sierra::Bubble::move(point_t to)
@@ -38,8 +38,8 @@ void sierra::Bubble::move(point_t to)
 
 void sierra::Bubble::move(double dx, double dy)
 {
-  circleCenter_.x += dx;
-  circleCenter_.y += dy;
+  circle_center_.x += dx;
+  circle_center_.y += dy;
   anchor_.x += dx;
   anchor_.y += dy;
 }
@@ -50,7 +50,7 @@ void sierra::Bubble::scale(double k)
   {
     throw std::invalid_argument("Bubble: scale must be positive");
   }
-  circleCenter_.x = anchor_.x + (circleCenter_.x - anchor_.x) * k;
-  circleCenter_.y = anchor_.y + (circleCenter_.y - anchor_.y) * k;
+  circle_center_.x = anchor_.x + (circle_center_.x - anchor_.x) * k;
+  circle_center_.y = anchor_.y + (circle_center_.y - anchor_.y) * k;
   radius_ *= k;
 }
