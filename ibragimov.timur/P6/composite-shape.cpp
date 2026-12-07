@@ -212,7 +212,7 @@ namespace ibragimov
     {
       n_shapes = new Shape *[size_ - 1];
     }
-    
+
     for (std::size_t i = 0; i < index; ++i)
     {
       n_shapes[i] = shapes_[i];
@@ -229,12 +229,12 @@ namespace ibragimov
     shapes_ = n_shapes;
     size_ = size_ - 1;
   }
-  
+
   void CompositeShape::dropFirst()
   {
     remove(0);
   }
-  
+
   void CompositeShape::dropLast()
   {
     if (size_ == 0)
