@@ -1,8 +1,8 @@
 #include <iostream>
 #include <limits>
-#include "Rectangle.hpp"
-#include "Complexquad.hpp"
-#include "Polygon.hpp"
+#include "../common/Rectangle.cpp"
+#include "../common/Complexquad.cpp"
+#include "../common/Polygon.cpp"
 
 namespace romanov
 {
