@@ -1,7 +1,7 @@
-#ifndef COMPOSITESHAPE_HPP
-#define COMPOSITESHAPE_HPP
+#ifndef COMPOSITE_SHAPE_HPP
+#define COMPOSITE_SHAPE_HPP
 
-#include "shape.hpp"
+#include "../common/shape.hpp"
 #include <cstddef>
 
 namespace serdyukov

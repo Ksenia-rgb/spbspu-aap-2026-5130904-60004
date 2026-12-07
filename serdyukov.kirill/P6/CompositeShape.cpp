@@ -23,7 +23,7 @@ namespace serdyukov
       return;
     }
 
-    Shape** new_shapes = new Shape* [other.capacity_]
+    Shape** const new_shapes = new Shape* [other.capacity_]
     {
     };
     for (std::size_t i = 0; i < other.size_; ++i)
@@ -85,7 +85,7 @@ namespace serdyukov
 
   void CompositeShape::swap(CompositeShape& other) noexcept
   {
-    Shape** shapes = shapes_;
+    Shape** const shapes = shapes_;
     shapes_ = other.shapes_;
     other.shapes_ = shapes;
 
@@ -109,7 +109,7 @@ namespace serdyukov
       throw std::length_error("CompositeShape is too large");
     }
 
-    Shape* new_shape = shape.clone();
+    Shape* const new_shape = shape.clone();
 
     if (size_ == capacity_)
     {
@@ -294,7 +294,7 @@ namespace serdyukov
       return;
     }
 
-    Shape** new_shapes = new Shape*[new_capacity];
+    Shape** const new_shapes = new Shape*[new_capacity];
 
     for (std::size_t i = 0; i < size_; ++i)
     {
@@ -322,7 +322,7 @@ namespace serdyukov
       return;
     }
 
-    Shape** new_shapes = new Shape*[size_];
+    Shape** const new_shapes = new Shape*[size_];
 
     for (std::size_t i = 0; i < size_; ++i)
     {
