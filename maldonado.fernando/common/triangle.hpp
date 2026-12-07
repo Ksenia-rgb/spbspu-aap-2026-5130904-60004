@@ -1,10 +1,13 @@
 #ifndef TRIANGLE_HPP
 #define TRIANGLE_HPP
 
+#include "base-types.hpp"
 #include "shape.hpp"
 
-namespace maldonado {
-  struct Triangle: Shape {
+namespace maldonado
+{
+  struct Triangle: Shape
+  {
     Triangle(const point_t &a, const point_t &b, const point_t &c);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
