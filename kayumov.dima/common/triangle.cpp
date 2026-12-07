@@ -6,7 +6,7 @@ namespace
 {
   const double HALF = 2.0;
   const double VERTICES_COUNT = 3.0;
-} // namespace
+}
 
 kayumov::Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c):
   a_(a),

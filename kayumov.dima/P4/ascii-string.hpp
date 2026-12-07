@@ -35,6 +35,6 @@ namespace kayumov
     size_t size_;
     char* data_;
   };
-} // namespace kayumov
+}
 
 #endif

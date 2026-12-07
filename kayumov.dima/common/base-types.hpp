@@ -15,6 +15,6 @@ namespace kayumov
     double height;
     point_t pos;
   };
-} // namespace kayumov
+}
 
 #endif

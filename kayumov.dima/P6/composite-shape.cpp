@@ -16,7 +16,7 @@ namespace
     }
     delete[] shapes;
   }
-} // namespace
+}
 
 kayumov::CompositeShape::CompositeShape():
   size_(0),

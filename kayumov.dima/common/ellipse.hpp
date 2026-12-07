@@ -22,6 +22,6 @@ namespace kayumov
     double radius_y_;
     point_t pos_;
   };
-} // namespace kayumov
+}
 
 #endif

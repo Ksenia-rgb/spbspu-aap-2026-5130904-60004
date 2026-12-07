@@ -17,6 +17,6 @@ namespace kayumov
     virtual void scale(double factor) = 0;
     virtual Shape* clone() const = 0;
   };
-} // namespace kayumov
+}
 
 #endif

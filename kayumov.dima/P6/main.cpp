@@ -98,7 +98,7 @@ namespace
       out << "]\n";
     }
   }
-} // namespace
+}
 
 int main()
 {
