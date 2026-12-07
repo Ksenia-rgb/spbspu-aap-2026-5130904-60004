@@ -3,10 +3,11 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "square.hpp"
-#include "xsquare.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/square.hpp"
+#include "../common/xsquare.hpp"
+
 
 namespace ibragimov
 {
