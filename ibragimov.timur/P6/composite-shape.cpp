@@ -210,9 +210,9 @@ namespace ibragimov
     }
     else
     {
-      
+
     }
-    
+
     delete shapes_[index];
 
     for (std::size_t i = index + 1; i < size_; ++i)
