@@ -7,10 +7,9 @@
 
 namespace romanov
 {
-
   void scaleRelativeToPoint(Shape* shape, const point_t& p, double k);
   void printInfo(Shape** shapes, unsigned int count);
-  void freeShapes(Shape** shapes, unsigned int count); 
+  void freeShapes(Shape** shapes, unsigned int count);
 }
 using namespace romanov;
 

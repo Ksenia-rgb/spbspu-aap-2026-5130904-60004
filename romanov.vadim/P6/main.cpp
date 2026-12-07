@@ -8,10 +8,8 @@
 
 namespace romanov
 {
-
   void scaleRelativeToPoint(Shape* shape, const point_t& p, double k);
-  void printInfo(const CompoundShape* compound);
-  
+  void printInfo(const CompoundShape* compound);  
 }
 using namespace romanov;
 
