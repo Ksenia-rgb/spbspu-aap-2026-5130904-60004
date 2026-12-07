@@ -4,21 +4,18 @@
 #include <initializer_list>
 #include <stdexcept>
 
-namespace dorofeev
-{
-  namespace
-  {
+namespace dorofeev {
+  namespace {
     const double half = 0.5;
   }
 
-  Triangle::Triangle(const point_t &a, const point_t &b, const point_t &c):
+  Triangle::Triangle(const point_t & a, const point_t & b, const point_t & c):
     a_(a),
     b_(b),
     c_(c)
   {
     const double area = getArea();
-    if (area == 0)
-    {
+    if (area == 0) {
       throw std::invalid_argument("Triangle cannot be degenerate");
     }
   }
@@ -37,7 +34,7 @@ namespace dorofeev
     return {maxX - minX, maxY - minY, {(minX + maxX) / 2, (minY + maxY) / 2}};
   }
 
-  void Triangle::move(const point_t &point)
+  void Triangle::move(const point_t & point)
   {
     const double dx = point.x - (a_.x + b_.x + c_.x) / 3;
     const double dy = point.y - (a_.y + b_.y + c_.y) / 3;
@@ -56,8 +53,7 @@ namespace dorofeev
 
   void Triangle::scale(double coefficient)
   {
-    if (coefficient <= 0)
-    {
+    if (coefficient <= 0) {
       throw std::invalid_argument("Scale coefficient must be positive");
     }
     const double centerX = (a_.x + b_.x + c_.x) / 3;
@@ -68,5 +64,10 @@ namespace dorofeev
     b_.y = centerY + (b_.y - centerY) * coefficient;
     c_.x = centerX + (c_.x - centerX) * coefficient;
     c_.y = centerY + (c_.y - centerY) * coefficient;
+  }
+
+  Shape * Triangle::clone() const
+  {
+    return new Triangle(*this);
   }
 }

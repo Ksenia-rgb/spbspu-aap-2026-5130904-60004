@@ -4,10 +4,8 @@
 #include <initializer_list>
 #include <stdexcept>
 
-namespace dorofeev
-{
-  namespace
-  {
+namespace dorofeev {
+  namespace {
     const double half = 0.5;
     const double epsilon = 1e-10;
 
@@ -22,16 +20,18 @@ namespace dorofeev
       const point_t s = {p4.x - p3.x, p4.y - p3.y};
       const point_t q = {p3.x - p1.x, p3.y - p1.y};
       const double denominator = cross(r, s);
-      if (std::abs(denominator) < epsilon)
-      {
+
+      if (std::abs(denominator) < epsilon) {
         return false;
       }
+
       const double t = cross(q, s) / denominator;
       const double u = cross(q, r) / denominator;
-      if (t < 0.0 || t > 1.0 || u < 0.0 || u > 1.0)
-      {
+
+      if (t < 0.0 || t > 1.0 || u < 0.0 || u > 1.0) {
         return false;
       }
+
       res = {p1.x + t * r.x, p1.y + t * r.y};
       return true;
     }
@@ -46,8 +46,8 @@ namespace dorofeev
     point_t getCenter(const point_t &a, const point_t &b, const point_t &c, const point_t &d)
     {
       point_t p = {0.0, 0.0};
-      if (crossAt(a, b, c, d, p) || crossAt(b, c, d, a, p))
-      {
+
+      if (crossAt(a, b, c, d, p) || crossAt(b, c, d, a, p)) {
         return p;
       }
       throw std::invalid_argument("Complexquad must have self-intersection");
@@ -56,12 +56,12 @@ namespace dorofeev
     double getLobesArea(const point_t &a, const point_t &b, const point_t &c, const point_t &d)
     {
       point_t p = {0.0, 0.0};
-      if (crossAt(a, b, c, d, p))
-      {
+
+      if (crossAt(a, b, c, d, p)) {
         return triangleArea(p, b, c) + triangleArea(p, d, a);
       }
-      if (crossAt(b, c, d, a, p))
-      {
+
+      if (crossAt(b, c, d, a, p)) {
         return triangleArea(p, a, b) + triangleArea(p, c, d);
       }
       throw std::invalid_argument("Complexquad must have self-intersection");
@@ -117,8 +117,7 @@ namespace dorofeev
 
   void Complexquad::scale(double coefficient)
   {
-    if (coefficient <= 0)
-    {
+    if (coefficient <= 0) {
       throw std::invalid_argument("Scale coefficient must be positive");
     }
     const point_t center = getCenter(a_, b_, c_, d_);
@@ -126,5 +125,10 @@ namespace dorofeev
     scalePoint(b_, center, coefficient);
     scalePoint(c_, center, coefficient);
     scalePoint(d_, center, coefficient);
+  }
+
+  Shape *Complexquad::clone() const
+  {
+    return new Complexquad(*this);
   }
 }

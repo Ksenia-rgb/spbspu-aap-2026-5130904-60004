@@ -1,48 +1,10 @@
+#include "array-utils.hpp"
+#include "lft-bot-cnt.hpp"
+#include <cstdlib>
 #include <exception>
 #include <fstream>
 #include <iostream>
-#include <cstdlib>
 #include <stdexcept>
-
-namespace dorofeev {
-  void lftBotCnt(int *m, int rows, int cols)
-  {
-    int top = 0;
-    int bottom = rows - 1;
-    int left = 0;
-    int right = cols - 1;
-    int step = 1;
-    while (top <= bottom && left <= right) {
-      for (int j = left; j <= right; ++j) {
-        m[bottom * cols + j] += step;
-        ++step;
-      }
-      --bottom;
-
-      for (int i = bottom; i >= top; --i) {
-        m[i * cols + right] += step;
-        ++step;
-      }
-      --right;
-
-      if (top <= bottom) {
-        for (int j = right; j >= left; --j) {
-          m[top * cols + j] += step;
-          ++step;
-        }
-        ++top;
-      }
-
-      if (left <= right) {
-        for (int i = top; i <= bottom; ++i) {
-          m[i * cols + left] += step;
-          ++step;
-        }
-        ++left;
-      }
-    }
-  }
-}
 
 int main(int argc, char **argv)
 {
@@ -67,64 +29,43 @@ int main(int argc, char **argv)
 
   int rows = 0;
   int cols = 0;
-  if (!(in >> rows >> cols) || rows < 0 || cols < 0) {
-    std::cerr << "Error: invalid matrix size\n";
-    return 1;
-  }
-
-  const int total = rows * cols;
-
-  const int maxFixedSize = 10000;
-  int fixed[maxFixedSize];
   int *data = nullptr;
+
   try {
+    data = dorofeev::readMatrix(in, rows, cols);
+
+    const int maxFixedSize = 10000;
+    const int total = rows * cols;
+
     if (num == 1 && total > maxFixedSize) {
+      dorofeev::freeMatrix(data);
       throw std::runtime_error("matrix too large");
-    }
-
-    if (num == 1) {
-      if (total > 0) {
-        data = fixed;
-      }
-    } else {
-      if (total > 0) {
-        data = new int[total];
-      }
-    }
-
-    for (int i = 0; i < total; ++i) {
-      if (!(in >> data[i])) {
-        throw std::runtime_error("invalid matrix element");
-      }
     }
 
     dorofeev::lftBotCnt(data, rows, cols);
 
     std::ofstream out(argv[3]);
     if (!out) {
+      dorofeev::freeMatrix(data);
       throw std::runtime_error("cannot open output file");
     }
-    out << rows << " " << cols;
-    for (int i = 0; i < total; ++i) {
-      out << " " << data[i];
-    }
-    out << "\n";
+
+    dorofeev::writeMatrix(out, data, rows, cols);
+    dorofeev::freeMatrix(data);
+
   } catch (const std::bad_alloc &) {
     std::cerr << "Error: not enough memory\n";
-    if (num == 2) {
-      delete[] data;
+    if (data) {
+      dorofeev::freeMatrix(data);
     }
     return 2;
   } catch (const std::exception &e) {
     std::cerr << "Error: " << e.what() << "\n";
-    if (num == 2) {
-      delete[] data;
+    if (data) {
+      dorofeev::freeMatrix(data);
     }
     return 2;
   }
 
-  if (num == 2) {
-    delete[] data;
-  }
   return 0;
 }
