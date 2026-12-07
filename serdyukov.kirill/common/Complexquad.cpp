@@ -13,7 +13,8 @@ namespace serdyukov
     point_t calculatePoint(const point_t& center, double distance, double angle, bool pos_dir)
     {
       const double direction = pos_dir ? 1.0 : -1.0;
-      point_t point = {center.x + direction * distance * std::cos(angle), center.y + distance * std::sin(angle)};
+      point_t point
+          = {center.x + direction * distance * std::cos(angle), center.y + direction * distance * std::sin(angle)};
       return point;
     }
   }
@@ -103,5 +104,10 @@ namespace serdyukov
     dist_b_ = dist_b_ * coefficient;
     dist_c_ = dist_c_ * coefficient;
     dist_d_ = dist_d_ * coefficient;
+  }
+
+  Shape* Complexquad::clone() const
+  {
+    return new Complexquad(*this);
   }
 }

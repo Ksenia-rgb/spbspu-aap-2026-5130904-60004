@@ -44,5 +44,9 @@ namespace serdyukov
     rectangle_.width *= coefficient;
     rectangle_.height *= coefficient;
   }
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 
 }

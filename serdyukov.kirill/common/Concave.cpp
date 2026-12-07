@@ -98,4 +98,9 @@ namespace serdyukov
     r2_ *= coefficient;
     r3_ *= coefficient;
   }
+
+  Shape* Concave::clone() const
+  {
+    return new Concave(*this);
+  }
 }
