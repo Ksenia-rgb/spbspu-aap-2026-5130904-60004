@@ -11,11 +11,11 @@ namespace dorofeev {
 
   bool isLineDelimiter(char c);
 
-  std::istream &getline(std::istream &in, String &str, IsDelimiter isDelim);
+  std::istream &getline(std::istream &in, String &str, IsDelimiter is_delim);
 
   std::istream &getline(std::istream &in, String &str);
 
-  std::istream &readWord(std::istream &in, String &word, IsDelimiter isDelim);
+  std::istream &readWord(std::istream &in, String &word, IsDelimiter is_delim);
 }
 
 #endif

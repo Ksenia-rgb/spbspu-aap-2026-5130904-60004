@@ -7,7 +7,7 @@
 #include <iosfwd>
 
 namespace dorofeev {
-  String *readWords(std::istream &in, IsDelimiter isDelim, std::size_t &count);
+  String *readWords(std::istream &in, IsDelimiter is_delim, std::size_t &count);
 }
 
 #endif

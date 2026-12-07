@@ -3,6 +3,7 @@
 #include <algorithm>
 
 namespace dorofeev {
+  constexpr std::size_t initial_capacity = 16;
   String::String():
     data_(new char[1]{'\0'}),
     size_(0),
@@ -89,7 +90,7 @@ namespace dorofeev {
   void String::pushBack(char c)
   {
     if (size_ + 1 >= capacity_) {
-      reserve(capacity_ == 0 ? 16 : capacity_ * 2);
+      reserve(capacity_ == 0 ? initial_capacity : capacity_ * 2);
     }
     data_[size_] = c;
     ++size_;
@@ -104,20 +105,20 @@ namespace dorofeev {
     }
   }
 
-  void String::reserve(std::size_t newCapacity)
+  void String::reserve(std::size_t new_capacity)
   {
-    if (newCapacity <= capacity_) {
+    if (new_capacity <= capacity_) {
       return;
     }
-    char *newData = new char[newCapacity];
+    char *const new_data = new char[new_capacity];
     if (data_) {
-      std::memcpy(newData, data_, size_ + 1);
+      std::memcpy(new_data, data_, size_ + 1);
       delete[] data_;
     } else {
-      newData[0] = '\0';
+      new_data[0] = '\0';
     }
-    data_ = newData;
-    capacity_ = newCapacity;
+    data_ = new_data;
+    capacity_ = new_capacity;
   }
 
   std::size_t String::size() const
@@ -135,7 +136,7 @@ namespace dorofeev {
     return size_ == 0;
   }
 
-  const char *String::c_str() const
+  const char *String::cStr() const
   {
     return data_;
   }

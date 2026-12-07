@@ -26,13 +26,13 @@ namespace dorofeev {
 
     void pushBack(char c);
     void clear();
-    void reserve(std::size_t newCapacity);
+    void reserve(std::size_t new_capacity);
 
     std::size_t size() const;
     std::size_t capacity() const;
     bool empty() const;
 
-    const char *c_str() const;
+    const char *cStr() const;
     const char *data() const;
   };
 }

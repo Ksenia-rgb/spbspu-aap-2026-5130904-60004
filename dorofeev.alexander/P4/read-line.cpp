@@ -14,10 +14,10 @@ namespace dorofeev {
     return c == '\n';
   }
 
-  std::istream &getline(std::istream &in, String &str, IsDelimiter isDelim)
+  std::istream &getline(std::istream &in, String &str, IsDelimiter is_delim)
   {
     str.clear();
-    if (isDelim == nullptr) {
+    if (is_delim == nullptr) {
       in.setstate(std::ios_base::failbit);
       return in;
     }
@@ -27,7 +27,7 @@ namespace dorofeev {
     char c = 0;
     while (in.get(c)) {
       any = true;
-      if (isDelim(c)) {
+      if (is_delim(c)) {
         break;
       }
       str.pushBack(c);
@@ -44,17 +44,17 @@ namespace dorofeev {
     return getline(in, str, &isLineDelimiter);
   }
 
-  std::istream &readWord(std::istream &in, String &word, IsDelimiter isDelim)
+  std::istream &readWord(std::istream &in, String &word, IsDelimiter is_delim)
   {
     word.clear();
-    if (isDelim == nullptr) {
+    if (is_delim == nullptr) {
       in.setstate(std::ios_base::failbit);
       return in;
     }
     const std::ios_base::fmtflags saved = in.flags();
     in >> std::noskipws;
     int next = in.peek();
-    while (next != EOF && isDelim(static_cast< char >(next))) {
+    while (next != EOF && is_delim(static_cast< char >(next))) {
       in.get();
       next = in.peek();
     }
@@ -63,7 +63,7 @@ namespace dorofeev {
       in.setstate(std::ios_base::failbit);
       return in;
     }
-    while (next != EOF && !isDelim(static_cast< char >(next))) {
+    while (next != EOF && !is_delim(static_cast< char >(next))) {
       word.pushBack(static_cast< char >(in.get()));
       next = in.peek();
     }
