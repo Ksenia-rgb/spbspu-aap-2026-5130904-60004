@@ -1,4 +1,4 @@
-#include "square.hpp"
+#include "../common/square.hpp"
 
 #include <stdexcept>
 
@@ -12,6 +12,11 @@ namespace ibragimov
   double Square::getArea() const
   {
     return side_ * side_;
+  }
+
+  Shape *Square::clone() const
+  {
+    return new Square(*this);
   }
 
   rectangle_t Square::getFrameRect() const

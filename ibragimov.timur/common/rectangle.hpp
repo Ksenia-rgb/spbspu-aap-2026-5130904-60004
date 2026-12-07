@@ -1,7 +1,7 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 namespace ibragimov
 {
@@ -9,6 +9,7 @@ namespace ibragimov
   {
   public:
     Rectangle(double width, double height, point_t pos);
+    Shape *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t pos) override;

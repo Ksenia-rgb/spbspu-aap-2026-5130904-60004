@@ -1,4 +1,4 @@
-#include "rectangle.hpp"
+#include "../common/rectangle.hpp"
 
 #include <stdexcept>
 
@@ -13,6 +13,11 @@ namespace ibragimov
   double Rectangle::getArea() const
   {
     return width_ * height_;
+  }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 
   rectangle_t Rectangle::getFrameRect() const
