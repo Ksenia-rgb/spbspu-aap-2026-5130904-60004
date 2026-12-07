@@ -2,15 +2,17 @@
 #define LOCAL_MAX_COUNTER_HPP
 
 #include <cstddef>
+#include "ISeqProperty.hpp"
 namespace romanov
 {
-  class LocalMaxCounter
+  class LocalMaxCounter: public ISeqProperty
   {
   public:
     LocalMaxCounter();
-    void operator()(int next);
-    size_t operator()() const;
   private:
+    size_t result() const override;
+    void next(int i) override;
+
     int first_;
     int second_;
     int third_;

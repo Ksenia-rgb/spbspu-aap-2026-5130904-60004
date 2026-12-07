@@ -24,6 +24,7 @@ namespace romanov
     void move(double dx, double dy) override;
     void move(const point_t& new_center) override;
     void scale(double k) override;
+    Shape* clone() const override;
   };
 
 }
