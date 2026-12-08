@@ -3,50 +3,51 @@
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
+
 #include "composite-shape.hpp"
-#include <base-types.hpp>
-#include <shape.hpp>
-#include <rectangle.hpp>
-#include <triangle.hpp>
-#include <concave.hpp>
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/triangle.hpp"
+#include "../common/concave.hpp"
 
 namespace
 {
-  constexpr double kRectWidth = 4.0;
-  constexpr double kRectHeight = 2.0;
-  constexpr double kRectX = 1.0;
-  constexpr double kRectY = 1.0;
+  const double rectangle_width = 4.0;
+  const double rectangle_height = 2.0;
+  const double rectangle_x = 1.0;
+  const double rectangle_y = 1.0;
 
-  constexpr double kSecondWidth = 2.0;
-  constexpr double kSecondHeight = 2.0;
-  constexpr double kSecondX = -2.0;
-  constexpr double kSecondY = -1.0;
+  const double second_width = 2.0;
+  const double second_height = 2.0;
+  const double second_x = -2.0;
+  const double second_y = -1.0;
 
-  constexpr double kTriangleAx = 0.0;
-  constexpr double kTriangleAy = 0.0;
-  constexpr double kTriangleBx = 4.0;
-  constexpr double kTriangleBy = 0.0;
-  constexpr double kTriangleCx = 0.0;
-  constexpr double kTriangleCy = 3.0;
+  const double triangle_ax = 0.0;
+  const double triangle_ay = 0.0;
+  const double triangle_bx = 4.0;
+  const double triangle_by = 0.0;
+  const double triangle_cx = 0.0;
+  const double triangle_cy = 3.0;
 
-  constexpr double kConcaveAx = 0.0;
-  constexpr double kConcaveAy = 0.0;
-  constexpr double kConcaveBx = 3.0;
-  constexpr double kConcaveBy = 0.0;
-  constexpr double kConcaveCx = 1.0;
-  constexpr double kConcaveCy = 1.0;
-  constexpr double kConcaveDx = 0.0;
-  constexpr double kConcaveDy = 3.0;
+  const double concave_ax = 0.0;
+  const double concave_ay = 0.0;
+  const double concave_bx = 3.0;
+  const double concave_by = 0.0;
+  const double concave_cx = 1.0;
+  const double concave_cy = 1.0;
+  const double concave_dx = 0.0;
+  const double concave_dy = 3.0;
 
-  constexpr double kZero = 0.0;
-  constexpr double kOne = 1.0;
+  const double zero = 0.0;
+  const double one = 1.0;
 }
 
 namespace maldonado
 {
-  void scaleShapes(CompositeShape &shapes, const point_t &p, double k)
+  void scaleShapes(CompositeShape &shapes, const point_t &point, const double coefficient)
   {
-    if (k <= kZero)
+    if (coefficient <= zero)
     {
       throw std::invalid_argument("invalid scale");
     }
@@ -54,14 +55,14 @@ namespace maldonado
     {
       Shape &shape = shapes.at(i);
       const point_t center = shape.getFrameRect().pos;
-      shape.move((center.x - p.x) * (k - kOne), (center.y - p.y) * (k - kOne));
-      shape.scale(k);
+      shape.move((center.x - point.x) * (coefficient - one), (center.y - point.y) * (coefficient - one));
+      shape.scale(coefficient);
     }
   }
 
   void printShapes(const CompositeShape &shapes, std::ostream &out)
   {
-    double total = kZero;
+    double total = zero;
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
       const double area = shapes.at(i).getArea();
@@ -89,34 +90,35 @@ int main()
 
   try
   {
-    const Rectangle rect(kRectWidth, kRectHeight, {kRectX, kRectY});
-    const Triangle triangle({kTriangleAx, kTriangleAy}, {kTriangleBx, kTriangleBy}, {kTriangleCx, kTriangleCy});
-    const Concave concave(
-        {kConcaveAx, kConcaveAy}, {kConcaveBx, kConcaveBy}, {kConcaveCx, kConcaveCy}, {kConcaveDx, kConcaveDy});
-    const Rectangle secondRect(kSecondWidth, kSecondHeight, {kSecondX, kSecondY});
+    const Rectangle rect(rectangle_width, rectangle_height, point_t{rectangle_x, rectangle_y});
+    const Triangle triangle(
+        point_t{triangle_ax, triangle_ay}, point_t{triangle_bx, triangle_by}, point_t{triangle_cx, triangle_cy});
+    const Concave concave(point_t{concave_ax, concave_ay}, point_t{concave_bx, concave_by},
+        point_t{concave_cx, concave_cy}, point_t{concave_dx, concave_dy});
+    const Rectangle second_rect(second_width, second_height, point_t{second_x, second_y});
 
     shapes.append(rect);
     shapes.append(triangle);
     shapes.append(concave);
-    shapes.append(secondRect);
+    shapes.append(second_rect);
 
     printShapes(shapes, std::cout);
 
-    double x = kZero;
-    double y = kZero;
-    double k = kZero;
-    if (!(std::cin >> x >> y >> k))
+    double x = zero;
+    double y = zero;
+    double coefficient = zero;
+    if (!(std::cin >> x >> y >> coefficient))
     {
       std::cerr << "Error: invalid input\n";
       return 1;
     }
-    if (k <= kZero)
+    if (coefficient <= zero)
     {
       std::cerr << "Error: invalid scale\n";
       return 1;
     }
 
-    scaleShapes(shapes, {x, y}, k);
+    scaleShapes(shapes, point_t{x, y}, coefficient);
     printShapes(shapes, std::cout);
   }
   catch (const std::exception &e)

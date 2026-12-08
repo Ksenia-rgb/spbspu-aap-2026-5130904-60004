@@ -10,9 +10,9 @@ namespace maldonado
 {
   namespace
   {
-    constexpr double kZero = 0.0;
-    constexpr double kHalf = 0.5;
-    constexpr double kThird = 1.0 / 3.0;
+    const double k_zero = 0.0;
+    const double k_half = 0.5;
+    const double k_third = 1.0 / 3.0;
   }
 
   Triangle::Triangle(const point_t &a, const point_t &b, const point_t &c):
@@ -20,7 +20,7 @@ namespace maldonado
     b_(b),
     c_(c)
   {
-    if (getArea() == kZero)
+    if (getArea() == k_zero)
     {
       throw std::invalid_argument("invalid triangle");
     }
@@ -28,24 +28,24 @@ namespace maldonado
 
   point_t Triangle::getCenter() const
   {
-    return {(a_.x + b_.x + c_.x) * kThird, (a_.y + b_.y + c_.y) * kThird};
+    return {(a_.x + b_.x + c_.x) * k_third, (a_.y + b_.y + c_.y) * k_third};
   }
 
   double Triangle::getArea() const
   {
     const double area = a_.x * (b_.y - c_.y) + b_.x * (c_.y - a_.y) + c_.x * (a_.y - b_.y);
-    return std::abs(area) * kHalf;
+    return std::abs(area) * k_half;
   }
 
   rectangle_t Triangle::getFrameRect() const
   {
-    const double minX = std::min({a_.x, b_.x, c_.x});
-    const double maxX = std::max({a_.x, b_.x, c_.x});
-    const double minY = std::min({a_.y, b_.y, c_.y});
-    const double maxY = std::max({a_.y, b_.y, c_.y});
-    const double width = maxX - minX;
-    const double height = maxY - minY;
-    return {width, height, {(minX + maxX) * kHalf, (minY + maxY) * kHalf}};
+    const double min_x = std::min({a_.x, b_.x, c_.x});
+    const double max_x = std::max({a_.x, b_.x, c_.x});
+    const double min_y = std::min({a_.y, b_.y, c_.y});
+    const double max_y = std::max({a_.y, b_.y, c_.y});
+    const double width = max_x - min_x;
+    const double height = max_y - min_y;
+    return {width, height, {(min_x + max_x) * k_half, (min_y + max_y) * k_half}};
   }
 
   void Triangle::move(const point_t &p)
@@ -66,7 +66,7 @@ namespace maldonado
 
   void Triangle::scale(double k)
   {
-    if (k <= kZero)
+    if (k <= k_zero)
     {
       throw std::invalid_argument("invalid scale");
     }

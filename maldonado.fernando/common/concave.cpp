@@ -10,9 +10,9 @@ namespace maldonado
 {
   namespace
   {
-    constexpr double kZero = 0.0;
-    constexpr double kHalf = 0.5;
-    constexpr double kEps = 1e-9;
+    const double k_zero = 0.0;
+    const double k_half = 0.5;
+    const double k_eps = 1e-9;
 
     double cross(const point_t &o, const point_t &a, const point_t &b)
     {
@@ -21,13 +21,13 @@ namespace maldonado
 
     double areaTri(const point_t &a, const point_t &b, const point_t &c)
     {
-      return std::abs(cross(a, b, c)) * kHalf;
+      return std::abs(cross(a, b, c)) * k_half;
     }
 
     bool onSegment(const point_t &a, const point_t &b, const point_t &c)
     {
       return std::min(a.x, b.x) <= c.x && c.x <= std::max(a.x, b.x) && std::min(a.y, b.y) <= c.y
-          && c.y <= std::max(a.y, b.y) && cross(a, b, c) == kZero;
+          && c.y <= std::max(a.y, b.y) && cross(a, b, c) == k_zero;
     }
 
     bool segmentsIntersect(const point_t &a, const point_t &b, const point_t &c, const point_t &d)
@@ -37,24 +37,24 @@ namespace maldonado
       const double o3 = cross(c, d, a);
       const double o4 = cross(c, d, b);
 
-      if (((o1 > kZero && o2 < kZero) || (o1 < kZero && o2 > kZero))
-          && ((o3 > kZero && o4 < kZero) || (o3 < kZero && o4 > kZero)))
+      if (((o1 > k_zero && o2 < k_zero) || (o1 < k_zero && o2 > k_zero))
+          && ((o3 > k_zero && o4 < k_zero) || (o3 < k_zero && o4 > k_zero)))
       {
         return true;
       }
-      if (o1 == kZero && onSegment(a, b, c))
+      if (o1 == k_zero && onSegment(a, b, c))
       {
         return true;
       }
-      if (o2 == kZero && onSegment(a, b, d))
+      if (o2 == k_zero && onSegment(a, b, d))
       {
         return true;
       }
-      if (o3 == kZero && onSegment(c, d, a))
+      if (o3 == k_zero && onSegment(c, d, a))
       {
         return true;
       }
-      if (o4 == kZero && onSegment(c, d, b))
+      if (o4 == k_zero && onSegment(c, d, b))
       {
         return true;
       }
@@ -67,7 +67,7 @@ namespace maldonado
       const double s1 = areaTri(p, b, c);
       const double s2 = areaTri(a, p, c);
       const double s3 = areaTri(a, b, p);
-      return std::abs((s1 + s2 + s3) - s) < kEps && s1 > kEps && s2 > kEps && s3 > kEps;
+      return std::abs((s1 + s2 + s3) - s) < k_eps && s1 > k_eps && s2 > k_eps && s3 > k_eps;
     }
 
     bool isConcaveQuad(const point_t &a, const point_t &b, const point_t &c, const point_t &d)
@@ -114,18 +114,18 @@ namespace maldonado
   {
     const double area = (a_.x * b_.y - b_.x * a_.y) + (b_.x * c_.y - c_.x * b_.y) + (c_.x * d_.y - d_.x * c_.y)
         + (d_.x * a_.y - a_.x * d_.y);
-    return std::abs(area) * kHalf;
+    return std::abs(area) * k_half;
   }
 
   rectangle_t Concave::getFrameRect() const
   {
-    const double minX = std::min({a_.x, b_.x, c_.x, d_.x});
-    const double maxX = std::max({a_.x, b_.x, c_.x, d_.x});
-    const double minY = std::min({a_.y, b_.y, c_.y, d_.y});
-    const double maxY = std::max({a_.y, b_.y, c_.y, d_.y});
-    const double width = maxX - minX;
-    const double height = maxY - minY;
-    return {width, height, {(minX + maxX) * kHalf, (minY + maxY) * kHalf}};
+    const double min_x = std::min({a_.x, b_.x, c_.x, d_.x});
+    const double max_x = std::max({a_.x, b_.x, c_.x, d_.x});
+    const double min_y = std::min({a_.y, b_.y, c_.y, d_.y});
+    const double max_y = std::max({a_.y, b_.y, c_.y, d_.y});
+    const double width = max_x - min_x;
+    const double height = max_y - min_y;
+    return {width, height, {(min_x + max_x) * k_half, (min_y + max_y) * k_half}};
   }
 
   void Concave::move(const point_t &p)
@@ -148,7 +148,7 @@ namespace maldonado
 
   void Concave::scale(double k)
   {
-    if (k <= kZero)
+    if (k <= k_zero)
     {
       throw std::invalid_argument("invalid scale");
     }

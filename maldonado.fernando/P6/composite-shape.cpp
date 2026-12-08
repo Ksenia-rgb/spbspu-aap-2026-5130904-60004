@@ -10,9 +10,9 @@ namespace maldonado
 {
   namespace
   {
-    constexpr double kZero = 0.0;
-    constexpr double kOne = 1.0;
-    constexpr double kHalf = 0.5;
+    const double k_zero = 0.0;
+    const double k_one = 1.0;
+    const double k_half = 0.5;
   }
 
   CompositeShape::CompositeShape():
@@ -261,7 +261,7 @@ namespace maldonado
 
   double CompositeShape::getArea() const
   {
-    double total = kZero;
+    double total = k_zero;
     for (std::size_t i = 0; i < size_; ++i)
     {
       total += shapes_[i]->getArea();
@@ -276,27 +276,27 @@ namespace maldonado
       throw std::logic_error("empty composite");
     }
     rectangle_t frame = shapes_[0]->getFrameRect();
-    double minX = frame.pos.x - (frame.width * kHalf);
-    double maxX = frame.pos.x + (frame.width * kHalf);
-    double minY = frame.pos.y - (frame.height * kHalf);
-    double maxY = frame.pos.y + (frame.height * kHalf);
+    double min_x = frame.pos.x - (frame.width * k_half);
+    double max_x = frame.pos.x + (frame.width * k_half);
+    double min_y = frame.pos.y - (frame.height * k_half);
+    double max_y = frame.pos.y + (frame.height * k_half);
 
     for (std::size_t i = 1; i < size_; ++i)
     {
       frame = shapes_[i]->getFrameRect();
-      const double left = frame.pos.x - (frame.width * kHalf);
-      const double right = frame.pos.x + (frame.width * kHalf);
-      const double bottom = frame.pos.y - (frame.height * kHalf);
-      const double top = frame.pos.y + (frame.height * kHalf);
-      minX = std::min(minX, left);
-      maxX = std::max(maxX, right);
-      minY = std::min(minY, bottom);
-      maxY = std::max(maxY, top);
+      const double left = frame.pos.x - (frame.width * k_half);
+      const double right = frame.pos.x + (frame.width * k_half);
+      const double bottom = frame.pos.y - (frame.height * k_half);
+      const double top = frame.pos.y + (frame.height * k_half);
+      min_x = std::min(min_x, left);
+      max_x = std::max(max_x, right);
+      min_y = std::min(min_y, bottom);
+      max_y = std::max(max_y, top);
     }
 
-    const double width = maxX - minX;
-    const double height = maxY - minY;
-    return {width, height, {(minX + maxX) * kHalf, (minY + maxY) * kHalf}};
+    const double width = max_x - min_x;
+    const double height = max_y - min_y;
+    return {width, height, {(min_x + max_x) * k_half, (min_y + max_y) * k_half}};
   }
 
   void CompositeShape::move(const point_t &p)
@@ -315,7 +315,7 @@ namespace maldonado
 
   void CompositeShape::scale(double k)
   {
-    if (k <= kZero)
+    if (k <= k_zero)
     {
       throw std::invalid_argument("invalid scale");
     }
@@ -323,7 +323,7 @@ namespace maldonado
     for (std::size_t i = 0; i < size_; ++i)
     {
       const point_t pos = shapes_[i]->getFrameRect().pos;
-      shapes_[i]->move((pos.x - center.x) * (k - kOne), (pos.y - center.y) * (k - kOne));
+      shapes_[i]->move((pos.x - center.x) * (k - k_one), (pos.y - center.y) * (k - k_one));
       shapes_[i]->scale(k);
     }
   }
