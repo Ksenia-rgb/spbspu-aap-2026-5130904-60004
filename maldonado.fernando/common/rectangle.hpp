@@ -14,6 +14,7 @@ namespace maldonado
     void move(const point_t &p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape *clone() const override;
 
   private:
     double width_;

@@ -3,106 +3,105 @@
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
-#include <base-types.hpp>
-#include <shape.hpp>
-#include <rectangle.hpp>
-#include <triangle.hpp>
-#include <concave.hpp>
+
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/triangle.hpp"
+#include "../common/concave.hpp"
 
 namespace
 {
-  constexpr double kRectWidth = 4.0;
-  constexpr double kRectHeight = 2.0;
-  constexpr double kRectX = 1.0;
-  constexpr double kRectY = 1.0;
+  const double rectangle_width = 4.0;
+  const double rectangle_height = 2.0;
+  const double rectangle_x = 1.0;
+  const double rectangle_y = 1.0;
 
-  constexpr double kSecondWidth = 2.0;
-  constexpr double kSecondHeight = 2.0;
-  constexpr double kSecondX = -2.0;
-  constexpr double kSecondY = -1.0;
+  const double second_width = 2.0;
+  const double second_height = 2.0;
+  const double second_x = -2.0;
+  const double second_y = -1.0;
 
-  constexpr double kTriangleAx = 0.0;
-  constexpr double kTriangleAy = 0.0;
-  constexpr double kTriangleBx = 4.0;
-  constexpr double kTriangleBy = 0.0;
-  constexpr double kTriangleCx = 0.0;
-  constexpr double kTriangleCy = 3.0;
+  const double triangle_ax = 0.0;
+  const double triangle_ay = 0.0;
+  const double triangle_bx = 4.0;
+  const double triangle_by = 0.0;
+  const double triangle_cx = 0.0;
+  const double triangle_cy = 3.0;
 
-  constexpr double kConcaveAx = 0.0;
-  constexpr double kConcaveAy = 0.0;
-  constexpr double kConcaveBx = 3.0;
-  constexpr double kConcaveBy = 0.0;
-  constexpr double kConcaveCx = 1.0;
-  constexpr double kConcaveCy = 1.0;
-  constexpr double kConcaveDx = 0.0;
-  constexpr double kConcaveDy = 3.0;
+  const double concave_ax = 0.0;
+  const double concave_ay = 0.0;
+  const double concave_bx = 3.0;
+  const double concave_by = 0.0;
+  const double concave_cx = 1.0;
+  const double concave_cy = 1.0;
+  const double concave_dx = 0.0;
+  const double concave_dy = 3.0;
 
-  constexpr double kZero = 0.0;
-  constexpr double kOne = 1.0;
-  constexpr double kHalf = 0.5;
-
-  constexpr std::size_t kShapeCount = 4;
+  const double zero = 0.0;
+  const double one = 1.0;
+  const double half = 0.5;
 }
 
 namespace maldonado
 {
-  void scaleShapes(Shape *const *shapes, std::size_t count, const point_t &p, double k)
+  void scaleShapes(Shape **shapes, std::size_t count, const point_t &point, double coefficient)
   {
-    if (k <= kZero)
+    if (coefficient <= zero)
     {
       throw std::invalid_argument("invalid scale");
     }
     for (std::size_t i = 0; i < count; ++i)
     {
       const point_t center = shapes[i]->getFrameRect().pos;
-      const double dx = (center.x - p.x) * (k - kOne);
-      const double dy = (center.y - p.y) * (k - kOne);
+      const double dx = (center.x - point.x) * (coefficient - one);
+      const double dy = (center.y - point.y) * (coefficient - one);
       shapes[i]->move(dx, dy);
-      shapes[i]->scale(k);
+      shapes[i]->scale(coefficient);
     }
   }
 
-  rectangle_t getOverallFrame(const Shape *const *shapes, std::size_t count)
+  rectangle_t getOverallFrame(Shape **shapes, std::size_t count)
   {
     rectangle_t frame = shapes[0]->getFrameRect();
-    double minX = frame.pos.x - (frame.width * kHalf);
-    double maxX = frame.pos.x + (frame.width * kHalf);
-    double minY = frame.pos.y - (frame.height * kHalf);
-    double maxY = frame.pos.y + (frame.height * kHalf);
+    double left = frame.pos.x - (frame.width * half);
+    double right = frame.pos.x + (frame.width * half);
+    double bottom = frame.pos.y - (frame.height * half);
+    double top = frame.pos.y + (frame.height * half);
 
     for (std::size_t i = 1; i < count; ++i)
     {
       frame = shapes[i]->getFrameRect();
-      const double left = frame.pos.x - (frame.width * kHalf);
-      const double right = frame.pos.x + (frame.width * kHalf);
-      const double bottom = frame.pos.y - (frame.height * kHalf);
-      const double top = frame.pos.y + (frame.height * kHalf);
-      if (left < minX)
+      const double frame_left = frame.pos.x - (frame.width * half);
+      const double frame_right = frame.pos.x + (frame.width * half);
+      const double frame_bottom = frame.pos.y - (frame.height * half);
+      const double frame_top = frame.pos.y + (frame.height * half);
+      if (frame_left < left)
       {
-        minX = left;
+        left = frame_left;
       }
-      if (right > maxX)
+      if (frame_right > right)
       {
-        maxX = right;
+        right = frame_right;
       }
-      if (bottom < minY)
+      if (frame_bottom < bottom)
       {
-        minY = bottom;
+        bottom = frame_bottom;
       }
-      if (top > maxY)
+      if (frame_top > top)
       {
-        maxY = top;
+        top = frame_top;
       }
     }
 
-    const double width = maxX - minX;
-    const double height = maxY - minY;
-    return {width, height, {(minX + maxX) * kHalf, (minY + maxY) * kHalf}};
+    const double width = right - left;
+    const double height = top - bottom;
+    return {width, height, {(left + right) * half, (bottom + top) * half}};
   }
 
-  void printShapes(const Shape *const *shapes, std::size_t count, std::ostream &out)
+  void printShapes(Shape **shapes, std::size_t count, std::ostream &out)
   {
-    double total = kZero;
+    double total = zero;
     for (std::size_t i = 0; i < count; ++i)
     {
       const double area = shapes[i]->getArea();
@@ -126,55 +125,60 @@ int main()
 {
   using namespace maldonado;
 
-  Shape *shapes[kShapeCount] = {};
+  const std::size_t index_first = 0;
+  const std::size_t index_second = 1;
+  const std::size_t index_third = index_second + 1;
+  const std::size_t index_fourth = index_third + 1;
+  const std::size_t shape_count = index_fourth + 1;
+  Shape *shapes[shape_count] = {};
 
   try
   {
-    std::size_t index = 0;
-    shapes[index++] = new Rectangle(kRectWidth, kRectHeight, {kRectX, kRectY});
-    shapes[index++] = new Triangle({kTriangleAx, kTriangleAy}, {kTriangleBx, kTriangleBy}, {kTriangleCx, kTriangleCy});
-    shapes[index++] = new Concave(
-        {kConcaveAx, kConcaveAy}, {kConcaveBx, kConcaveBy}, {kConcaveCx, kConcaveCy}, {kConcaveDx, kConcaveDy});
-    shapes[index++] = new Rectangle(kSecondWidth, kSecondHeight, {kSecondX, kSecondY});
+    shapes[index_first] = new Rectangle(rectangle_width, rectangle_height, point_t{rectangle_x, rectangle_y});
+    shapes[index_second] = new Triangle(
+        point_t{triangle_ax, triangle_ay}, point_t{triangle_bx, triangle_by}, point_t{triangle_cx, triangle_cy});
+    shapes[index_third] = new Concave(point_t{concave_ax, concave_ay}, point_t{concave_bx, concave_by},
+        point_t{concave_cx, concave_cy}, point_t{concave_dx, concave_dy});
+    shapes[index_fourth] = new Rectangle(second_width, second_height, point_t{second_x, second_y});
 
-    printShapes(shapes, kShapeCount, std::cout);
+    printShapes(shapes, shape_count, std::cout);
 
-    double x = kZero;
-    double y = kZero;
-    double k = kZero;
-    if (!(std::cin >> x >> y >> k))
+    double x = zero;
+    double y = zero;
+    double coefficient = zero;
+    if (!(std::cin >> x >> y >> coefficient))
     {
       std::cerr << "Error: invalid input\n";
-      for (std::size_t i = 0; i < kShapeCount; ++i)
+      for (std::size_t i = 0; i < shape_count; ++i)
       {
         delete shapes[i];
       }
       return 1;
     }
-    if (k <= kZero)
+    if (coefficient <= zero)
     {
       std::cerr << "Error: invalid scale\n";
-      for (std::size_t i = 0; i < kShapeCount; ++i)
+      for (std::size_t i = 0; i < shape_count; ++i)
       {
         delete shapes[i];
       }
       return 1;
     }
 
-    scaleShapes(shapes, kShapeCount, {x, y}, k);
-    printShapes(shapes, kShapeCount, std::cout);
+    scaleShapes(shapes, shape_count, point_t{x, y}, coefficient);
+    printShapes(shapes, shape_count, std::cout);
   }
   catch (const std::exception &e)
   {
     std::cerr << e.what() << '\n';
-    for (std::size_t i = 0; i < kShapeCount; ++i)
+    for (std::size_t i = 0; i < shape_count; ++i)
     {
       delete shapes[i];
     }
     return 1;
   }
 
-  for (std::size_t i = 0; i < kShapeCount; ++i)
+  for (std::size_t i = 0; i < shape_count; ++i)
   {
     delete shapes[i];
   }

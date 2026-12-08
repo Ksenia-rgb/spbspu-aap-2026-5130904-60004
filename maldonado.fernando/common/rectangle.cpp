@@ -1,12 +1,13 @@
 #include "rectangle.hpp"
 #include "base-types.hpp"
+#include "shape.hpp"
 #include <stdexcept>
 
 namespace maldonado
 {
   namespace
   {
-    constexpr double kZero = 0.0;
+    const double k_zero = 0.0;
   }
 
   Rectangle::Rectangle(double width, double height, const point_t &pos):
@@ -14,7 +15,7 @@ namespace maldonado
     height_(height),
     pos_(pos)
   {
-    if (width_ <= kZero || height_ <= kZero)
+    if (width_ <= k_zero || height_ <= k_zero)
     {
       throw std::invalid_argument("invalid rectangle");
     }
@@ -43,11 +44,16 @@ namespace maldonado
 
   void Rectangle::scale(double k)
   {
-    if (k <= kZero)
+    if (k <= k_zero)
     {
       throw std::invalid_argument("invalid scale");
     }
     width_ *= k;
     height_ *= k;
+  }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }
