@@ -1,83 +1,74 @@
 #include <iostream>
-#include <new>
 #include <cstddef>
+#include <new>
+#include <utility>
+#include <exception>
 
-namespace serdyukov {
-  void compressString(const char* input, char* output);
-  constexpr int total_values = 256;
-}
+#include "String.hpp"
+#include "StringInput.hpp"
+#include "CompressString.hpp"
 
 int main()
 {
-  char* str = nullptr;
-  size_t size = 1;
-  char ch = '0';
-  try {
-    while (true) {
-      if (!(std::cin.get(ch))) {
-        std::cerr << "Can't handle input data\n";
-        return 1;
-      }
-      if (ch == '\n') {
-        if (str == nullptr) {
-          std::cerr << "Empty line\n";
-          return 1;
+  serdyukov::String* words = nullptr;
+  serdyukov::String* results = nullptr;
+  std::size_t word_count = 0;
+  bool finished = false;
+  try
+  {
+    serdyukov::String word;
+    while (!finished)
+    {
+      serdyukov::getline(std::cin, word, serdyukov::isSpace, finished);
+      if (word.size() > 0)
+      {
+        serdyukov::String* const new_words = new serdyukov::String[word_count + 1];
+
+        for (std::size_t i = 0; i < word_count; ++i)
+        {
+          new_words[i] = words[i];
         }
-        break;
+        new_words[word_count] = word;
+
+        delete[] words;
+        words = new_words;
+
+        ++word_count;
       }
-
-      char* const temp = new char[size + 1];
-
-      for (size_t i = 0; i < size - 1; ++i) {
-        temp[i] = str[i];
+    }
+    results = new serdyukov::String[word_count];
+    for (std::size_t i = 0; i < word_count; ++i)
+    {
+      serdyukov::compressString(words[i], results[i]);
+    }
+    for (std::size_t i = 0; i < word_count; ++i)
+    {
+      if (results[i].size() == 0)
+      {
+        std::cout << "No repeated chars\n";
       }
-
-      temp[size - 1] = ch;
-      temp[size] = '\0';
-
-      delete[] str;
-      str = temp;
-      ++size;
-    }
-    char* result = new char[size + 1];
-    serdyukov::compressString(str, result);
-    if (result[0] == '\0') {
-      std::cout << "No repeated chars\n";
-    } else {
-      std::cout << result << '\n';
+      else
+      {
+        std::cout << results[i] << '\n';
+      }
     }
 
-    delete[] result;
-    delete[] str;
-    result = nullptr;
-    str = nullptr;
+    delete[] results;
+    delete[] words;
     return 0;
-  } catch (const std::bad_alloc&) {
-    std::cerr << "Can't handle memory\n";
+  }
+  catch (const std::bad_alloc&)
+  {
+    delete[] results;
+    delete[] words;
+    std::cerr << "Bad memory allocation\n";
+    return 1;
+  }
+  catch (const std::exception& e)
+  {
+    std::cerr << e.what() << '\n';
+    delete[] words;
+    delete[] results;
     return 1;
   }
 }
-
-void serdyukov::compressString(const char* input, char* output)
-{
-  int frequency[serdyukov::total_values] = {0};
-  size_t i = 0;
-  while (input[i] != '\0') {
-    const unsigned char ch = static_cast< unsigned char >(input[i]);
-    frequency[ch]++;
-    ++i;
-  }
-  i = 0;
-  int j = 0;
-  while (input[i] != '\0') {
-    const unsigned char ch = static_cast< unsigned char >(input[i]);
-    if (frequency[ch] > 1) {
-      frequency[ch] = 1;
-      output[j] = input[i];
-      j++;
-    }
-    i++;
-  }
-  output[j] = '\0';
-}
-
