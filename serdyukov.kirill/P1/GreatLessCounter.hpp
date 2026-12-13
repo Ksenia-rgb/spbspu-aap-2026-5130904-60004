@@ -1,4 +1,3 @@
-
 #ifndef GREAT_LESS_COUNTER_HPP
 #define GREAT_LESS_COUNTER_HPP
 

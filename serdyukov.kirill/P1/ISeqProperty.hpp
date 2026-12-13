@@ -1,4 +1,3 @@
-
 #ifndef ISEQ_PROPERTY_HPP
 #define ISEQ_PROPERTY_HPP
 
