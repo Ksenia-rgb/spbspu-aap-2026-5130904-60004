@@ -1,6 +1,6 @@
 
-#ifndef I_SEQ_PROPERTY_HPP
-#define I_SEQ_PROPERTY_HPP
+#ifndef ISEQ_PROPERTY_HPP
+#define ISEQ_PROPERTY_HPP
 
 #include <cstddef>
 
