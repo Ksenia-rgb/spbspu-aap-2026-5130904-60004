@@ -5,6 +5,11 @@ Rectangle::Rectangle(double w, double h, point_t p):
   rect_{w, h, p}
 {}
 
+Shape* Rectangle::clone()
+{
+  return new Rectangle(*this);
+}
+
 double Rectangle::getArea()
 {
   return rect_.width * rect_.height;

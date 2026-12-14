@@ -6,6 +6,11 @@ Diamond::Diamond(double d1, double d2, point_t p):
   center_(p)
 {}
 
+Shape* Diamond::clone()
+{
+  return new Diamond(*this);
+}
+
 double Diamond::getArea()
 {
   const double half = 2.0;
@@ -33,4 +38,3 @@ void Diamond::scale(double coeff)
   d1_ *= coeff;
   d2_ *= coeff;
 }
-

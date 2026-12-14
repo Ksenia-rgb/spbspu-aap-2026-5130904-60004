@@ -1,9 +1,9 @@
 #include <iostream>
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "xquare.hpp"
-#include "diamond.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
+#include "../common/diamond.hpp"
 
 namespace ganev
 {

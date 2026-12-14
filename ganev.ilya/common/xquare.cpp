@@ -3,3 +3,9 @@
 Xquare::Xquare(double d, point_t p):
   Diamond(d, d, p)
 {}
+
+Shape* Xquare::clone()
+{
+  return new Xquare(*this);
+}
+

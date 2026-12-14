@@ -6,6 +6,7 @@ class Xquare: public Diamond
 {
 public:
   Xquare(double d, point_t p);
+  Shape* clone() override;
 };
 
 #endif
