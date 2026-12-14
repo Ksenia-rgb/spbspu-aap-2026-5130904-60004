@@ -1,9 +1,9 @@
-#include <bubble.hpp>
+#include "../common/bubble.hpp"
 #include <cstddef>
 #include <iostream>
-#include <rectangle.hpp>
-#include <ring.hpp>
-#include <shape-utils.hpp>
+#include "../common/rectangle.hpp"
+#include "../common/ring.hpp"
+#include "../common/shape-utils.hpp"
 #include <stdexcept>
 #include "composite-shape.hpp"
 
