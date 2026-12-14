@@ -1,5 +1,6 @@
 
 #include "CompositeShape.hpp"
+#include "PolymorphicCompositeShape.hpp"
 #include "../common/Rectangle.hpp"
 #include "../common/Concave.hpp"
 #include "../common/Complexquad.hpp"
@@ -27,7 +28,7 @@ namespace serdyukov
   constexpr double two_thirds_turn = 4.0 / 3.0;
   constexpr double quarter_turn = 1.0 / 2.0;
 
-  constexpr std::size_t figure_count = 3;
+  constexpr std::size_t figure_count = 4;
   constexpr std::size_t reserve_capacity = 10;
 
   void printShape(const Shape& shape);
@@ -55,14 +56,25 @@ int main()
         serdyukov::unit_distance, serdyukov::unit_distance, serdyukov::unit_distance, 0.0,
         pi * serdyukov::quarter_turn);
 
+    serdyukov::PolymorphicCompositeShape inner_composite;
+    inner_composite.append(concave);
+    inner_composite.append(complexquad);
+
+    serdyukov::PolymorphicCompositeShape outer_composite;
+    outer_composite.append(rectangle);
+    outer_composite.append(concave);
+    outer_composite.append(inner_composite);
+
     serdyukov::CompositeShape composite;
 
     composite.append(rectangle);
     composite.append(concave);
     composite.preappend(complexquad);
+    composite.append(outer_composite);
 
-    serdyukov::point_t centers[serdyukov::figure_count] = {{serdyukov::complexquad_center_x, 0.0},
-        {serdyukov::rectangle_center_x, serdyukov::rectangle_center_y}, {serdyukov::concave_center_x, 0.0}};
+    serdyukov::point_t centers[serdyukov::figure_count]
+        = {{serdyukov::complexquad_center_x, 0.0}, {serdyukov::rectangle_center_x, serdyukov::rectangle_center_y},
+            {serdyukov::concave_center_x, 0.0}, outer_composite.getFrameRect().pos};
 
     std::cout << "Initial composite:\n";
     serdyukov::printComposite(composite);

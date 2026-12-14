@@ -1,6 +1,7 @@
 #include "CompositeShape.hpp"
 #include <stdexcept>
 #include <limits>
+#include <utility>
 #include <algorithm>
 
 namespace serdyukov
@@ -108,14 +109,13 @@ namespace serdyukov
     {
       throw std::length_error("CompositeShape is too large");
     }
-
-    Shape* const new_shape = shape.clone();
-
     if (size_ == capacity_)
     {
       const std::size_t new_capacity = capacity_ + 1;
       reserve(new_capacity);
     }
+
+    Shape* const new_shape = shape.clone();
 
     for (std::size_t i = size_; i > index; --i)
     {
@@ -131,6 +131,13 @@ namespace serdyukov
     insert(0, shape);
   }
 
+  CompositeShape CompositeShape::preappend(const Shape& shape) const
+  {
+    CompositeShape result(*this);
+    result.preappend(shape);
+    return result;
+  }
+
   void CompositeShape::preappend(const Shape* shape)
   {
     if (shape == nullptr)
@@ -140,9 +147,83 @@ namespace serdyukov
     preappend(*shape);
   }
 
+  CompositeShape CompositeShape::preappend(const Shape* shape) const
+  {
+    if (shape == nullptr)
+    {
+      throw std::invalid_argument("Cannot add nullptr");
+    }
+
+    CompositeShape copy(*this);
+    copy.preappend(*shape);
+    return copy;
+  }
+
+  void CompositeShape::preappend(const CompositeShape& other)
+  {
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::logic_error("Too large CompositeShape");
+    }
+    CompositeShape copy(other);
+    preappend(std::move(copy));
+    return;
+  }
+
+  CompositeShape CompositeShape::preappend(const CompositeShape& other) const
+  {
+    CompositeShape copy(*this);
+    copy.preappend(other);
+    return copy;
+  }
+
+  void CompositeShape::preappend(CompositeShape&& other)
+  {
+    if (this == &other)
+    {
+      return;
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    reserve(size_ + other.size_);
+
+    for (std::size_t i = size_; i > 0; --i)
+    {
+      shapes_[i + other.size_ - 1] = shapes_[i - 1];
+    }
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      shapes_[i] = other.shapes_[i];
+    }
+    size_ += other.size_;
+
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+  }
+
+  CompositeShape CompositeShape::preappend(CompositeShape&& other) const
+  {
+    CompositeShape result(*this);
+    result.preappend(std::move(other));
+    return result;
+  }
+
   void CompositeShape::append(const Shape& shape)
   {
     insert(size_, shape);
+  }
+
+  CompositeShape CompositeShape::append(const Shape& shape) const
+  {
+    CompositeShape result(*this);
+    result.append(shape);
+    return result;
   }
 
   void CompositeShape::append(const Shape* shape)
@@ -155,9 +236,81 @@ namespace serdyukov
     append(*shape);
   }
 
+  CompositeShape CompositeShape::append(const Shape* shape) const
+  {
+    if (shape == nullptr)
+    {
+      throw std::invalid_argument("Cannot add a null shape");
+    }
+    CompositeShape result(*this);
+    result.append(*shape);
+    return result;
+  }
+
+  void CompositeShape::append(const CompositeShape& other)
+  {
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+    const std::size_t size = other.size_;
+    reserve(size_ + size);
+    for (std::size_t i = 0; i < size; ++i)
+    {
+      append(*other.shapes_[i]);
+    }
+  }
+
+  CompositeShape CompositeShape::append(const CompositeShape& other) const
+  {
+    CompositeShape result(*this);
+    result.append(other);
+    return result;
+  }
+
+  void CompositeShape::append(CompositeShape&& other)
+  {
+    if (this == &other)
+    {
+      return;
+    }
+
+    if (other.size_ > std::numeric_limits< std::size_t >::max() - size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    reserve(size_ + other.size_);
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      shapes_[size_ + i] = other.shapes_[i];
+    }
+
+    size_ += other.size_;
+    other.size_ = 0;
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.capacity_ = 0;
+  }
+
+  CompositeShape CompositeShape::append(CompositeShape&& other) const
+  {
+    CompositeShape result(*this);
+    result.append(std::move(other));
+    return result;
+  }
+
   void CompositeShape::add(std::size_t index, const Shape& shape)
   {
     insert(index, shape);
+  }
+
+  CompositeShape CompositeShape::add(std::size_t index, const Shape& shape) const
+  {
+    CompositeShape copy(*this);
+    copy.add(index, shape);
+    return copy;
   }
 
   void CompositeShape::add(std::size_t index, const Shape* shape)
@@ -168,6 +321,764 @@ namespace serdyukov
     }
 
     add(index, *shape);
+  }
+
+  CompositeShape CompositeShape::add(std::size_t index, const Shape* shape) const
+  {
+    if (shape == nullptr)
+    {
+      throw std::invalid_argument("Cannot add a null shape");
+    }
+    CompositeShape copy(*this);
+    copy.add(index, *shape);
+    return copy;
+  }
+
+  void CompositeShape::add(std::size_t index, const CompositeShape& other)
+  {
+    CompositeShape copy(other);
+    add(index, std::move(copy));
+  }
+
+  CompositeShape CompositeShape::add(std::size_t index, const CompositeShape& other) const
+  {
+    CompositeShape result(*this);
+    result.add(index, other);
+    return result;
+  }
+
+  void CompositeShape::add(std::size_t index, CompositeShape&& other)
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("Index is out of range");
+    }
+    if (this == &other)
+    {
+      return;
+    }
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+    reserve(size_ + other.size_);
+
+    for (std::size_t i = size_; i > index; --i)
+    {
+      shapes_[i + other.size_ - 1] = shapes_[i - 1];
+    }
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      shapes_[i + index] = other.shapes_[i];
+    }
+
+    size_ += other.size_;
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+  }
+
+  CompositeShape CompositeShape::add(std::size_t index, CompositeShape&& other) const
+  {
+    CompositeShape result(*this);
+    result.add(index, std::move(other));
+    return result;
+  }
+
+  std::size_t CompositeShape::merge()
+  {
+    std::size_t duplicates = 0;
+    std::size_t unique_size = 0;
+
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      bool duplicate = false;
+
+      for (std::size_t j = 0; j < unique_size; ++j)
+      {
+        if (shapes_[j] == shapes_[i])
+        {
+          duplicate = true;
+          break;
+        }
+      }
+
+      if (duplicate)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        shapes_[unique_size] = shapes_[i];
+        ++unique_size;
+      }
+    }
+
+    for (std::size_t i = unique_size; i < size_; ++i)
+    {
+      shapes_[i] = nullptr;
+    }
+
+    size_ = unique_size;
+    return duplicates;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::merge() const
+  {
+    CompositeShape result;
+    result.reserve(size_);
+
+    std::size_t duplicates = 0;
+
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      bool duplicate = false;
+
+      for (std::size_t j = 0; j < i; ++j)
+      {
+        if (shapes_[j] == shapes_[i])
+        {
+          duplicate = true;
+          break;
+        }
+      }
+
+      if (duplicate)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        result.append(*shapes_[i]);
+      }
+    }
+
+    return std::make_pair(std::move(result), duplicates);
+  }
+
+  std::size_t CompositeShape::merge(const Shape& shape)
+  {
+    if (containsAddress(&shape))
+    {
+      return 1;
+    }
+
+    append(shape);
+    return 0;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::merge(const Shape& shape) const
+  {
+    CompositeShape result(*this);
+
+    if (containsAddress(&shape))
+    {
+      return std::make_pair(std::move(result), std::size_t{1});
+    }
+
+    result.append(shape);
+
+    return std::make_pair(std::move(result), std::size_t{0});
+  }
+
+  std::size_t CompositeShape::merge(const CompositeShape& other)
+  {
+    if (this == &other)
+    {
+      return size_;
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      const Shape* const shape = other.shapes_[i];
+      bool duplicate = containsAddress(shape);
+
+      for (std::size_t j = 0; j < i && !duplicate; ++j)
+      {
+        if (other.shapes_[j] == shape)
+        {
+          duplicate = true;
+        }
+      }
+
+      if (duplicate)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        append(*shape);
+      }
+    }
+
+    return duplicates;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::merge(const CompositeShape& other) const
+  {
+    CompositeShape result(*this);
+
+    if (this == &other)
+    {
+      return std::make_pair(std::move(result), size_);
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    result.reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      bool duplicate = containsAddress(other.shapes_[i]);
+
+      for (std::size_t j = 0; j < i && !duplicate; ++j)
+      {
+        if (other.shapes_[j] == other.shapes_[i])
+        {
+          duplicate = true;
+        }
+      }
+
+      if (duplicate)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        result.append(*other.shapes_[i]);
+      }
+    }
+
+    return std::make_pair(std::move(result), duplicates);
+  }
+
+  std::size_t CompositeShape::merge(CompositeShape&& other)
+  {
+    if (this == &other)
+    {
+      return size_;
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      if (containsAddress(other.shapes_[i]))
+      {
+        ++duplicates;
+      }
+      else
+      {
+        shapes_[size_] = other.shapes_[i];
+        ++size_;
+      }
+    }
+
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+
+    return duplicates;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::merge(CompositeShape&& other) const
+  {
+    if (this == &other)
+    {
+      return std::make_pair(CompositeShape(*this), size_);
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    CompositeShape result(*this);
+    result.reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      if (containsAddress(other.shapes_[i]) || result.containsAddress(other.shapes_[i]))
+      {
+        ++duplicates;
+      }
+      else
+      {
+        result.shapes_[result.size_] = other.shapes_[i];
+        ++result.size_;
+      }
+    }
+
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+
+    return std::make_pair(std::move(result), duplicates);
+  }
+
+  std::size_t CompositeShape::premerge(const Shape& shape)
+  {
+    if (containsAddress(&shape))
+    {
+      return 1;
+    }
+
+    preappend(shape);
+    return 0;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::premerge(const Shape& shape) const
+  {
+    CompositeShape result(*this);
+
+    if (containsAddress(&shape))
+    {
+      return std::make_pair(std::move(result), std::size_t{1});
+    }
+
+    result.preappend(shape);
+
+    return std::make_pair(std::move(result), std::size_t{0});
+  }
+
+  std::size_t CompositeShape::premerge(const CompositeShape& other)
+  {
+    if (this == &other)
+    {
+      return size_;
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+    std::size_t inserted = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      const Shape* const shape = other.shapes_[i];
+      bool duplicate = containsAddress(shape);
+
+      for (std::size_t j = 0; j < i && !duplicate; ++j)
+      {
+        if (other.shapes_[j] == shape)
+        {
+          duplicate = true;
+        }
+      }
+
+      if (duplicate)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        add(inserted, *shape);
+        ++inserted;
+      }
+    }
+
+    return duplicates;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::premerge(const CompositeShape& other) const
+  {
+    CompositeShape result(*this);
+
+    if (this == &other)
+    {
+      return std::make_pair(std::move(result), size_);
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    result.reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+    std::size_t inserted = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      const Shape* const shape = other.shapes_[i];
+      bool duplicate = containsAddress(shape);
+
+      for (std::size_t j = 0; j < i; ++j)
+      {
+        if (other.shapes_[j] == shape)
+        {
+          duplicate = true;
+          break;
+        }
+      }
+
+      if (duplicate)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        result.add(inserted, *shape);
+        ++inserted;
+      }
+    }
+
+    return std::make_pair(std::move(result), duplicates);
+  }
+
+  std::size_t CompositeShape::premerge(CompositeShape&& other)
+  {
+    if (this == &other)
+    {
+      return size_;
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+    std::size_t inserted = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape* const shape = other.shapes_[i];
+
+      if (containsAddress(shape))
+      {
+        ++duplicates;
+      }
+      else
+      {
+        for (std::size_t j = size_; j > inserted; --j)
+        {
+          shapes_[j] = shapes_[j - 1];
+        }
+
+        shapes_[inserted] = shape;
+        ++size_;
+        ++inserted;
+      }
+    }
+
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+
+    return duplicates;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::premerge(CompositeShape&& other) const
+  {
+    if (this == &other)
+    {
+      return std::make_pair(CompositeShape(*this), size_);
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    CompositeShape result(*this);
+    result.reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+    std::size_t inserted = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape* const shape = other.shapes_[i];
+
+      if (containsAddress(shape) || result.containsAddress(shape))
+      {
+        ++duplicates;
+      }
+      else
+      {
+        for (std::size_t j = result.size_; j > inserted; --j)
+        {
+          result.shapes_[j] = result.shapes_[j - 1];
+        }
+
+        result.shapes_[inserted] = shape;
+        ++result.size_;
+        ++inserted;
+      }
+    }
+
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+
+    return std::make_pair(std::move(result), duplicates);
+  }
+
+  std::size_t CompositeShape::mergeAt(std::size_t index, const Shape& shape)
+  {
+    if (containsAddress(&shape))
+    {
+      return 1;
+    }
+
+    add(index, shape);
+    return 0;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::mergeAt(std::size_t index, const Shape& shape) const
+  {
+    CompositeShape result(*this);
+
+    if (containsAddress(&shape))
+    {
+      return std::make_pair(std::move(result), std::size_t{1});
+    }
+
+    result.add(index, shape);
+
+    return std::make_pair(std::move(result), std::size_t{0});
+  }
+
+  std::size_t CompositeShape::mergeAt(std::size_t index, const CompositeShape& other)
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("CompositeShape index out of range");
+    }
+
+    if (this == &other)
+    {
+      return size_;
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+    std::size_t inserted = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      const Shape* const shape = other.shapes_[i];
+      bool duplicate = containsAddress(shape);
+
+      for (std::size_t j = 0; j < i; ++j)
+      {
+        if (other.shapes_[j] == shape)
+        {
+          duplicate = true;
+          break;
+        }
+      }
+
+      if (duplicate)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        add(index + inserted, *shape);
+        ++inserted;
+      }
+    }
+
+    return duplicates;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::mergeAt(std::size_t index, const CompositeShape& other) const
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("CompositeShape index out of range");
+    }
+
+    CompositeShape result(*this);
+
+    if (this == &other)
+    {
+      return std::make_pair(std::move(result), size_);
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    result.reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+    std::size_t inserted = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      const Shape* const shape = other.shapes_[i];
+      bool duplicate = containsAddress(shape);
+
+      for (std::size_t j = 0; j < i && !duplicate; ++j)
+      {
+        if (other.shapes_[j] == shape)
+        {
+          duplicate = true;
+        }
+      }
+
+      if (duplicate)
+      {
+        ++duplicates;
+      }
+      else
+      {
+        result.add(index + inserted, *shape);
+        ++inserted;
+      }
+    }
+
+    return std::make_pair(std::move(result), duplicates);
+  }
+
+  std::size_t CompositeShape::mergeAt(std::size_t index, CompositeShape&& other)
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("CompositeShape index out of range");
+    }
+
+    if (this == &other)
+    {
+      return size_;
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+    std::size_t inserted = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape* const shape = other.shapes_[i];
+
+      if (containsAddress(shape))
+      {
+        ++duplicates;
+      }
+      else
+      {
+        for (std::size_t j = size_; j > index + inserted; --j)
+        {
+          shapes_[j] = shapes_[j - 1];
+        }
+
+        shapes_[index + inserted] = shape;
+        ++size_;
+        ++inserted;
+      }
+    }
+
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+
+    return duplicates;
+  }
+
+  std::pair< CompositeShape, std::size_t > CompositeShape::mergeAt(std::size_t index, CompositeShape&& other) const
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("CompositeShape index out of range");
+    }
+
+    if (this == &other)
+    {
+      return std::make_pair(CompositeShape(*this), size_);
+    }
+
+    if (size_ > std::numeric_limits< std::size_t >::max() - other.size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+
+    CompositeShape result(*this);
+    result.reserve(size_ + other.size_);
+
+    std::size_t duplicates = 0;
+    std::size_t inserted = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape* const shape = other.shapes_[i];
+
+      if (containsAddress(shape) || result.containsAddress(shape))
+      {
+        ++duplicates;
+      }
+      else
+      {
+        for (std::size_t j = result.size_; j > index + inserted; --j)
+        {
+          result.shapes_[j] = result.shapes_[j - 1];
+        }
+
+        result.shapes_[index + inserted] = shape;
+        ++result.size_;
+        ++inserted;
+      }
+    }
+
+    delete[] other.shapes_;
+    other.shapes_ = nullptr;
+    other.size_ = 0;
+    other.capacity_ = 0;
+
+    return std::make_pair(std::move(result), duplicates);
   }
 
   Shape& CompositeShape::first()
@@ -438,5 +1349,18 @@ namespace serdyukov
     }
 
     size_ = 0;
+  }
+
+  bool CompositeShape::containsAddress(const Shape* shape) const noexcept
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (shapes_[i] == shape)
+      {
+        return true;
+      }
+    }
+
+    return false;
   }
 }
