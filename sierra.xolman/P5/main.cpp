@@ -1,24 +1,13 @@
-#include <algorithm>
+#include <bubble.hpp>
 #include <cstddef>
 #include <iostream>
+#include <rectangle.hpp>
+#include <ring.hpp>
+#include <shape-utils.hpp>
 #include <stdexcept>
-#include "bubble.hpp"
-#include "rectangle.hpp"
-#include "ring.hpp"
 
 namespace sierra
 {
-  void scaleFromPoint(Shape& shape, point_t point, double k)
-  {
-    const point_t before = shape.getFrameRect().pos;
-    shape.move(point);
-    const point_t after = shape.getFrameRect().pos;
-    const double dx = before.x - after.x;
-    const double dy = before.y - after.y;
-    shape.scale(k);
-    shape.move(dx * k, dy * k);
-  }
-
   void scaleAll(Shape** shapes, size_t count, point_t point, double k)
   {
     for (size_t i = 0; i < count; ++i)
@@ -27,44 +16,23 @@ namespace sierra
     }
   }
 
-  rectangle_t getCommonFrame(Shape** shapes, size_t count)
-  {
-    rectangle_t frame = shapes[0]->getFrameRect();
-    double left = frame.pos.x - frame.width / 2;
-    double right = frame.pos.x + frame.width / 2;
-    double bottom = frame.pos.y - frame.height / 2;
-    double top = frame.pos.y + frame.height / 2;
-    for (size_t i = 1; i < count; ++i)
-    {
-      frame = shapes[i]->getFrameRect();
-      left = std::min(left, frame.pos.x - frame.width / 2);
-      right = std::max(right, frame.pos.x + frame.width / 2);
-      bottom = std::min(bottom, frame.pos.y - frame.height / 2);
-      top = std::max(top, frame.pos.y + frame.height / 2);
-    }
-    return {right - left, top - bottom, {(left + right) / 2, (bottom + top) / 2}};
-  }
-
-  void printFrame(std::ostream& out, rectangle_t frame)
-  {
-    out << "width " << frame.width << ", height " << frame.height;
-    out << ", center (" << frame.pos.x << ", " << frame.pos.y << ")";
-  }
-
   void printShapes(std::ostream& out, Shape** shapes, size_t count)
   {
     double sum = 0.0;
+    rectangle_t total = shapes[0]->getFrameRect();
     for (size_t i = 0; i < count; ++i)
     {
       const double area = shapes[i]->getArea();
+      const rectangle_t frame = shapes[i]->getFrameRect();
       sum += area;
+      total = joinFrames(total, frame);
       out << "Shape " << i + 1 << ": area " << area << ", frame: ";
-      printFrame(out, shapes[i]->getFrameRect());
+      printFrame(out, frame);
       out << "\n";
     }
     out << "Total area: " << sum << "\n";
     out << "Total frame: ";
-    printFrame(out, getCommonFrame(shapes, count));
+    printFrame(out, total);
     out << "\n";
   }
 
