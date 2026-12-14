@@ -19,7 +19,7 @@ namespace ermolaeva {
     if (other.size_ == 0) {
       return;
     }
-    Shape **arr = new Shape *[other.size_];
+    Shape **const arr = new Shape *[other.size_];
     size_t i = 0;
     try {
       for (; i < other.size_; ++i) {
@@ -79,7 +79,7 @@ namespace ermolaeva {
       throw std::out_of_range("CompositeShape::add: index out of range");
     }
     std::unique_ptr< Shape > copy(shape.clone());
-    Shape **arr = new Shape *[size_ + 1];
+    Shape **const arr = new Shape *[size_ + 1];
     for (size_t i = 0; i < index; ++i) {
       arr[i] = shapes_[i];
     }
@@ -144,7 +144,7 @@ namespace ermolaeva {
     if (index >= size_) {
       throw std::out_of_range("CompositeShape::remove: index out of range");
     }
-    Shape **arr = (size_ > 1) ? new Shape *[size_ - 1] : nullptr;
+    Shape **const arr = (size_ > 1) ? new Shape *[size_ - 1] : nullptr;
     for (size_t i = 0; i < index; ++i) {
       arr[i] = shapes_[i];
     }

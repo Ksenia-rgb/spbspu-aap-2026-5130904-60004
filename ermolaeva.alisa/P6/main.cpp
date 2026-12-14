@@ -34,25 +34,31 @@ namespace {
 int main()
 {
   using namespace ermolaeva;
+  const point_t rect_pos = {1.0, 1.0};
+  const double rect_width = 4.0;
+  const double rect_height = 2.0;
+  const point_t circle_pos = {5.0, 5.0};
+  const double circle_radius = 2.0;
+  const point_t diamond_pos = {0.0, -4.0};
+  const double diamond_hor = 6.0;
+  const double diamond_ver = 4.0;
 
   CompositeShape shapes;
   try {
-    Rectangle rect1(point_t{1.0, 1.0}, 4.0, 2.0);
-    Rectangle rect2(point_t{-2.0, 0.0}, 3.0, 3.0);
-    Circle circle(point_t{5.0, 5.0}, 2.0);
-    Diamond diamond(point_t{0.0, -4.0}, 6.0, 4.0);
+    const Rectangle rect1(rect_pos, rect_width, rect_height);
+    const Circle circle(circle_pos, circle_radius);
+    const Diamond diamond(diamond_pos, diamond_hor, diamond_ver);
 
-    shapes.append(rect1);
     shapes.append(circle);
     shapes.preappend(diamond);
-    shapes.add(1, rect2);
+    shapes.add(1, rect1);
   } catch (const std::exception &e) {
     std::cerr << "error: " << e.what() << '\n';
     return 1;
   }
 
   CompositeShape copy(shapes);
-  CompositeShape moved(std::move(copy));
+  const CompositeShape moved(std::move(copy));
   shapes = moved;
 
   std::cout << "Before scaling:\n";

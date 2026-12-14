@@ -6,16 +6,16 @@
 namespace ermolaeva {
   rectangle_t unionFrame(const rectangle_t &a, const rectangle_t &b)
   {
-    const double left = std::min(a.pos.x - a.width / 2.0, b.pos.x - b.width / 2.0);
-    const double right = std::max(a.pos.x + a.width / 2.0, b.pos.x + b.width / 2.0);
-    const double bottom = std::min(a.pos.y - a.height / 2.0, b.pos.y - b.height / 2.0);
-    const double top = std::max(a.pos.y + a.height / 2.0, b.pos.y + b.height / 2.0);
+    const double left = std::min(a.pos.x - a.width / 2, b.pos.x - b.width / 2);
+    const double right = std::max(a.pos.x + a.width / 2, b.pos.x + b.width / 2);
+    const double bottom = std::min(a.pos.y - a.height / 2, b.pos.y - b.height / 2);
+    const double top = std::max(a.pos.y + a.height / 2, b.pos.y + b.height / 2);
 
     rectangle_t result;
     result.width = right - left;
     result.height = top - bottom;
-    result.pos.x = (left + right) / 2.0;
-    result.pos.y = (bottom + top) / 2.0;
+    result.pos.x = (left + right) / 2;
+    result.pos.y = (bottom + top) / 2;
     return result;
   }
 
