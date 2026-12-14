@@ -20,6 +20,7 @@ namespace anikina
     void move(const point_t & new_pos) override;
     void move(double dx, double dy) override;
     void scale(double scale_coefficient) override;
+    Shape * clone() const override;
   };
 }
 

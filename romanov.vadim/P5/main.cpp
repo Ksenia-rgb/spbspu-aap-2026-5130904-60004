@@ -1,26 +1,15 @@
 #include <iostream>
 #include <limits>
-#include "Rectangle.hpp"
-#include "Complexquad.hpp"
-#include "Polygon.hpp"
+#include "../common/constants.hpp"
+#include "../common/Rectangle.hpp"
+#include "../common/Complexquad.hpp"
+#include "../common/Polygon.hpp"
 
 namespace romanov
 {
-
   void scaleRelativeToPoint(Shape* shape, const point_t& p, double k);
   void printInfo(Shape** shapes, unsigned int count);
   void freeShapes(Shape** shapes, unsigned int count);
-  const double k2 = 2.0;
-  const double k3 = 3.0;
-  const double k4 = 4.0;
-  const double k15 = 1.5;
-  const double k0 = 0.0;
-  const double k1 = 1.0;
-  const double k5 = 5.0;
-  const unsigned int kShpsCnt = 4;
-  const unsigned int kRctPints = 4;
-  const unsigned int kPlgnPnts = 5;
-
 }
 using namespace romanov;
 

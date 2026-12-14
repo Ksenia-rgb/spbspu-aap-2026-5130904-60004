@@ -1,9 +1,9 @@
 #include <cstddef>
 #include <exception>
 #include <iostream>
-#include "rectangle.hpp"
-#include "regular.hpp"
-#include "square.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/regular.hpp"
+#include "../common/square.hpp"
 
 namespace maksimov
 {
@@ -51,8 +51,8 @@ namespace maksimov
 
   static void printRect(const rectangle_t& frame)
   {
-    std::cout << "Center (" << frame.pos.x << "; " << frame.pos.y << "), "
-              << "width " << frame.width << ", height " << frame.height;
+    std::cout << "Center (" << frame.pos.x << "; " << frame.pos.y << "), " << "width " << frame.width << ", height "
+              << frame.height;
   }
 
   static void printInfo(const shape_entry_t* entries, std::size_t count)
