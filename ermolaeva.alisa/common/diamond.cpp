@@ -1,15 +1,13 @@
 #include "diamond.hpp"
 #include <stdexcept>
 
-namespace ermolaeva
-{
+namespace ermolaeva {
   Diamond::Diamond(const point_t & center, double hor_diag, double ver_diag):
     center_(center),
     hor_diag_(hor_diag),
     ver_diag_(ver_diag)
   {
-    if (hor_diag <= 0.0 || ver_diag <= 0.0)
-    {
+    if (hor_diag <= 0.0 || ver_diag <= 0.0) {
       throw std::invalid_argument("diagonals must be positive");
     }
   }
@@ -37,11 +35,16 @@ namespace ermolaeva
 
   void Diamond::scale(double k)
   {
-    if (k <= 0.0)
-    {
+    if (k <= 0.0) {
       throw std::invalid_argument("scale factor must be positive");
     }
     hor_diag_ *= k;
     ver_diag_ *= k;
   }
+
+  Shape * Diamond::clone() const
+  {
+    return new Diamond(*this);
+  }
+
 }

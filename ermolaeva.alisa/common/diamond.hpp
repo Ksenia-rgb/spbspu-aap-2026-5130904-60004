@@ -1,22 +1,22 @@
-#ifndef CIRCLE_HPP
-#define CIRCLE_HPP
+#ifndef DIAMOND_HPP
+#define DIAMOND_HPP
 
 #include "shape.hpp"
 
-namespace ermolaeva
-{
-  class Circle: public Shape
-  {
+namespace ermolaeva {
+  class Diamond: public Shape {
   public:
-    Circle(const point_t & center, double radius);
+    Diamond(const point_t & center, double hor_diag, double ver_diag);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape * clone() const override;
   private:
     point_t center_;
-    double radius_;
+    double hor_diag_;
+    double ver_diag_;
   };
 }
 

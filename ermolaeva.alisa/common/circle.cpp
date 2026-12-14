@@ -2,14 +2,12 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace ermolaeva
-{
+namespace ermolaeva {
   Circle::Circle(const point_t & center, double radius):
     center_(center),
     radius_(radius)
   {
-    if (radius <= 0.0)
-    {
+    if (radius <= 0.0) {
       throw std::invalid_argument("radius must be positive");
     }
   }
@@ -37,10 +35,14 @@ namespace ermolaeva
 
   void Circle::scale(double k)
   {
-    if (k <= 0.0)
-    {
+    if (k <= 0.0) {
       throw std::invalid_argument("scale factor must be positive");
     }
     radius_ *= k;
+  }
+
+  Shape * Circle::clone() const
+  {
+    return new Circle(*this);
   }
 }

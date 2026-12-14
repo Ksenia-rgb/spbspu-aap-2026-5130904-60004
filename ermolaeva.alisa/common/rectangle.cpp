@@ -1,15 +1,13 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
-namespace ermolaeva
-{
+namespace ermolaeva {
   Rectangle::Rectangle(const point_t & pos, double width, double height):
     pos_(pos),
     width_(width),
     height_(height)
   {
-    if (width <= 0.0 || height <= 0.0)
-    {
+    if (width <= 0.0 || height <= 0.0) {
       throw std::invalid_argument("rectangle sides must be positive");
     }
   }
@@ -37,11 +35,16 @@ namespace ermolaeva
 
   void Rectangle::scale(double k)
   {
-    if (k <= 0.0)
-    {
+    if (k <= 0.0) {
       throw std::invalid_argument("scale factor must be positive");
     }
     width_ *= k;
     height_ *= k;
   }
+
+  Shape * Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+
 }
