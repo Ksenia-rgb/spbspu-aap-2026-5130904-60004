@@ -6,11 +6,9 @@
 #include "shape-utils.hpp"
 
 namespace {
-  bool areCrossing(
-    const alekseev::point_t & a,
-    const alekseev::point_t & b,
-    const alekseev::point_t & c,
-    const alekseev::point_t & d)
+  using alekseev::point_t;
+
+  bool areCrossing(const point_t & a, const point_t & b, const point_t & c, const point_t & d)
   {
     const double o1 = alekseev::crossProduct(a, b, c);
     const double o2 = alekseev::crossProduct(a, b, d);
@@ -19,7 +17,7 @@ namespace {
     return (o1 * o2 < 0.0) && (o3 * o4 < 0.0);
   }
 
-  double getTriangleArea(const alekseev::point_t & a, const alekseev::point_t & b, const alekseev::point_t & c)
+  double getTriangleArea(const point_t & a, const point_t & b, const point_t & c)
   {
     const double half = 0.5;
     return std::abs(alekseev::crossProduct(a, b, c)) * half;
