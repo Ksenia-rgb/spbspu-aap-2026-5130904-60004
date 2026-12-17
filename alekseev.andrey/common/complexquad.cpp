@@ -6,7 +6,10 @@
 #include "shape-utils.hpp"
 
 namespace {
-  bool areCrossing(const alekseev::point_t & a, const alekseev::point_t & b, const alekseev::point_t & c,
+  bool areCrossing(
+    const alekseev::point_t & a,
+    const alekseev::point_t & b,
+    const alekseev::point_t & c,
     const alekseev::point_t & d)
   {
     const double o1 = alekseev::crossProduct(a, b, c);

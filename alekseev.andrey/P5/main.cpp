@@ -10,16 +10,16 @@
 namespace {
   void printAllShapes(std::ostream & out, const alekseev::Shape * const * shapes, size_t count)
   {
-    double totalArea = 0.0;
-    alekseev::rectangle_t overallFrame = shapes[0]->getFrameRect();
+    double total_area = 0.0;
+    alekseev::rectangle_t overall_frame = shapes[0]->getFrameRect();
     for (size_t i = 0; i < count; ++i) {
-      totalArea += shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
       alekseev::printShapeInfo(out, *shapes[i], i);
-      overallFrame = alekseev::mergeFrames(overallFrame, shapes[i]->getFrameRect());
+      overall_frame = alekseev::mergeFrames(overall_frame, shapes[i]->getFrameRect());
     }
-    out << "Total area = " << totalArea << "\n";
+    out << "Total area = " << total_area << "\n";
     out << "Overall frame: ";
-    alekseev::printFrame(out, overallFrame);
+    alekseev::printFrame(out, overall_frame);
     out << "\n";
   }
 }
@@ -27,14 +27,22 @@ namespace {
 int main()
 {
   try {
-    alekseev::Rectangle rect({1.0, 1.0}, 4.0, 2.0);
-    alekseev::Concave conc({0.0, 0.0}, {6.0, 0.0}, {3.0, 2.0}, {3.0, 6.0});
-    alekseev::Complexquad comp({0.0, 0.0}, {4.0, 4.0}, {0.0, 4.0}, {4.0, 0.0});
+    const double rect_w = 4.0;
+    const double rect_h = 2.0;
+    alekseev::Rectangle rect({1.0, 1.0}, rect_w, rect_h);
 
-    const size_t shapeCount = 3;
-    alekseev::Shape * shapes[shapeCount] = {&rect, &conc, &comp};
+    const double conc_x = 3.0;
+    const double conc_y_inner = 2.0;
+    const double conc_max = 6.0;
+    alekseev::Concave conc({0.0, 0.0}, {conc_max, 0.0}, {conc_x, conc_y_inner}, {conc_x, conc_max});
 
-    printAllShapes(std::cout, shapes, shapeCount);
+    const double comp_size = 4.0;
+    alekseev::Complexquad comp({0.0, 0.0}, {comp_size, comp_size}, {0.0, comp_size}, {comp_size, 0.0});
+
+    const size_t shape_count = 3;
+    alekseev::Shape * shapes[shape_count] = {&rect, &conc, &comp};
+
+    printAllShapes(std::cout, shapes, shape_count);
 
     double x = 0.0;
     double y = 0.0;
@@ -45,11 +53,11 @@ int main()
     }
 
     const alekseev::point_t origin{x, y};
-    for (size_t i = 0; i < shapeCount; ++i) {
+    for (size_t i = 0; i < shape_count; ++i) {
       alekseev::scaleAtPoint(*shapes[i], origin, k);
     }
 
-    printAllShapes(std::cout, shapes, shapeCount);
+    printAllShapes(std::cout, shapes, shape_count);
   } catch (const std::exception & e) {
     std::cerr << e.what() << "\n";
     return 1;
