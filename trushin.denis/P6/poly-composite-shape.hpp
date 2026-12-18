@@ -1,22 +1,18 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
-#include "shape.hpp"
+#ifndef POLY_COMPOSITE_SHAPE_HPP
+#define POLY_COMPOSITE_SHAPE_HPP
+#include "../common/shape.hpp"
+#include "composite-shape.hpp"
 namespace trushin
 {
-  class Rectangle: public Shape
+  class PolyCompositeShape: public Shape, public CompositeShape
   {
-  private:
-    double width_;
-    double height_;
-    point_t center_;
-
   public:
-    Rectangle(double width, double height, point_t center);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
   };
 }
 #endif

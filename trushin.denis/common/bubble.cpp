@@ -58,4 +58,9 @@ namespace trushin
     center_.x = necenter_.x + dx * k;
     center_.y = necenter_.y + dy * k;
   }
+
+  Shape* Bubble::clone() const
+  {
+    return new Bubble(*this);
+  }
 }

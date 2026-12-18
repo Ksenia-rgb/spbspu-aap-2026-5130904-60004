@@ -1,5 +1,8 @@
 #include "read-str.hpp"
+#include <cctype>
 #include <new>
+#include <utility>
+#include "words.hpp"
 namespace trushin
 {
   char* readStr(std::istream& in, size_t& length)
@@ -35,5 +38,59 @@ namespace trushin
     }
     str[length] = '\0';
     return str;
+  }
+
+  std::istream& readStr(std::istream& in, AsciiString& str)
+  {
+    str.clear();
+    char c = 0;
+    while (in.get(c) && c != '\n')
+    {
+      str.pushBack(c);
+    }
+    return in;
+  }
+
+  AsciiString* readWords(std::istream& in, size_t& count, int (*separator)(int))
+  {
+    count = 0;
+    AsciiString* words = nullptr;
+    AsciiString word;
+    char c = 0;
+    try
+    {
+      while (in.get(c) && c != '\n')
+      {
+        if (separator(static_cast< unsigned char >(c)) != 0)
+        {
+          if (!word.empty())
+          {
+            words = appendWord(words, count, std::move(word));
+            ++count;
+            word = AsciiString();
+          }
+        }
+        else
+        {
+          word.pushBack(c);
+        }
+      }
+      if (!word.empty())
+      {
+        words = appendWord(words, count, std::move(word));
+        ++count;
+      }
+    }
+    catch (...)
+    {
+      delete[] words;
+      throw;
+    }
+    return words;
+  }
+
+  int isSpace(int c) noexcept
+  {
+    return std::isspace(c);
   }
 }
