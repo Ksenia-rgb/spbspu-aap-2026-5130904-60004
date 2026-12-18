@@ -54,3 +54,8 @@ void sierra::Bubble::scale(double k)
   circle_center_.y = anchor_.y + (circle_center_.y - anchor_.y) * k;
   radius_ *= k;
 }
+
+sierra::Shape* sierra::Bubble::clone() const
+{
+  return new Bubble(*this);
+}

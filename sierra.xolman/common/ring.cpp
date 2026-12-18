@@ -44,3 +44,8 @@ void sierra::Ring::scale(double k)
   outer_radius_ *= k;
   inner_radius_ *= k;
 }
+
+sierra::Shape* sierra::Ring::clone() const
+{
+  return new Ring(*this);
+}

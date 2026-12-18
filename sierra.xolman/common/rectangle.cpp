@@ -50,3 +50,8 @@ void sierra::Rectangle::scale(double k)
   right_top_.x = center.x + (right_top_.x - center.x) * k;
   right_top_.y = center.y + (right_top_.y - center.y) * k;
 }
+
+sierra::Shape* sierra::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

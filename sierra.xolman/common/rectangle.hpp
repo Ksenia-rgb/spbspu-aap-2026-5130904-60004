@@ -1,24 +1,24 @@
-#ifndef RING_HPP
-#define RING_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace sierra
 {
-  class Ring: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Ring(point_t center, double outer_radius, double inner_radius);
+    Rectangle(point_t left_bottom, point_t right_top);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t to) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
 
   private:
-    point_t center_;
-    double outer_radius_;
-    double inner_radius_;
+    point_t left_bottom_;
+    point_t right_top_;
   };
 }
 
