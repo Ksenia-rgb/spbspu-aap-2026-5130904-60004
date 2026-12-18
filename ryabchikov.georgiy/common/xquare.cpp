@@ -42,3 +42,8 @@ void ryabchikov::Xquare::scale(double k)
   }
   side_ *= k;
 }
+
+ryabchikov::Shape *ryabchikov::Xquare::clone() const
+{
+  return new Xquare(*this);
+}

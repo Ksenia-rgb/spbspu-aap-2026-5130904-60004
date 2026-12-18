@@ -42,3 +42,8 @@ void ryabchikov::Diamond::scale(double k)
   horizontal_ *= k;
   vertical_ *= k;
 }
+
+ryabchikov::Shape *ryabchikov::Diamond::clone() const
+{
+  return new Diamond(*this);
+}

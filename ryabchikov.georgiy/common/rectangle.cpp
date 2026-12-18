@@ -42,3 +42,8 @@ void ryabchikov::Rectangle::scale(double k)
   width_ *= k;
   height_ *= k;
 }
+
+ryabchikov::Shape *ryabchikov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

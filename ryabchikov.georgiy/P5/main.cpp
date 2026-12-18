@@ -2,25 +2,17 @@
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
-#include "diamond.hpp"
-#include "rectangle.hpp"
-#include "xquare.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/xquare.hpp"
 
 namespace ryabchikov
 {
-  void printFrame(const rectangle_t &frame)
-  {
-    std::cout << "center (" << frame.pos.x << ", " << frame.pos.y << "), ";
-    std::cout << "width " << frame.width << ", height " << frame.height << "\n";
-  }
-
   void printShapes(Shape *const *shapes, size_t count)
   {
     double total_area = 0;
-    double left = 0;
-    double right = 0;
-    double bottom = 0;
-    double top = 0;
+    rectangle_t all{0, 0, {0, 0}};
 
     for (size_t i = 0; i < count; ++i)
     {
@@ -29,31 +21,17 @@ namespace ryabchikov
       std::cout << "Shape " << i + 1 << ": area " << area << ", frame: ";
       printFrame(frame);
       total_area += area;
-
-      const double frame_left = frame.pos.x - frame.width / 2;
-      const double frame_right = frame.pos.x + frame.width / 2;
-      const double frame_bottom = frame.pos.y - frame.height / 2;
-      const double frame_top = frame.pos.y + frame.height / 2;
-      if (i == 0 || frame_left < left)
+      if (i == 0)
       {
-        left = frame_left;
+        all = frame;
       }
-      if (i == 0 || frame_right > right)
+      else
       {
-        right = frame_right;
-      }
-      if (i == 0 || frame_bottom < bottom)
-      {
-        bottom = frame_bottom;
-      }
-      if (i == 0 || frame_top > top)
-      {
-        top = frame_top;
+        all = joinFrames(all, frame);
       }
     }
 
     std::cout << "Total area: " << total_area << "\n";
-    const rectangle_t all{right - left, top - bottom, {(left + right) / 2, (bottom + top) / 2}};
     std::cout << "Frame of all shapes: ";
     printFrame(all);
   }
@@ -62,13 +40,7 @@ namespace ryabchikov
   {
     for (size_t i = 0; i < count; ++i)
     {
-      const point_t before = shapes[i]->getFrameRect().pos;
-      shapes[i]->move(point);
-      const point_t after = shapes[i]->getFrameRect().pos;
-      const double dx = (after.x - before.x) * k;
-      const double dy = (after.y - before.y) * k;
-      shapes[i]->scale(k);
-      shapes[i]->move(-dx, -dy);
+      scaleRelative(*shapes[i], point, k);
     }
   }
 }
